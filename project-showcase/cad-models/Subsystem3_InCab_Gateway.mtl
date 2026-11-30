@@ -1,0 +1,67 @@
+# DFP-10 CAD Prototype Materials
+newmtl mat_GW-CASE-BASE
+Kd 0.1176 0.1608 0.2314
+Ka 0.12 0.12 0.12
+Ks 0.35 0.35 0.35
+d 1.000
+
+newmtl mat_GW-CASE-LID
+Kd 0.1529 0.2039 0.2863
+Ka 0.12 0.12 0.12
+Ks 0.35 0.35 0.35
+d 1.000
+
+newmtl mat_GW-MCU
+Kd 0.0510 0.5804 0.5333
+Ka 0.12 0.12 0.12
+Ks 0.35 0.35 0.35
+d 1.000
+
+newmtl mat_GW-LORA
+Kd 0.3882 0.4000 0.9451
+Ka 0.12 0.12 0.12
+Ks 0.35 0.35 0.35
+d 1.000
+
+newmtl mat_GW-CELL
+Kd 0.0078 0.5176 0.7804
+Ka 0.12 0.12 0.12
+Ks 0.35 0.35 0.35
+d 1.000
+
+newmtl mat_GW-GPS
+Kd 0.9608 0.9020 0.7843
+Ka 0.12 0.12 0.12
+Ks 0.35 0.35 0.35
+d 1.000
+
+newmtl mat_GW-BUCK
+Kd 0.1333 0.7725 0.3686
+Ka 0.12 0.12 0.12
+Ks 0.35 0.35 0.35
+d 1.000
+
+newmtl mat_GW-BUZZER
+Kd 0.9765 0.4510 0.0863
+Ka 0.12 0.12 0.12
+Ks 0.35 0.35 0.35
+d 1.000
+
+newmtl mat_GW-RGB
+Kd 0.1333 0.7725 0.3686
+Ka 0.12 0.12 0.12
+Ks 0.35 0.35 0.35
+d 0.950
+
+newmtl mat_GW-HARNESS
+Kd 0.9804 0.8000 0.0824
+Ka 0.12 0.12 0.12
+Ks 0.35 0.35 0.35
+d 1.000
+
+newmtl mat_GW-FPC
+Kd 0.8863 0.9098 0.9412
+Ka 0.12 0.12 0.12
+Ks 0.35 0.35 0.35
+d 1.000
+

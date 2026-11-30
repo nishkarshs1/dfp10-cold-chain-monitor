@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DFP-10 | Adaptive &amp; Secure Cold Chain Monitoring System</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230ea5e9'/%3E%3Ctext x='16' y='21' font-size='13' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='white'%3ECC%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">DFP-10</div>
+        <div>
+          <div class="brand-title">Cold Chain Guard</div>
+          <div class="brand-sub">Adaptive &amp; Secure Telemetry</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Dashboard sections">
+        <button class="nav-item active" data-view="overview">
+          <span class="nav-dot"></span>
+          <span>Overview &amp; Twin</span>
+        </button>
+        <button class="nav-item" data-view="analytics">
+          <span class="nav-dot"></span>
+          <span>Sensor Analytics</span>
+        </button>
+        <button class="nav-item" data-view="map">
+          <span class="nav-dot"></span>
+          <span>GPS Route &amp; Links</span>
+        </button>
+        <button class="nav-item" data-view="timeline">
+          <span class="nav-dot"></span>
+          <span>Tamper Timeline</span>
+          <span id="nav-alert-badge" class="pill-count hidden">0</span>
+        </button>
+        <button class="nav-item" data-view="crypto">
+          <span class="nav-dot"></span>
+          <span>ATECC608C Ledger</span>
+        </button>
+        <button class="nav-item" data-view="config">
+          <span class="nav-dot"></span>
+          <span>Thresholds &amp; BOM</span>
+        </button>
+        <a class="nav-item" href="/showcase/" style="text-decoration:none;">
+          <span class="nav-dot" style="background:#38bdf8;"></span>
+          <span>3D CAD &amp; EDP Showcase</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mini-card">
+          <div class="mini-title">Architecture Scope</div>
+          <div class="mini-row"><span>Pod MCU</span><strong>ESP32-S3-N8</strong></div>
+          <div class="mini-row"><span>Crypto</span><strong>ATECC608C P-256</strong></div>
+          <div class="mini-row"><span>Flash</span><strong>W25Q128 (16 MB)</strong></div>
+          <div class="mini-row"><span>Gateway</span><strong>ESP32-WROOM-32D</strong></div>
+          <div class="mini-row"><span>Uplink</span><strong>4G + 433 MHz LoRa</strong></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <!-- Top Control Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle" class="icon-btn mobile-only" aria-label="Toggle menu">&#9776;</button>
+          <div class="pod-selector-wrap">
+            <label for="pod-select" class="sr-only">Select Sensor Pod</label>
+            <select id="pod-select" class="pod-select"></select>
+            <button id="btn-open-new-pod" class="btn btn-ghost btn-sm" title="Register new Sensor Pod">+ Pod</button>
+          </div>
+          <span id="ws-status" class="ws-pill offline">
+            <span class="pulse-dot"></span>
+            <span id="ws-status-text">CONNECTING</span>
+          </span>
+        </div>
+
+        <div class="topbar-right">
+          <a href="/showcase/" class="btn btn-outline btn-sm" title="Open 3D CAD Model &amp; EDP Showcase">
+            3D CAD Showcase
+          </a>
+          <button id="btn-sim-toggle" class="btn btn-outline btn-sm" title="Show/hide evaluator demo scenarios">
+            Demo Scenarios
+          </button>
+          <button id="btn-auto-live" class="btn btn-outline btn-sm">
+            Auto-Live: OFF
+          </button>
+          <button id="btn-step-sim" class="btn btn-primary btn-sm">
+            + Step Sample
+          </button>
+          <a id="btn-export-csv" class="btn btn-ghost btn-sm" href="#" download>CSV</a>
+          <button id="btn-theme-toggle" class="icon-btn" title="Toggle Light/Dark theme">&#9788;</button>
+        </div>
+      </header>
+
+      <!-- Collapsible Live Evaluator Scenario Bar -->
+      <section id="sim-drawer" class="sim-drawer">
+        <div class="sim-drawer-head">
+          <div>
+            <strong>Hardware Showcase &amp; Fault-Injection Controls</strong>
+            <span class="muted">Trigger real signed 142 B packets &amp; test ATECC608C / D2F-01L / MLX90614 / W25Q128 flows live</span>
+          </div>
+          <button id="btn-sim-close" class="btn btn-ghost btn-xs">Hide</button>
+        </div>
+        <div class="sim-btn-grid">
+          <button class="sim-btn" data-scenario="NORMAL_TRANSIT">Normal Transit (PRODUCT)</button>
+          <button class="sim-btn warn" data-scenario="THERMAL_EXCURSION">Thermal Excursion (&rarr; FAST)</button>
+          <button class="sim-btn danger" data-scenario="THERMOS_FRAUD">Thermos Fraud (IR vs Air)</button>
+          <button class="sim-btn warn" data-scenario="VOC_SPOILAGE">SGP40 VOC Spoilage Spike</button>
+          <button class="sim-btn warn" data-scenario="SHOCK_IMPACT">ADXL345 Shock / Drop</button>
+          <button class="sim-btn warn" data-scenario="POD_UNDOCK_BUFFER">Undock &rarr; BLE + W25Q128 Buffer</button>
+          <button class="sim-btn ok" data-scenario="REDOCK_FLASH_REPLAY">Re-Dock &rarr; Flash Replay Sync</button>
+          <button class="sim-btn danger" data-scenario="CRADLE_WALL_PRY">Cradle D2F-01L Wall Pry</button>
+          <button class="sim-btn danger" data-scenario="FORGED_PACKET_ATTACK">Forged Packet Attack</button>
+          <button class="sim-btn ok" data-scenario="RECOVER_NORMAL">Recover Compliant State</button>
+        </div>
+      </section>
+
+      <!-- Active Alert Banner -->
+      <div id="alert-banner" class="alert-banner hidden">
+        <div class="alert-banner-content">
+          <span class="alert-tag">ACTIVE ALARM</span>
+          <span id="alert-banner-text"></span>
+        </div>
+        <button id="btn-clear-banner" class="btn btn-xs btn-outline">Reset / Recover</button>
+      </div>
+
+      <!-- Content Views -->
+      <main class="content">
+        <!-- VIEW 1: OVERVIEW & HARDWARE TWIN -->
+        <section id="view-overview" class="view active">
+          <!-- Fleet & Pod KPI Grid -->
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-label">Ambient / Cargo IR Temp</div>
+              <div class="kpi-main">
+                <span id="kpi-amb-temp">--.- °C</span>
+                <span id="kpi-ir-temp" class="kpi-sub-val">IR: --.- °C</span>
+              </div>
+              <div id="kpi-temp-status" class="kpi-foot muted">Target range --</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-label">SGP40 VOC Index &amp; RH</div>
+              <div class="kpi-main">
+                <span id="kpi-voc">--</span>
+                <span id="kpi-rh" class="kpi-sub-val">RH: --%</span>
+              </div>
+              <div id="kpi-voc-status" class="kpi-foot muted">SHT31 compensated</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-label">Custody &amp; Crypto Integrity</div>
+              <div class="kpi-main">
+                <span id="kpi-crypto-pct">100%</span>
+                <span id="kpi-custody-badge" class="badge badge-ok">DOCKED</span>
+              </div>
+              <div id="kpi-tamper-summary" class="kpi-foot muted">ATECC608C + D2F-01L armed</div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-label">Power &amp; W25Q128 Flash</div>
+              <div class="kpi-main">
+                <span id="kpi-vbat">---- mV</span>
+                <span id="kpi-flash-pending" class="kpi-sub-val">Queue: 0</span>
+              </div>
+              <div id="kpi-power-status" class="kpi-foot muted">TPS63020 + 5.5V Supercap</div>
+            </article>
+          </div>
+
+          <!-- 3-Subsystem Live Digital Twin -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>3-Subsystem Live Hardware Digital Twin</h2>
+                <p class="card-sub">Mirrors real-time state across Detachable Sensor Pod, Universal Docking Cradle, and In-Cab Gateway</p>
+              </div>
+              <div class="mode-controls">
+                <span class="muted">Remote Mode:</span>
+                <button class="btn btn-xs mode-btn" data-mode="FAST">FAST</button>
+                <button class="btn btn-xs mode-btn" data-mode="PRODUCT">PRODUCT</button>
+                <button class="btn btn-xs mode-btn" data-mode="CHECK">CHECK</button>
+                <button class="btn btn-xs mode-btn" data-mode="STANDBY">STANDBY</button>
+                <button id="btn-identify-leds" class="btn btn-xs btn-ghost">Blink D1-D4</button>
+              </div>
+            </div>
+
+            <div class="twin-grid">
+              <!-- Subsystem 1: Sensor Pod -->
+              <div class="twin-box">
+                <div class="twin-title">
+                  <span>1. Detachable Sensor Pod</span>
+                  <span class="chip">ESP32-S3-WROOM-1-N8</span>
+                </div>
+
+                <!-- Sealed Face Light-Pipe LEDs -->
+                <div class="led-strip">
+                  <div class="led-item">
+                    <span id="led-d1" class="led-pip led-red"></span>
+                    <small>D1 FAST</small>
+                  </div>
+                  <div class="led-item">
+                    <span id="led-d2" class="led-pip led-green"></span>
+                    <small>D2 PRODUCT</small>
+                  </div>
+                  <div class="led-item">
+                    <span id="led-d3" class="led-pip led-amber"></span>
+                    <small>D3 CHECK</small>
+                  </div>
+                  <div class="led-item">
+                    <span id="led-d4" class="led-pip led-blue"></span>
+                    <small>D4 POWER</small>
+                  </div>
+                </div>
+
+                <div class="twin-metrics">
+                  <div><span>SHT31 Air</span><strong id="twin-sht31">--</strong></div>
+                  <div><span>MLX90614 35° IR</span><strong id="twin-mlx">--</strong></div>
+                  <div><span>SGP40 VOC / SRAW</span><strong id="twin-sgp40">--</strong></div>
+                  <div><span>ADXL345 Shock / Tilt</span><strong id="twin-adxl">--</strong></div>
+                  <div><span>ER14505 / +5V Rail</span><strong id="twin-power">--</strong></div>
+                  <div><span>W25Q128 Ring</span><strong id="twin-flash">--</strong></div>
+                </div>
+              </div>
+
+              <!-- Subsystem 2: Docking Cradle -->
+              <div class="twin-box">
+                <div class="twin-title">
+                  <span>2. Universal Docking Cradle</span>
+                  <span class="chip">Passive + Tamper</span>
+                </div>
+
+                <div class="cradle-visual">
+                  <div class="cradle-row">
+                    <span>4-Pin Gold Pogo (+5V, GND, TX, RX)</span>
+                    <span id="twin-pogo-state" class="badge badge-ok">MATED</span>
+                  </div>
+                  <div class="cradle-row">
+                    <span>Omron D2F-01L Wall Plunger (1.5 mm)</span>
+                    <span id="twin-d2f-state" class="badge badge-ok">WALL ARMED</span>
+                  </div>
+                  <div class="cradle-row">
+                    <span>Hinged Retaining Flap (0° / 105°)</span>
+                    <span class="badge badge-neutral">MECHANICAL CLOSED</span>
+                  </div>
+                </div>
+
+                <div class="twin-note" id="twin-custody-note">
+                  Wired UART telemetry active over pogo contacts. Zero battery draw on primary ER14505 cells.
+                </div>
+              </div>
+
+              <!-- Subsystem 3: In-Cab Gateway -->
+              <div class="twin-box">
+                <div class="twin-title">
+                  <span>3. In-Cab Telematics Gateway</span>
+                  <span class="chip">ESP32-WROOM-32D</span>
+                </div>
+
+                <div class="gateway-indicators">
+                  <div class="gw-ind">
+                    <span id="gw-rgb-dot" class="rgb-dot rgb-green"></span>
+                    <div>
+                      <small>Cab RGB LED</small>
+                      <strong id="gw-rgb-label">COMPLIANT</strong>
+                    </div>
+                  </div>
+                  <div class="gw-ind">
+                    <span id="gw-buzzer-pill" class="badge badge-neutral">SILENT</span>
+                    <div>
+                      <small>85 dB Piezo Buzzer</small>
+                      <strong id="gw-buzzer-label">Standby</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="twin-metrics">
+                  <div><span>Pod Link</span><strong id="twin-link">--</strong></div>
+                  <div><span>LoRa 433 MHz</span><strong>SX1262/78 READY</strong></div>
+                  <div><span>Cellular (CSQ)</span><strong id="twin-cell">--</strong></div>
+                  <div><span>Active GPS</span><strong id="twin-gps">--</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dual Overview Split: Temp Chart + Mini Map + Recent Alerts -->
+          <div class="split-2">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Thermal Integrity: SHT31 Air vs MLX90614 Surface</h2>
+                  <p class="card-sub">Detects cargo freezes, warm excursions, and thermos-isolation spoofing</p>
+                </div>
+                <span id="overview-compliance-pill" class="badge badge-ok">100% COMPLIANT</span>
+              </div>
+              <div id="chart-temp-overview" class="chart-box"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Recent Tamper &amp; Custody Events</h2>
+                  <p class="card-sub">Live forensic feed from Pod, Cradle D2F-01L, and ATECC608C verifier</p>
+                </div>
+                <button class="btn btn-xs btn-ghost" data-jump="timeline">View All</button>
+              </div>
+              <div id="overview-events-list" class="event-mini-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: MULTI-SENSOR ANALYTICS -->
+        <section id="view-analytics" class="view">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Dual-Zone Temperature Profile (SHT31 vs MLX90614)</h2>
+                <p class="card-sub">Shaded green band shows allowed cargo envelope; divergence &gt; threshold flags thermos fraud</p>
+              </div>
+            </div>
+            <div id="chart-temp-full" class="chart-box chart-tall"></div>
+          </div>
+
+          <div class="split-2">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>SGP40 VOC Gas Index &amp; SHT31 Humidity</h2>
+                  <p class="card-sub">Baseline 100 = clean air; spikes indicate ethylene, spoilage, or refrigerant leaks</p>
+                </div>
+              </div>
+              <div id="chart-voc-rh" class="chart-box"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>ADXL345 Shock (mg) &amp; Power Rails (mV)</h2>
+                  <p class="card-sub">Monitors highway vibration, drops, and +5 V pogo vs ER14505 battery handoff</p>
+                </div>
+              </div>
+              <div id="chart-shock-power" class="chart-box"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: GPS ROUTE & TRANSPORT LINKS -->
+        <section id="view-map" class="view">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Live GPS Route &amp; Transport Link Telemetry</h2>
+                <p class="card-sub">Active GPS patch antenna coordinates overlaid with UART / BLE / ESP-NOW link state and tamper markers</p>
+              </div>
+              <div class="map-controls">
+                <button id="btn-map-zoom-in" class="btn btn-xs btn-outline">+</button>
+                <button id="btn-map-zoom-out" class="btn btn-xs btn-outline">-</button>
+                <button id="btn-map-reset" class="btn btn-xs btn-ghost">Reset View</button>
+              </div>
+            </div>
+            <div class="map-layout">
+              <div id="gps-map-canvas" class="gps-map-canvas"></div>
+              <div class="map-side">
+                <h3>Latest Fix &amp; Link State</h3>
+                <div id="map-telemetry-detail" class="detail-kv"></div>
+                <h3>Fleet Pods</h3>
+                <div id="map-fleet-list" class="fleet-mini"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: FORENSIC TAMPER & EXCURSION TIMELINE -->
+        <section id="view-timeline" class="view">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Forensic Tamper, Excursion &amp; Custody Timeline</h2>
+                <p class="card-sub">Chronological incidents across Pod sensors, Cradle Omron D2F-01L, W25Q128 replay, and ATECC608C verification</p>
+              </div>
+              <div class="filter-pills">
+                <button class="filter-btn active" data-sev="ALL">All</button>
+                <button class="filter-btn" data-sev="CRITICAL">Critical</button>
+                <button class="filter-btn" data-sev="WARNING">Warning</button>
+                <button class="filter-btn" data-sev="INFO">Info</button>
+              </div>
+            </div>
+            <div id="timeline-list" class="timeline-list"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: ATECC608C CRYPTOGRAPHIC AUDIT LEDGER -->
+        <section id="view-crypto" class="view">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>ATECC608C ECDSA-P256 &amp; SHA-256 Hash-Chain Ledger</h2>
+                <p class="card-sub">End-to-end verification of immutable 142-byte Pod frames &amp; W25Q128 offline catch-up records</p>
+              </div>
+              <button id="btn-verify-chain" class="btn btn-primary btn-sm">Re-Verify Full Ledger</button>
+            </div>
+
+            <div class="crypto-summary-grid" id="crypto-summary"></div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Seq</th>
+                    <th>Source / Link</th>
+                    <th>Mode</th>
+                    <th>SHT31 / IR / VOC</th>
+                    <th>prev_hash</th>
+                    <th>record_digest</th>
+                    <th>ECDSA P-256</th>
+                    <th>Chain</th>
+                    <th>Frame</th>
+                  </tr>
+                </thead>
+                <tbody id="crypto-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: THRESHOLDS & FINALIZED HARDWARE SPECS -->
+        <section id="view-config" class="view">
+          <div class="split-2">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Cold-Chain Thresholds &amp; Downlink Config</h2>
+                  <p class="card-sub">Updates cloud alarm rules and dispatches downlink command via Gateway</p>
+                </div>
+              </div>
+              <form id="threshold-form" class="form-grid">
+                <label>
+                  <span>Min Temp (°C)</span>
+                  <input type="number" step="0.1" id="cfg-tmin" required />
+                </label>
+                <label>
+                  <span>Max Temp (°C)</span>
+                  <input type="number" step="0.1" id="cfg-tmax" required />
+                </label>
+                <label>
+                  <span>Max Thermos Delta |Air - IR| (°C)</span>
+                  <input type="number" step="0.1" id="cfg-tdelta" required />
+                </label>
+                <label>
+                  <span>Max VOC Gas Index (1–500)</span>
+                  <input type="number" step="1" id="cfg-voc" required />
+                </label>
+                <label>
+                  <span>Shock Impact Threshold (mg)</span>
+                  <input type="number" step="50" id="cfg-shock" required />
+                </label>
+                <label>
+                  <span>Tilt Threshold (°)</span>
+                  <input type="number" step="1" id="cfg-tilt" required />
+                </label>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Save &amp; Dispatch Thresholds</button>
+                </div>
+              </form>
+
+              <h3 class="mt-lg">Recent Downlink Commands</h3>
+              <div id="command-history" class="cmd-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Finalized DFP-10 Hardware Baseline</h2>
+                  <p class="card-sub">Locked mechanical &amp; BOM configuration supported by this platform</p>
+                </div>
+              </div>
+              <div class="spec-list">
+                <div class="spec-group">
+                  <h4>A. Detachable Sensor Pod (ESP32-S3-WROOM-1-N8, IP66)</h4>
+                  <ul>
+                    <li><strong>SHT31 (I2C 0x44):</strong> Ambient temp (-40..+125 °C) &amp; %RH, 1.5 mm thermal slot isolated</li>
+                    <li><strong>SGP40 (I2C 0x59):</strong> MOx VOC Gas Index (1–500) with live SHT31 compensation</li>
+                    <li><strong>MLX90614ESF (I2C 0x5A):</strong> 35° FOV downward non-contact cargo surface IR temp</li>
+                    <li><strong>ADXL345 (I2C/SPI):</strong> 3-axis impact/tilt &amp; road-vibration wake interrupts</li>
+                    <li><strong>ATECC608C (I2C 0x60):</strong> ECDSA-P256 hardware signing &amp; SHA-256 chain identity</li>
+                    <li><strong>W25Q128 (SPI):</strong> 16 MB circular NOR flash offline audit ring buffer</li>
+                    <li><strong>Power &amp; UI:</strong> Dual ER14505 + TPS63020 + 5.5 V supercap + +5 V pogo + D1–D4 LEDs</li>
+                  </ul>
+                </div>
+                <div class="spec-group">
+                  <h4>B. Stationary Universal Docking Cradle</h4>
+                  <ul>
+                    <li><strong>4-Pin Gold Pogo (2.54 mm):</strong> +5 V, GND, UART_TX, UART_RX + dock detect</li>
+                    <li><strong>Omron D2F-01L:</strong> Rear 1.5 mm wall-contact anti-tamper plunger switch</li>
+                    <li><strong>Hinged Top Retaining Flap:</strong> Purely mechanical 0° / 105° retention + zip-tie eyelet</li>
+                  </ul>
+                </div>
+                <div class="spec-group">
+                  <h4>C. In-Cab Telematics Gateway (ESP32-WROOM-32D)</h4>
+                  <ul>
+                    <li><strong>Cradle Harness:</strong> Pogo UART bridge, +5 V supply, and D2F-01L tamper loop</li>
+                    <li><strong>Wireless &amp; Uplinks:</strong> BLE/ESP-NOW + SX1262/78 433 MHz LoRa + A7672S/SIM7080G + GPS</li>
+                    <li><strong>Cab UI &amp; Power:</strong> MP1584 (9–36 V in), 85 dB piezo buzzer, RGB LED, 10-pin FPC</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Packet Inspector Modal -->
+  <div id="packet-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">142-Byte Signed Pod Frame Inspector</h3>
+        <button id="btn-close-packet-modal" class="icon-btn">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- New Pod Registration Modal -->
+  <div id="new-pod-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <h3>Provision New Sensor Pod (ATECC608C)</h3>
+        <button id="btn-close-pod-modal" class="icon-btn">&times;</button>
+      </div>
+      <form id="new-pod-form" class="form-grid">
+        <label>
+          <span>Pod ID (Hex)</span>
+          <input type="text" id="np-id" placeholder="0x10DF0003" required />
+        </label>
+        <label>
+          <span>Pod Label</span>
+          <input type="text" id="np-label" placeholder="POD-DAIRY-03" required />
+        </label>
+        <label>
+          <span>Cargo Profile</span>
+          <input type="text" id="np-cargo" placeholder="Dairy &amp; Fresh (1°C – 5°C)" required />
+        </label>
+        <label>
+          <span>Paired Gateway ID</span>
+          <input type="text" id="np-gw" value="0x20DF0003" required />
+        </label>
+        <label>
+          <span>Min Temp (°C)</span>
+          <input type="number" step="0.1" id="np-tmin" value="1.0" required />
+        </label>
+        <label>
+          <span>Max Temp (°C)</span>
+          <input type="number" step="0.1" id="np-tmax" value="5.0" required />
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Provision Pod &amp; Generate P-256 Key</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/static/js/charts.js"></script>
+  <script src="/static/js/gps_map.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+# DFP-10 Original Fusion 360 Materials
+newmtl mat_POD-LID
+Kd 0.702 0.702 0.702
+d 1.00
+
+newmtl mat_POD-LED-D1
+Kd 0.937 0.267 0.267
+d 0.95
+
+newmtl mat_POD-LED-D2
+Kd 0.133 0.773 0.369
+d 0.95
+
+newmtl mat_POD-LED-D3
+Kd 0.961 0.620 0.043
+d 0.95
+
+newmtl mat_POD-LED-D4
+Kd 0.220 0.741 0.973
+d 0.95
+
+newmtl mat_POD-SCREWS
+Kd 0.796 0.796 0.796
+d 1.00
+
+newmtl mat_POD-GASKET
+Kd 0.769 0.208 0.153
+d 1.00
+
+newmtl mat_POD-SHELL
+Kd 0.098 0.098 0.098
+d 1.00
+
+newmtl mat_POD-VENT
+Kd 0.098 0.098 0.098
+d 1.00
+
+newmtl mat_POD-PCB
+Kd 0.267 0.588 0.282
+d 1.00
+
+newmtl mat_POD-MCU
+Kd 0.098 0.098 0.098
+d 1.00
+
+newmtl mat_POD-SHT31
+Kd 0.098 0.098 0.098
+d 1.00
+
+newmtl mat_POD-SGP40
+Kd 0.098 0.098 0.098
+d 1.00
+
+newmtl mat_POD-MLX90614
+Kd 0.796 0.796 0.796
+d 1.00
+
+newmtl mat_POD-ADXL345
+Kd 0.098 0.098 0.098
+d 1.00
+
+newmtl mat_POD-ATECC608C
+Kd 0.098 0.098 0.098
+d 1.00
+
+newmtl mat_POD-W25Q128
+Kd 0.722 0.741 0.780
+d 1.00
+
+newmtl mat_POD-PWR
+Kd 0.341 0.678 0.443
+d 1.00
+
+newmtl mat_POD-POGO-PADS
+Kd 0.957 0.898 0.655
+d 1.00
+
+newmtl mat_CRD-CHASSIS
+Kd 0.702 0.702 0.702
+d 1.00
+
+newmtl mat_CRD-FLAP
+Kd 0.137 0.404 0.725
+d 1.00
+
+newmtl mat_CRD-HINGE-PIN
+Kd 0.796 0.796 0.796
+d 1.00
+
+newmtl mat_CRD-VHB
+Kd 0.859 0.737 0.494
+d 1.00
+
+newmtl mat_CRD-ETRACK
+Kd 0.796 0.796 0.796
+d 1.00
+
+newmtl mat_CRD-D2F01L
+Kd 0.957 0.898 0.655
+d 1.00
+
+newmtl mat_CRD-POGO-PINS
+Kd 0.957 0.898 0.655
+d 1.00
+
+newmtl mat_GW-CASE-LID
+Kd 0.098 0.098 0.098
+d 1.00
+
+newmtl mat_GW-CASE-BASE
+Kd 0.098 0.098 0.098
+d 1.00
+
+newmtl mat_GW-MCU
+Kd 0.267 0.588 0.282
+d 1.00
+
+newmtl mat_GW-LORA
+Kd 0.957 0.898 0.655
+d 1.00
+
+newmtl mat_GW-CELL
+Kd 0.796 0.796 0.796
+d 1.00
+
+newmtl mat_GW-GPS
+Kd 0.859 0.737 0.494
+d 1.00
+
+newmtl mat_GW-BUCK
+Kd 0.722 0.741 0.780
+d 1.00
+
+newmtl mat_GW-BUZZER
+Kd 0.137 0.404 0.725
+d 1.00
+
+newmtl mat_GW-RGB
+Kd 0.722 0.741 0.780
+d 1.00
+
+newmtl mat_GW-HARNESS
+Kd 0.137 0.404 0.725
+d 1.00
+
+newmtl mat_GW-FPC
+Kd 0.722 0.741 0.780
+d 1.00
+

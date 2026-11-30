@@ -1,0 +1,37 @@
+# DFP-10 CAD Prototype Materials
+newmtl mat_CRD-CHASSIS
+Kd 0.2784 0.3333 0.4118
+Ka 0.12 0.12 0.12
+Ks 0.35 0.35 0.35
+d 1.000
+
+newmtl mat_CRD-FLAP
+Kd 0.0549 0.6471 0.9137
+Ka 0.12 0.12 0.12
+Ks 0.35 0.35 0.35
+d 1.000
+
+newmtl mat_CRD-VHB
+Kd 0.8627 0.1490 0.1490
+Ka 0.12 0.12 0.12
+Ks 0.35 0.35 0.35
+d 1.000
+
+newmtl mat_CRD-ETRACK
+Kd 0.7961 0.8353 0.8824
+Ka 0.12 0.12 0.12
+Ks 0.35 0.35 0.35
+d 1.000
+
+newmtl mat_CRD-D2F01L
+Kd 0.9569 0.2471 0.3686
+Ka 0.12 0.12 0.12
+Ks 0.35 0.35 0.35
+d 1.000
+
+newmtl mat_CRD-POGO-PINS
+Kd 0.9176 0.7020 0.0314
+Ka 0.12 0.12 0.12
+Ks 0.35 0.35 0.35
+d 1.000
+

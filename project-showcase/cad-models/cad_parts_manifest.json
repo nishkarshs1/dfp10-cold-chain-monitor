@@ -1,0 +1,1625 @@
+{
+  "project": "DFP-10 Adaptive & Secure Cold-Chain Monitoring System",
+  "source_cad": "cad_model/design.f3d",
+  "units": "millimeters",
+  "part_count": 39,
+  "total_triangles": 22046,
+  "hinge_pivot_mm": [
+    -73.0,
+    62.0,
+    -15.5
+  ],
+  "files": [
+    "DFP10_Complete_Assembly.stl",
+    "DFP10_Complete_Assembly.obj",
+    "Subsystem1_Sensor_Pod.stl",
+    "Subsystem2_Docking_Cradle.stl",
+    "Subsystem3_InCab_Gateway.stl",
+    "Sensor_Pod_PCB_RevG.stl"
+  ],
+  "parts": [
+    {
+      "id": "POD-LID",
+      "name": "Solid Sealed IP66 Front Lid",
+      "subsystem": "Subsystem 1 \u00b7 Detachable Sensor Pod",
+      "subsystem_num": 1,
+      "category": "Enclosure",
+      "dimensions_mm": "178.0 \u00d7 142.0 \u00d7 9.0 mm (Original Fusion CAD)",
+      "material": "Polycarbonate (PC) \u00b7 Fusion Assembly",
+      "interface": "6\u00d7 M3 Captive Fasteners + Perimeter Gasket",
+      "working_role": "Hermetically seals the front of the Pod against washdown, condensation, and ice ingress. Solid face with strictly 4 sealed optical apertures for D1\u2013D4 light pipes (no e-ink/NFC).",
+      "failure_prevented": "Eliminates fragile e-paper screen breakage, bezel moisture leaks, and NFC coil failures.",
+      "color_hex": "#b3b3b3",
+      "emissive_hex": "#000000",
+      "opacity": 1.0,
+      "metallic": 0.1,
+      "roughness": 0.44,
+      "explode_vec": [
+        0.0,
+        0.0,
+        68.0
+      ],
+      "callout_anchor": [
+        -73.0,
+        -12.0,
+        38.5
+      ],
+      "dynamic_role": "pod_shell",
+      "pivot": null,
+      "triangle_count": 2612,
+      "bbox_min": [
+        -162.0,
+        -83.0,
+        34.0
+      ],
+      "bbox_max": [
+        16.0,
+        59.0,
+        43.0
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "POD-LED-D1",
+      "name": "D1 FAST Light Pipe + SMD LED (Red)",
+      "subsystem": "Subsystem 1 \u00b7 Detachable Sensor Pod",
+      "subsystem_num": 1,
+      "category": "Visual Indicator",
+      "dimensions_mm": "5.0 \u00d7 5.0 \u00d7 41.4 mm (Original Fusion CAD)",
+      "material": "Optical Acrylic Pipe + SMD LED",
+      "interface": "ESP32-S3 GPIO Indicator",
+      "working_role": "Indicates FAST mode (high-frequency excursion sampling or active alarm).",
+      "failure_prevented": "Delivers instant dock-side visual diagnostics through a sealed front face.",
+      "color_hex": "#ef4444",
+      "emissive_hex": "#991b1b",
+      "opacity": 0.95,
+      "metallic": 0.1,
+      "roughness": 0.2,
+      "explode_vec": [
+        0.0,
+        0.0,
+        48.0
+      ],
+      "callout_anchor": [
+        -48.8,
+        14.06,
+        22.3
+      ],
+      "dynamic_role": "pod_leds",
+      "pivot": null,
+      "triangle_count": 272,
+      "bbox_min": [
+        -51.29999923706055,
+        11.579999923706055,
+        1.600000023841858
+      ],
+      "bbox_max": [
+        -46.29999923706055,
+        16.540000915527344,
+        43.0
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "POD-LED-D2",
+      "name": "D2 PRODUCT Light Pipe + SMD LED (Green)",
+      "subsystem": "Subsystem 1 \u00b7 Detachable Sensor Pod",
+      "subsystem_num": 1,
+      "category": "Visual Indicator",
+      "dimensions_mm": "5.0 \u00d7 5.0 \u00d7 41.4 mm (Original Fusion CAD)",
+      "material": "Optical Acrylic Pipe + SMD LED",
+      "interface": "ESP32-S3 GPIO Indicator",
+      "working_role": "Indicates nominal PRODUCT cold-chain monitoring state.",
+      "failure_prevented": "Confirms active compliant monitoring without needing a local screen.",
+      "color_hex": "#22c55e",
+      "emissive_hex": "#15803d",
+      "opacity": 0.95,
+      "metallic": 0.1,
+      "roughness": 0.2,
+      "explode_vec": [
+        0.0,
+        0.0,
+        48.0
+      ],
+      "callout_anchor": [
+        -43.72,
+        14.06,
+        22.3
+      ],
+      "dynamic_role": "pod_leds",
+      "pivot": null,
+      "triangle_count": 272,
+      "bbox_min": [
+        -46.220001220703125,
+        11.579999923706055,
+        1.600000023841858
+      ],
+      "bbox_max": [
+        -41.220001220703125,
+        16.540000915527344,
+        43.0
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "POD-LED-D3",
+      "name": "D3 CHECK Light Pipe + SMD LED (Amber)",
+      "subsystem": "Subsystem 1 \u00b7 Detachable Sensor Pod",
+      "subsystem_num": 1,
+      "category": "Visual Indicator",
+      "dimensions_mm": "5.0 \u00d7 5.0 \u00d7 41.4 mm (Original Fusion CAD)",
+      "material": "Optical Acrylic Pipe + SMD LED",
+      "interface": "ESP32-S3 GPIO Indicator",
+      "working_role": "Indicates CHECK diagnostic mode, undocked BLE telemetry, or W25Q128 replay sync.",
+      "failure_prevented": "Alerts dock operators to inspect pending flash replay or warning thresholds.",
+      "color_hex": "#f59e0b",
+      "emissive_hex": "#b45309",
+      "opacity": 0.95,
+      "metallic": 0.1,
+      "roughness": 0.2,
+      "explode_vec": [
+        0.0,
+        0.0,
+        48.0
+      ],
+      "callout_anchor": [
+        -38.64,
+        14.06,
+        22.3
+      ],
+      "dynamic_role": "pod_leds",
+      "pivot": null,
+      "triangle_count": 272,
+      "bbox_min": [
+        -41.13999938964844,
+        11.579999923706055,
+        1.600000023841858
+      ],
+      "bbox_max": [
+        -36.13999938964844,
+        16.540000915527344,
+        43.0
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "POD-LED-D4",
+      "name": "D4 POWER Light Pipe + SMD LED (Blue)",
+      "subsystem": "Subsystem 1 \u00b7 Detachable Sensor Pod",
+      "subsystem_num": 1,
+      "category": "Visual Indicator",
+      "dimensions_mm": "5.0 \u00d7 5.0 \u00d7 41.4 mm (Original Fusion CAD)",
+      "material": "Optical Acrylic Pipe + SMD LED",
+      "interface": "Power Rail & TPS63020 Monitor",
+      "working_role": "Steady blue on docked +5 V pogo rail; pulses periodically on ER14505 battery.",
+      "failure_prevented": "Confirms power continuity across docked vs detached transport.",
+      "color_hex": "#38bdf8",
+      "emissive_hex": "#0369a1",
+      "opacity": 0.95,
+      "metallic": 0.1,
+      "roughness": 0.2,
+      "explode_vec": [
+        0.0,
+        0.0,
+        48.0
+      ],
+      "callout_anchor": [
+        -33.56,
+        14.06,
+        22.3
+      ],
+      "dynamic_role": "pod_leds",
+      "pivot": null,
+      "triangle_count": 272,
+      "bbox_min": [
+        -36.060001373291016,
+        11.579999923706055,
+        1.600000023841858
+      ],
+      "bbox_max": [
+        -31.059999465942383,
+        16.540000915527344,
+        43.0
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "POD-SCREWS",
+      "name": "6+2 Captive Stainless Fasteners",
+      "subsystem": "Subsystem 1 \u00b7 Detachable Sensor Pod",
+      "subsystem_num": 1,
+      "category": "Hardware Fasteners",
+      "dimensions_mm": "171.0 \u00d7 135.0 \u00d7 13.0 mm (Original Fusion CAD)",
+      "material": "304 Stainless Steel",
+      "interface": "Threaded Brass Inserts in Pod Shell",
+      "working_role": "Secures the sealed Polycarbonate Lid evenly around the IP66 O-ring perimeter.",
+      "failure_prevented": "Maintains uniform gasket compression under sub-zero thermal cycling and vibration.",
+      "color_hex": "#cbcbcb",
+      "emissive_hex": "#000000",
+      "opacity": 1.0,
+      "metallic": 0.78,
+      "roughness": 0.28,
+      "explode_vec": [
+        0.0,
+        0.0,
+        96.0
+      ],
+      "callout_anchor": [
+        -73.0,
+        -12.0,
+        36.3
+      ],
+      "dynamic_role": "pod_shell",
+      "pivot": null,
+      "triangle_count": 3808,
+      "bbox_min": [
+        -158.49000549316406,
+        -79.5,
+        29.799999237060547
+      ],
+      "bbox_max": [
+        12.5,
+        55.5,
+        42.79999923706055
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "POD-GASKET",
+      "name": "IP66 Silicone Perimeter O-Ring",
+      "subsystem": "Subsystem 1 \u00b7 Detachable Sensor Pod",
+      "subsystem_num": 1,
+      "category": "Environmental Seal",
+      "dimensions_mm": "174.7 \u00d7 138.7 \u00d7 2.0 mm (Original Fusion CAD)",
+      "material": "Low-Temp Fluoro-Silicone Elastomer",
+      "interface": "Perimeter Gland Channel",
+      "working_role": "Compresses between the Pod Lid and Rear Shell to maintain IP66 ingress sealing.",
+      "failure_prevented": "Prevents frost, brine, and pressure-wash intrusion into the sensor electronics.",
+      "color_hex": "#c43527",
+      "emissive_hex": "#000000",
+      "opacity": 1.0,
+      "metallic": 0.1,
+      "roughness": 0.44,
+      "explode_vec": [
+        0.0,
+        0.0,
+        44.0
+      ],
+      "callout_anchor": [
+        -73.0,
+        -12.0,
+        35.5
+      ],
+      "dynamic_role": "pod_shell",
+      "pivot": null,
+      "triangle_count": 192,
+      "bbox_min": [
+        -160.35000610351562,
+        -81.3499984741211,
+        34.5
+      ],
+      "bbox_max": [
+        14.350000381469727,
+        57.349998474121094,
+        36.5
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "POD-SHELL",
+      "name": "Rear Polycarbonate Enclosure Shell",
+      "subsystem": "Subsystem 1 \u00b7 Detachable Sensor Pod",
+      "subsystem_num": 1,
+      "category": "Enclosure",
+      "dimensions_mm": "208.0 \u00d7 142.0 \u00d7 46.0 mm (Original Fusion CAD)",
+      "material": "Matte Black Polycarbonate (PC)",
+      "interface": "Keyed Cradle Rails & Rear Pogo Recess",
+      "working_role": "Houses the Rev G PCB, keyed Cradle guide lugs, bottom sensor apertures, and rear pogo contact pocket.",
+      "failure_prevented": "Provides rigid mechanical keying and environmental protection inside the cargo hold.",
+      "color_hex": "#191919",
+      "emissive_hex": "#000000",
+      "opacity": 1.0,
+      "metallic": 0.1,
+      "roughness": 0.44,
+      "explode_vec": [
+        0.0,
+        0.0,
+        -34.0
+      ],
+      "callout_anchor": [
+        -73.0,
+        -12.0,
+        12.0
+      ],
+      "dynamic_role": "pod_shell",
+      "pivot": null,
+      "triangle_count": 3140,
+      "bbox_min": [
+        -177.0,
+        -83.0,
+        -11.0
+      ],
+      "bbox_max": [
+        31.0,
+        59.0,
+        35.0
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "POD-VENT",
+      "name": "Bottom Sensor Aperture / ePTFE Vent Gland",
+      "subsystem": "Subsystem 1 \u00b7 Detachable Sensor Pod",
+      "subsystem_num": 1,
+      "category": "Environmental Port",
+      "dimensions_mm": "18.0 \u00d7 19.5 \u00d7 18.0 mm (Original Fusion CAD)",
+      "material": "IP66 Polyamide Housing + ePTFE Membrane",
+      "interface": "Threaded Bottom Shell Port",
+      "working_role": "Allows ambient cargo air and VOC molecules to reach bottom-ported SHT31 & SGP40 while blocking liquid water.",
+      "failure_prevented": "Prevents condensation buildup and sensor drowning during washdown cycles.",
+      "color_hex": "#191919",
+      "emissive_hex": "#000000",
+      "opacity": 1.0,
+      "metallic": 0.1,
+      "roughness": 0.44,
+      "explode_vec": [
+        0.0,
+        -28.0,
+        -12.0
+      ],
+      "callout_anchor": [
+        -61.0,
+        -83.25,
+        10.0
+      ],
+      "dynamic_role": "pod_shell",
+      "pivot": null,
+      "triangle_count": 612,
+      "bbox_min": [
+        -70.0,
+        -93.0,
+        1.0199999809265137
+      ],
+      "bbox_max": [
+        -52.0,
+        -73.5,
+        18.979999542236328
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "POD-PCB",
+      "name": "Custom Rev G PCB (1.5 mm Thermal Slot) + Stand-offs",
+      "subsystem": "Subsystem 1 \u00b7 Detachable Sensor Pod",
+      "subsystem_num": 1,
+      "category": "Electronics / PCB",
+      "dimensions_mm": "132.0 \u00d7 96.0 \u00d7 9.0 mm (Original Fusion CAD)",
+      "material": "1.6 mm FR4 Matte Green + Solder Mask",
+      "interface": "4\u00d7 Corner Stand-offs + Milled Thermal Isolation Slot",
+      "working_role": "2-layer PCB integrating ESP32-S3, bottom-ported sensors, ATECC608C, W25Q128, and a 1.5 mm milled thermal slot isolating SHT31 from hot components.",
+      "failure_prevented": "Prevents SGP40 MOx micro-hotplate and PMIC heat from skewing ambient SHT31 accuracy.",
+      "color_hex": "#449648",
+      "emissive_hex": "#000000",
+      "opacity": 1.0,
+      "metallic": 0.1,
+      "roughness": 0.44,
+      "explode_vec": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "callout_anchor": [
+        -79.0,
+        -6.0,
+        0.1
+      ],
+      "dynamic_role": "pod_core",
+      "pivot": null,
+      "triangle_count": 1980,
+      "bbox_min": [
+        -145.0,
+        -54.0,
+        -4.400000095367432
+      ],
+      "bbox_max": [
+        -13.0,
+        42.0,
+        4.599999904632568
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "POD-MCU",
+      "name": "ESP32-S3-WROOM-1-N8 Host MCU",
+      "subsystem": "Subsystem 1 \u00b7 Detachable Sensor Pod",
+      "subsystem_num": 1,
+      "category": "Compute & Wireless",
+      "dimensions_mm": "18.0 \u00d7 25.5 \u00d7 3.1 mm (Original Fusion CAD)",
+      "material": "PCB Module + Stamped RF Shield",
+      "interface": "16 MB Flash + 8 MB PSRAM \u00b7 UART / BLE / ESP-NOW",
+      "working_role": "Runs Sensirion Gas Index compensation, thermos-fraud delta checks, ATECC608C signing, W25Q128 buffering, and dual UART/BLE transport.",
+      "failure_prevented": "Enables sub-zero low-power sampling and seamless docked/undocked telemetry handoff.",
+      "color_hex": "#191919",
+      "emissive_hex": "#000000",
+      "opacity": 1.0,
+      "metallic": 0.1,
+      "roughness": 0.44,
+      "explode_vec": [
+        0.0,
+        0.0,
+        22.0
+      ],
+      "callout_anchor": [
+        -81.0,
+        22.75,
+        3.15
+      ],
+      "dynamic_role": "pod_core",
+      "pivot": null,
+      "triangle_count": 24,
+      "bbox_min": [
+        -90.0,
+        10.0,
+        1.600000023841858
+      ],
+      "bbox_max": [
+        -72.0,
+        35.5,
+        4.699999809265137
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "POD-SHT31",
+      "name": "SHT31 Ambient Temp & RH Sensor",
+      "subsystem": "Subsystem 1 \u00b7 Detachable Sensor Pod",
+      "subsystem_num": 1,
+      "category": "Environmental Sensor",
+      "dimensions_mm": "2.4 \u00d7 2.4 \u00d7 0.9 mm (Original Fusion CAD)",
+      "material": "Sensirion DFN-8 on Isolated PCB Island",
+      "interface": "I2C 0x44 \u00b7 -40..+125 \u00b0C & %RH",
+      "working_role": "Measures chilled cargo air across the 1.5 mm milled thermal slot and feeds live temp/RH compensation to SGP40.",
+      "failure_prevented": "Eliminates internal PCB self-heating offset on precision cold-chain air measurements.",
+      "color_hex": "#191919",
+      "emissive_hex": "#000000",
+      "opacity": 1.0,
+      "metallic": 0.1,
+      "roughness": 0.44,
+      "explode_vec": [
+        -14.0,
+        -10.0,
+        20.0
+      ],
+      "callout_anchor": [
+        -137.0,
+        -46.0,
+        2.03
+      ],
+      "dynamic_role": "pod_core",
+      "pivot": null,
+      "triangle_count": 12,
+      "bbox_min": [
+        -138.22000122070312,
+        -47.220001220703125,
+        1.600000023841858
+      ],
+      "bbox_max": [
+        -135.77999877929688,
+        -44.779998779296875,
+        2.450000047683716
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "POD-SGP40",
+      "name": "SGP40 MOx VOC Gas Sensor",
+      "subsystem": "Subsystem 1 \u00b7 Detachable Sensor Pod",
+      "subsystem_num": 1,
+      "category": "Spoilage / Leak Sensor",
+      "dimensions_mm": "2.5 \u00d7 2.5 \u00d7 0.9 mm (Original Fusion CAD)",
+      "material": "Sensirion DFN-4 MOx Hotplate Sensor",
+      "interface": "I2C 0x59 \u00b7 Gas Index 1\u2013500",
+      "working_role": "Detects biogenic amines, ethylene ripening bursts, or ammonia/refrigerant leaks inside the cargo hold.",
+      "failure_prevented": "Catches cargo spoilage hours before bulk temperature rise occurs.",
+      "color_hex": "#191919",
+      "emissive_hex": "#000000",
+      "opacity": 1.0,
+      "metallic": 0.1,
+      "roughness": 0.44,
+      "explode_vec": [
+        14.0,
+        -10.0,
+        20.0
+      ],
+      "callout_anchor": [
+        -40.0,
+        -46.0,
+        2.05
+      ],
+      "dynamic_role": "pod_core",
+      "pivot": null,
+      "triangle_count": 12,
+      "bbox_min": [
+        -41.25,
+        -47.25,
+        1.600000023841858
+      ],
+      "bbox_max": [
+        -38.75,
+        -44.75,
+        2.5
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "POD-MLX90614",
+      "name": "MLX90614ESF Downward 35\u00b0 IR Pyrometer",
+      "subsystem": "Subsystem 1 \u00b7 Detachable Sensor Pod",
+      "subsystem_num": 1,
+      "category": "Anti-Fraud IR Pyrometer",
+      "dimensions_mm": "9.1 \u00d7 9.1 \u00d7 4.2 mm (Original Fusion CAD)",
+      "material": "TO-39 Metal Can + Germanium IR Window",
+      "interface": "I2C 0x5A \u00b7 Underside 35\u00b0 FOV",
+      "working_role": "Continuously measures real cargo surface temperature; divergence |SHT31 - MLX90614| > 4.5 \u00b0C flags thermos/cup spoofing.",
+      "failure_prevented": "Stops physical sensor tampering where attackers pack ice around the probe.",
+      "color_hex": "#cbcbcb",
+      "emissive_hex": "#000000",
+      "opacity": 1.0,
+      "metallic": 0.78,
+      "roughness": 0.28,
+      "explode_vec": [
+        0.0,
+        -18.0,
+        -14.0
+      ],
+      "callout_anchor": [
+        -115.01,
+        -50.0,
+        -2.1
+      ],
+      "dynamic_role": "pod_core",
+      "pivot": null,
+      "triangle_count": 232,
+      "bbox_min": [
+        -119.55000305175781,
+        -54.54999923706055,
+        -4.199999809265137
+      ],
+      "bbox_max": [
+        -110.45999908447266,
+        -45.45000076293945,
+        -0.0
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "POD-IR-FOV",
+      "name": "35\u00b0 Narrow-FOV IR Sensing Cone (Visual)",
+      "subsystem": "Subsystem 1 \u00b7 Detachable Sensor Pod",
+      "subsystem_num": 1,
+      "category": "Visual Aid",
+      "dimensions_mm": "35\u00b0 Optical Cone beneath MLX90614",
+      "material": "Optical Field-of-View Aid (35\u00b0 Cone)",
+      "interface": "MLX90614ESF Downward Inspection Zone",
+      "working_role": "Visualizes the 35\u00b0 narrow optical cone inspecting the cargo/pallet surface beneath the Pod.",
+      "failure_prevented": "Highlights how ambient-vs-IR comparison defeats concealed thermos spoofing.",
+      "color_hex": "#e11d48",
+      "emissive_hex": "#be123c",
+      "opacity": 0.36,
+      "metallic": 0.1,
+      "roughness": 0.44,
+      "explode_vec": [
+        0.0,
+        -18.0,
+        -14.0
+      ],
+      "callout_anchor": [
+        -115.0,
+        -100.0,
+        2.0
+      ],
+      "dynamic_role": "ir_cone",
+      "pivot": null,
+      "triangle_count": 128,
+      "bbox_min": [
+        -131.5,
+        -119.0,
+        -14.5
+      ],
+      "bbox_max": [
+        -98.5,
+        -81.0,
+        18.5
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "POD-ADXL345",
+      "name": "ADXL345 3-Axis Shock & Tilt Accelerometer",
+      "subsystem": "Subsystem 1 \u00b7 Detachable Sensor Pod",
+      "subsystem_num": 1,
+      "category": "Inertial / Tamper Sensor",
+      "dimensions_mm": "3.0 \u00d7 5.0 \u00d7 1.0 mm (Original Fusion CAD)",
+      "material": "LGA-14 MEMS Inertial Sensor",
+      "interface": "I2C/SPI + Hardware Wake Interrupt",
+      "working_role": "Logs high-g impacts, carton drops, orientation tilt anomalies, and motion wake events.",
+      "failure_prevented": "Establishes shock custody alongside rough-road vibration tolerance.",
+      "color_hex": "#191919",
+      "emissive_hex": "#000000",
+      "opacity": 1.0,
+      "metallic": 0.1,
+      "roughness": 0.44,
+      "explode_vec": [
+        6.0,
+        6.0,
+        20.0
+      ],
+      "callout_anchor": [
+        -60.0,
+        17.0,
+        2.1
+      ],
+      "dynamic_role": "pod_core",
+      "pivot": null,
+      "triangle_count": 12,
+      "bbox_min": [
+        -61.5,
+        14.5,
+        1.600000023841858
+      ],
+      "bbox_max": [
+        -58.5,
+        19.5,
+        2.5999999046325684
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "POD-ATECC608C",
+      "name": "ATECC608C Hardware Crypto Element",
+      "subsystem": "Subsystem 1 \u00b7 Detachable Sensor Pod",
+      "subsystem_num": 1,
+      "category": "Hardware Security",
+      "dimensions_mm": "4.9 \u00d7 3.9 \u00d7 1.7 mm (Original Fusion CAD)",
+      "material": "SOIC-8 Secure Cryptographic Element",
+      "interface": "I2C 0x60 \u00b7 NIST P-256 ECDSA + SHA-256",
+      "working_role": "Signs every 76-byte telemetry & hash-linked record with hardware-locked ECDSA-P256 keys (zero key extraction).",
+      "failure_prevented": "Prevents packet spoofing, MITM tampering, and log truncation attacks.",
+      "color_hex": "#191919",
+      "emissive_hex": "#000000",
+      "opacity": 1.0,
+      "metallic": 0.1,
+      "roughness": 0.44,
+      "explode_vec": [
+        -8.0,
+        10.0,
+        20.0
+      ],
+      "callout_anchor": [
+        -101.55,
+        21.95,
+        2.45
+      ],
+      "dynamic_role": "pod_core",
+      "pivot": null,
+      "triangle_count": 12,
+      "bbox_min": [
+        -104.0,
+        20.0,
+        1.600000023841858
+      ],
+      "bbox_max": [
+        -99.0999984741211,
+        23.899999618530273,
+        3.299999952316284
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "POD-W25Q128",
+      "name": "W25Q128 16 MB SPI NOR Flash Ring Buffer",
+      "subsystem": "Subsystem 1 \u00b7 Detachable Sensor Pod",
+      "subsystem_num": 1,
+      "category": "Non-Volatile Storage",
+      "dimensions_mm": "3.0 \u00d7 2.0 \u00d7 0.6 mm (Original Fusion CAD)",
+      "material": "SOIC-8/WSON-8 Non-Volatile NOR Flash",
+      "interface": "High-Speed SPI (128 Mbit / 16 MB)",
+      "working_role": "Stores hash-chained signed records offline during RF dropouts or detached transport, replaying chronologically upon re-dock.",
+      "failure_prevented": "Replaces failure-prone removable MicroSD slots with zero-gap audit retention.",
+      "color_hex": "#b8bdc7",
+      "emissive_hex": "#000000",
+      "opacity": 1.0,
+      "metallic": 0.78,
+      "roughness": 0.28,
+      "explode_vec": [
+        -2.0,
+        12.0,
+        20.0
+      ],
+      "callout_anchor": [
+        -95.5,
+        23.0,
+        1.9
+      ],
+      "dynamic_role": "pod_core",
+      "pivot": null,
+      "triangle_count": 12,
+      "bbox_min": [
+        -97.0,
+        22.0,
+        1.600000023841858
+      ],
+      "bbox_max": [
+        -94.0,
+        24.0,
+        2.200000047683716
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "POD-PWR",
+      "name": "ER14505 + TPS63020 + 5.5 V Supercap Power Stage",
+      "subsystem": "Subsystem 1 \u00b7 Detachable Sensor Pod",
+      "subsystem_num": 1,
+      "category": "Sub-Zero Power System",
+      "dimensions_mm": "75.2 \u00d7 51.0 \u00d7 15.1 mm (Original Fusion CAD)",
+      "material": "3.6 V AA Li-SOCl2 (-55 \u00b0C) + Buck-Boost + EDLC",
+      "interface": "Auto Switchover (+5 V Pogo <-> Primary Cells)",
+      "working_role": "Reduces battery draw when Cradle +5 V is present and uses 5.5 V supercap to buffer RF/MOx current spikes at deep-freeze temperatures.",
+      "failure_prevented": "Prevents voltage brownout resets in sub-zero Li-SOCl2 cells during LTE/BLE bursts.",
+      "color_hex": "#57ad71",
+      "emissive_hex": "#000000",
+      "opacity": 1.0,
+      "metallic": 0.1,
+      "roughness": 0.44,
+      "explode_vec": [
+        0.0,
+        -8.0,
+        24.0
+      ],
+      "callout_anchor": [
+        -73.38,
+        -0.5,
+        9.18
+      ],
+      "dynamic_role": "pod_core",
+      "pivot": null,
+      "triangle_count": 420,
+      "bbox_min": [
+        -111.0,
+        -26.0,
+        1.600000023841858
+      ],
+      "bbox_max": [
+        -35.75,
+        25.0,
+        16.75
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "POD-POGO-PADS",
+      "name": "Rear 4-Pin Gold Pogo Contact Pads",
+      "subsystem": "Subsystem 1 \u00b7 Detachable Sensor Pod",
+      "subsystem_num": 1,
+      "category": "Electrical Interface",
+      "dimensions_mm": "9.6 \u00d7 2.0 \u00d7 11.0 mm (Original Fusion CAD)",
+      "material": "ENIG Gold Contacts + Through-PCB Brass Pins",
+      "interface": "4-Pin @ 2.54 mm (+5V, GND, TX, RX)",
+      "working_role": "Routes wired power and UART frames from the Cradle through the sealed rear wall directly into the Pod PCB.",
+      "failure_prevented": "Bypasses steel reefer trailer Faraday RF attenuation while keeping the Pod sealed.",
+      "color_hex": "#f4e5a7",
+      "emissive_hex": "#000000",
+      "opacity": 1.0,
+      "metallic": 0.78,
+      "roughness": 0.28,
+      "explode_vec": [
+        0.0,
+        0.0,
+        -24.0
+      ],
+      "callout_anchor": [
+        -73.0,
+        -33.0,
+        -5.5
+      ],
+      "dynamic_role": "pod_core",
+      "pivot": null,
+      "triangle_count": 1248,
+      "bbox_min": [
+        -77.80999755859375,
+        -34.0,
+        -11.0
+      ],
+      "bbox_max": [
+        -68.19000244140625,
+        -32.0,
+        -0.0
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "CRD-CHASSIS",
+      "name": "Open-Frame Cradle Chassis & Keyed Rails",
+      "subsystem": "Subsystem 2 \u00b7 Universal Docking Cradle",
+      "subsystem_num": 2,
+      "category": "Mechanical Chassis",
+      "dimensions_mm": "208.0 \u00d7 153.9 \u00d7 36.5 mm (Original Fusion CAD)",
+      "material": "Injection-Molded / CNC Polycarbonate",
+      "interface": "Keyed Side Guide Rails + Open Bottom Window",
+      "working_role": "Mechanically guides and retains the Pod against trailer walls while keeping rear pogo pins and bottom sensor ports unobstructed.",
+      "failure_prevented": "Ensures blind single-handed Pod docking without pin bending or airflow blockage.",
+      "color_hex": "#b3b3b3",
+      "emissive_hex": "#000000",
+      "opacity": 1.0,
+      "metallic": 0.1,
+      "roughness": 0.44,
+      "explode_vec": [
+        0.0,
+        0.0,
+        -76.0
+      ],
+      "callout_anchor": [
+        -73.0,
+        -12.03,
+        -2.25
+      ],
+      "dynamic_role": "cradle_body",
+      "pivot": null,
+      "triangle_count": 1532,
+      "bbox_min": [
+        -177.0,
+        -89.0,
+        -20.5
+      ],
+      "bbox_max": [
+        31.0,
+        64.94999694824219,
+        16.0
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "CRD-FLAP",
+      "name": "Cobalt Blue Hinged Top Flap (0\u00b0/105\u00b0) + Zip-Tie Eyelet",
+      "subsystem": "Subsystem 2 \u00b7 Universal Docking Cradle",
+      "subsystem_num": 2,
+      "category": "Passive Retention",
+      "dimensions_mm": "56.0 \u00d7 17.0 \u00d7 73.5 mm (Original Fusion CAD)",
+      "material": "High-Impact Polycarbonate (Cobalt Blue)",
+      "interface": "0\u00b0 Locked / 105\u00b0 Open + Side Zip-Tie Seal Eyelet",
+      "working_role": "Purely mechanical vibration-proof retention replacing frozen solenoids/servos; accepts optional tamper-evident cable ties.",
+      "failure_prevented": "Eliminates active actuator lock-jamming failures while securing the Pod on rough roads.",
+      "color_hex": "#2367b9",
+      "emissive_hex": "#000000",
+      "opacity": 1.0,
+      "metallic": 0.1,
+      "roughness": 0.44,
+      "explode_vec": [
+        0.0,
+        44.0,
+        -68.0
+      ],
+      "callout_anchor": [
+        -73.0,
+        56.5,
+        18.26
+      ],
+      "dynamic_role": "cradle_flap",
+      "pivot": [
+        -73.0,
+        62.0,
+        -15.5
+      ],
+      "triangle_count": 196,
+      "bbox_min": [
+        -101.0,
+        48.0,
+        -18.479999542236328
+      ],
+      "bbox_max": [
+        -45.0,
+        65.0,
+        55.0
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "CRD-HINGE-PIN",
+      "name": "Retaining Flap Stainless Hinge Pin",
+      "subsystem": "Subsystem 2 \u00b7 Universal Docking Cradle",
+      "subsystem_num": 2,
+      "category": "Mechanical Hardware",
+      "dimensions_mm": "61.0 \u00d7 3.0 \u00d7 3.0 mm (Original Fusion CAD)",
+      "material": "304 Stainless Steel Dowel Pin",
+      "interface": "Top Cradle Knuckle Pivot Axis",
+      "working_role": "Forms the mechanical hinge axis allowing 0\u00b0 to 105\u00b0 retaining flap actuation.",
+      "failure_prevented": "Guarantees corrosion-free top-flap articulation inside damp reefers.",
+      "color_hex": "#cbcbcb",
+      "emissive_hex": "#000000",
+      "opacity": 1.0,
+      "metallic": 0.78,
+      "roughness": 0.28,
+      "explode_vec": [
+        0.0,
+        12.0,
+        -76.0
+      ],
+      "callout_anchor": [
+        -73.0,
+        62.0,
+        -15.5
+      ],
+      "dynamic_role": "cradle_body",
+      "pivot": null,
+      "triangle_count": 68,
+      "bbox_min": [
+        -103.5,
+        60.52000045776367,
+        -17.0
+      ],
+      "bbox_max": [
+        -42.5,
+        63.47999954223633,
+        -14.0
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "CRD-VHB",
+      "name": "3M VHB Sub-Zero Mounting Foam Plate",
+      "subsystem": "Subsystem 2 \u00b7 Universal Docking Cradle",
+      "subsystem_num": 2,
+      "category": "Zero-Drill Mount",
+      "dimensions_mm": "192.0 \u00d7 112.0 \u00d7 1.1 mm (Original Fusion CAD)",
+      "material": "3M VHB Acrylic Foam Pad / Backplate",
+      "interface": "Rear Trailer Wall Bond + Inspection Windows",
+      "working_role": "Bonds Cradle flush onto refrigerated FRP/stainless walls without drilling thermal insulation voids.",
+      "failure_prevented": "Preserves reefer wall R-value and enables rapid retrofit installation.",
+      "color_hex": "#dbbc7e",
+      "emissive_hex": "#000000",
+      "opacity": 1.0,
+      "metallic": 0.1,
+      "roughness": 0.44,
+      "explode_vec": [
+        0.0,
+        0.0,
+        -108.0
+      ],
+      "callout_anchor": [
+        -73.0,
+        -31.0,
+        -21.05
+      ],
+      "dynamic_role": "cradle_body",
+      "pivot": null,
+      "triangle_count": 128,
+      "bbox_min": [
+        -169.0,
+        -87.0,
+        -21.600000381469727
+      ],
+      "bbox_max": [
+        23.0,
+        25.0,
+        -20.5
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "CRD-ETRACK",
+      "name": "Dual Spring-Steel E-Track Cargo Clips",
+      "subsystem": "Subsystem 2 \u00b7 Universal Docking Cradle",
+      "subsystem_num": 2,
+      "category": "Zero-Drill Mount",
+      "dimensions_mm": "222.0 \u00d7 22.0 \u00d7 5.5 mm (Original Fusion CAD)",
+      "material": "Zinc-Plated Spring Steel Brackets",
+      "interface": "Standard Logistic E-Track Rails",
+      "working_role": "Provides optional mechanical tool-free anchoring onto standard trailer E-Track slotted rails.",
+      "failure_prevented": "Prevents shear peeling under heavy payload vibration.",
+      "color_hex": "#cbcbcb",
+      "emissive_hex": "#000000",
+      "opacity": 1.0,
+      "metallic": 0.78,
+      "roughness": 0.28,
+      "explode_vec": [
+        0.0,
+        0.0,
+        -96.0
+      ],
+      "callout_anchor": [
+        -73.0,
+        -37.0,
+        -20.75
+      ],
+      "dynamic_role": "cradle_body",
+      "pivot": null,
+      "triangle_count": 48,
+      "bbox_min": [
+        -184.0,
+        -48.0,
+        -23.5
+      ],
+      "bbox_max": [
+        38.0,
+        -26.0,
+        -18.0
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "CRD-D2F01L",
+      "name": "Omron D2F-01L Wall-Contact Tamper Switch + Plunger",
+      "subsystem": "Subsystem 2 \u00b7 Universal Docking Cradle",
+      "subsystem_num": 2,
+      "category": "Detect-Only Anti-Tamper",
+      "dimensions_mm": "12.8 \u00d7 6.5 \u00d7 9.4 mm (Original Fusion CAD)",
+      "material": "Switch Housing + Brass 1.5 mm Wall Plunger",
+      "interface": "Normally-Armed Wall Loop GPIO Interrupt",
+      "working_role": "Plunger protrudes behind the 3M VHB plane; prying the Cradle off the trailer wall immediately trips Gateway CRADLE_WALL_PRY alert + 85 dB buzzer.",
+      "failure_prevented": "Provides instant physical pry-off detection without brittle motorized latches.",
+      "color_hex": "#f4e5a7",
+      "emissive_hex": "#000000",
+      "opacity": 1.0,
+      "metallic": 0.78,
+      "roughness": 0.28,
+      "explode_vec": [
+        0.0,
+        -8.0,
+        -124.0
+      ],
+      "callout_anchor": [
+        -35.5,
+        -45.5,
+        -18.4
+      ],
+      "dynamic_role": "tamper_plunger",
+      "pivot": null,
+      "triangle_count": 212,
+      "bbox_min": [
+        -41.900001525878906,
+        -48.75,
+        -23.100000381469727
+      ],
+      "bbox_max": [
+        -29.100000381469727,
+        -42.25,
+        -13.699999809265137
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "CRD-POGO-PINS",
+      "name": "4-Pin Gold Spring Pogo Pin Header",
+      "subsystem": "Subsystem 2 \u00b7 Universal Docking Cradle",
+      "subsystem_num": 2,
+      "category": "Power & UART Bridge",
+      "dimensions_mm": "9.1 \u00d7 1.5 \u00d7 6.5 mm (Original Fusion CAD)",
+      "material": "Gold-Plated Brass Spring Pins",
+      "interface": "4-Pin @ 2.54 mm (+5V, GND, TX, RX)",
+      "working_role": "Delivers continuous +5 V cab power and reliable 115200 baud UART link when mated to the Pod rear pads.",
+      "failure_prevented": "Eliminates RF dead zones inside aluminum/steel cargo trailers.",
+      "color_hex": "#f4e5a7",
+      "emissive_hex": "#000000",
+      "opacity": 1.0,
+      "metallic": 0.78,
+      "roughness": 0.28,
+      "explode_vec": [
+        0.0,
+        0.0,
+        -76.0
+      ],
+      "callout_anchor": [
+        -73.0,
+        -33.0,
+        -14.25
+      ],
+      "dynamic_role": "cradle_body",
+      "pivot": null,
+      "triangle_count": 1472,
+      "bbox_min": [
+        -77.55999755859375,
+        -33.75,
+        -17.5
+      ],
+      "bbox_max": [
+        -68.44000244140625,
+        -32.25,
+        -11.0
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "ENV-WALL",
+      "name": "Reefer Cargo Wall Plane (Context Reference)",
+      "subsystem": "Subsystem 2 \u00b7 Universal Docking Cradle",
+      "subsystem_num": 2,
+      "category": "Context Reference",
+      "dimensions_mm": "260.0 \u00d7 195.0 \u00d7 6.0 mm Context Plane",
+      "material": "FRP / Stainless Insulated Trailer Wall",
+      "interface": "Flush Reference behind 3M VHB & D2F-01L Plunger",
+      "working_role": "Shows how the Cradle rests flush against the trailer wall so prying breaks wall contact on the rear D2F-01L plunger.",
+      "failure_prevented": "Demonstrates zero-drill flush mounting and instant wall-pry separation.",
+      "color_hex": "#cbd5e1",
+      "emissive_hex": "#000000",
+      "opacity": 0.45,
+      "metallic": 0.1,
+      "roughness": 0.8,
+      "explode_vec": [
+        0.0,
+        0.0,
+        -148.0
+      ],
+      "callout_anchor": [
+        -73.0,
+        8.0,
+        -25.8
+      ],
+      "dynamic_role": "env_wall",
+      "pivot": null,
+      "triangle_count": 12,
+      "bbox_min": [
+        -203.0,
+        -89.5,
+        -28.799999237060547
+      ],
+      "bbox_max": [
+        57.0,
+        105.5,
+        -22.799999237060547
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "GW-CASE-LID",
+      "name": "Gateway ABS Front Cover Lid",
+      "subsystem": "Subsystem 3 \u00b7 In-Cab Telematics Gateway",
+      "subsystem_num": 3,
+      "category": "Enclosure",
+      "dimensions_mm": "115.0 \u00d7 95.0 \u00d7 3.5 mm (Original Fusion CAD)",
+      "material": "Matte Black Flame-Retardant ABS",
+      "interface": "Removable Cover + 5-Hole Speaker Grille + RGB Port",
+      "working_role": "Protects Gateway electronics with acoustically vented piezo buzzer holes and translucent RGB light pipe aperture.",
+      "failure_prevented": "Directs 85 dB cab audio alert clearly toward the driver while shielding wiring.",
+      "color_hex": "#191919",
+      "emissive_hex": "#000000",
+      "opacity": 1.0,
+      "metallic": 0.1,
+      "roughness": 0.44,
+      "explode_vec": [
+        0.0,
+        0.0,
+        48.0
+      ],
+      "callout_anchor": [
+        142.5,
+        -25.5,
+        18.75
+      ],
+      "dynamic_role": "gw_shell",
+      "pivot": null,
+      "triangle_count": 468,
+      "bbox_min": [
+        85.0,
+        -73.0,
+        17.0
+      ],
+      "bbox_max": [
+        200.0,
+        22.0,
+        20.5
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "GW-CASE-BASE",
+      "name": "Gateway ABS Enclosure Base",
+      "subsystem": "Subsystem 3 \u00b7 In-Cab Telematics Gateway",
+      "subsystem_num": 3,
+      "category": "Enclosure",
+      "dimensions_mm": "115.0 \u00d7 95.0 \u00d7 25.0 mm (Original Fusion CAD)",
+      "material": "Matte Black ABS + SMA Bulkhead Port",
+      "interface": "Dash / Cab Wall Mount + Harness Pass-Through",
+      "working_role": "Houses Gateway main PCB, SMA bulkhead boss, and vehicle 12/24 V + Cradle wiring glands.",
+      "failure_prevented": "Isolates cab electronics from dash vibration and 24 V transients.",
+      "color_hex": "#191919",
+      "emissive_hex": "#000000",
+      "opacity": 1.0,
+      "metallic": 0.1,
+      "roughness": 0.44,
+      "explode_vec": [
+        0.0,
+        0.0,
+        -42.0
+      ],
+      "callout_anchor": [
+        142.5,
+        -25.5,
+        4.5
+      ],
+      "dynamic_role": "gw_shell",
+      "pivot": null,
+      "triangle_count": 468,
+      "bbox_min": [
+        85.0,
+        -73.0,
+        -8.0
+      ],
+      "bbox_max": [
+        200.0,
+        22.0,
+        17.0
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "GW-MCU",
+      "name": "Gateway Main PCB + ESP32-WROOM-32D",
+      "subsystem": "Subsystem 3 \u00b7 In-Cab Telematics Gateway",
+      "subsystem_num": 3,
+      "category": "Compute & Wireless",
+      "dimensions_mm": "105.0 \u00d7 80.0 \u00d7 4.7 mm (Original Fusion CAD)",
+      "material": "1.6 mm FR4 Green PCB + ESP32-WROOM-32D",
+      "interface": "UART Bridge + Wi-Fi/BLE + SPI + AT Modem",
+      "working_role": "Polls Cradle UART and D2F-01L tamper loop, switches to BLE/ESP-NOW on undock, appends GPS, and manages LTE cloud retries.",
+      "failure_prevented": "Decouples power-hungry cellular/GPS uplinks from battery-powered cargo Pod.",
+      "color_hex": "#449648",
+      "emissive_hex": "#000000",
+      "opacity": 1.0,
+      "metallic": 0.1,
+      "roughness": 0.44,
+      "explode_vec": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "callout_anchor": [
+        142.5,
+        -28.0,
+        0.35
+      ],
+      "dynamic_role": "gw_core",
+      "pivot": null,
+      "triangle_count": 328,
+      "bbox_min": [
+        90.0,
+        -68.0,
+        -2.0
+      ],
+      "bbox_max": [
+        195.0,
+        12.0,
+        2.700000047683716
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "GW-LORA",
+      "name": "SX1262/78 433 MHz LoRa + SMA Whip Antenna",
+      "subsystem": "Subsystem 3 \u00b7 In-Cab Telematics Gateway",
+      "subsystem_num": 3,
+      "category": "Sub-GHz Radio",
+      "dimensions_mm": "16.5 \u00d7 168.8 \u00d7 11.0 mm (Original Fusion CAD)",
+      "material": "SPI LoRa Module + Brass SMA + 433 MHz Rubber Whip",
+      "interface": "SPI Transceiver + External SMA Coax",
+      "working_role": "Maintains long-range sub-GHz telemetry/mesh capability when parked or operating multi-trailer yards.",
+      "failure_prevented": "Extends Pod/Gateway coverage beyond metallic blind spots.",
+      "color_hex": "#f4e5a7",
+      "emissive_hex": "#000000",
+      "opacity": 1.0,
+      "metallic": 0.78,
+      "roughness": 0.28,
+      "explode_vec": [
+        -12.0,
+        18.0,
+        14.0
+      ],
+      "callout_anchor": [
+        102.75,
+        64.38,
+        5.08
+      ],
+      "dynamic_role": "gw_core",
+      "pivot": null,
+      "triangle_count": 1094,
+      "bbox_min": [
+        94.5,
+        -20.0,
+        -0.4000000059604645
+      ],
+      "bbox_max": [
+        111.0,
+        148.75,
+        10.550000190734863
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "GW-CELL",
+      "name": "A7672S / SIM7080G Cellular Modem",
+      "subsystem": "Subsystem 3 \u00b7 In-Cab Telematics Gateway",
+      "subsystem_num": 3,
+      "category": "Cloud Uplink",
+      "dimensions_mm": "17.6 \u00d7 15.7 \u00d7 2.4 mm (Original Fusion CAD)",
+      "material": "LTE Cat-1 / NB-IoT / GNSS LGA Module",
+      "interface": "UART AT-Commands \u00b7 HTTPS/MQTT Upload",
+      "working_role": "Streams signed 184-byte Gateway envelopes and real-time wall-pry alarms to the cloud API.",
+      "failure_prevented": "Eliminates dead-zone telemetry blackouts via carrier fallback and retry queues.",
+      "color_hex": "#cbcbcb",
+      "emissive_hex": "#000000",
+      "opacity": 1.0,
+      "metallic": 0.78,
+      "roughness": 0.28,
+      "explode_vec": [
+        14.0,
+        -12.0,
+        20.0
+      ],
+      "callout_anchor": [
+        169.8,
+        -48.15,
+        0.8
+      ],
+      "dynamic_role": "gw_core",
+      "pivot": null,
+      "triangle_count": 12,
+      "bbox_min": [
+        161.0,
+        -56.0,
+        -0.4000000059604645
+      ],
+      "bbox_max": [
+        178.60000610351562,
+        -40.29999923706055,
+        2.0
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "GW-GPS",
+      "name": "Active GPS Ceramic Patch Antenna (25\u00d725 mm)",
+      "subsystem": "Subsystem 3 \u00b7 In-Cab Telematics Gateway",
+      "subsystem_num": 3,
+      "category": "GNSS Positioning",
+      "dimensions_mm": "25.0 \u00d7 25.0 \u00d7 4.0 mm (Original Fusion CAD)",
+      "material": "High-Gain Ceramic Dielectric Patch",
+      "interface": "GNSS L1 Active Feed",
+      "working_role": "Stamps every frame with live latitude, longitude, satellite count, and accurate UTC epoch time.",
+      "failure_prevented": "Provides forensic geolocation for every tamper event without needing an external DS3231 RTC on the Pod.",
+      "color_hex": "#dbbc7e",
+      "emissive_hex": "#000000",
+      "opacity": 1.0,
+      "metallic": 0.1,
+      "roughness": 0.44,
+      "explode_vec": [
+        14.0,
+        12.0,
+        22.0
+      ],
+      "callout_anchor": [
+        171.5,
+        -9.5,
+        1.6
+      ],
+      "dynamic_role": "gw_core",
+      "pivot": null,
+      "triangle_count": 12,
+      "bbox_min": [
+        159.0,
+        -22.0,
+        -0.4000000059604645
+      ],
+      "bbox_max": [
+        184.0,
+        3.0,
+        3.5999999046325684
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "GW-BUCK",
+      "name": "MP1584 (9\u201336 V) Vehicle DC-DC Buck Stage",
+      "subsystem": "Subsystem 3 \u00b7 In-Cab Telematics Gateway",
+      "subsystem_num": 3,
+      "category": "Vehicle Power Stage",
+      "dimensions_mm": "22.0 \u00d7 17.0 \u00d7 4.0 mm (Original Fusion CAD)",
+      "material": "Wide-Input Step-Down Converter PCB",
+      "interface": "9\u201336 V Truck Battery -> Regulated +5 V Rail",
+      "working_role": "Converts noisy 12 V / 24 V automotive alternator rails into clean +5 V for Gateway and Cradle pogo bus.",
+      "failure_prevented": "Protects sensitive RF & logic rails from truck alternator load-dump spikes.",
+      "color_hex": "#b8bdc7",
+      "emissive_hex": "#000000",
+      "opacity": 1.0,
+      "metallic": 0.78,
+      "roughness": 0.28,
+      "explode_vec": [
+        0.0,
+        -16.0,
+        20.0
+      ],
+      "callout_anchor": [
+        136.0,
+        -49.5,
+        1.6
+      ],
+      "dynamic_role": "gw_core",
+      "pivot": null,
+      "triangle_count": 12,
+      "bbox_min": [
+        125.0,
+        -58.0,
+        -0.4000000059604645
+      ],
+      "bbox_max": [
+        147.0,
+        -41.0,
+        3.5999999046325684
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "GW-BUZZER",
+      "name": "85 dB Piezo Cab Alert Buzzer",
+      "subsystem": "Subsystem 3 \u00b7 In-Cab Telematics Gateway",
+      "subsystem_num": 3,
+      "category": "Driver Alert UI",
+      "dimensions_mm": "12.0 \u00d7 12.0 \u00d7 9.0 mm (Original Fusion CAD)",
+      "material": "Active Piezoelectric Transducer (Blue Housing)",
+      "interface": "PWM Alert Driver (85 dB @ 10 cm)",
+      "working_role": "Sounds unmistakable audible warnings in the vehicle cab upon wall-pry tamper, Pod undock, or cold-chain excursion.",
+      "failure_prevented": "Prevents drivers from ignoring silent dashboard warnings during transit.",
+      "color_hex": "#2367b9",
+      "emissive_hex": "#000000",
+      "opacity": 1.0,
+      "metallic": 0.1,
+      "roughness": 0.44,
+      "explode_vec": [
+        -16.0,
+        -14.0,
+        26.0
+      ],
+      "callout_anchor": [
+        109.99,
+        -48.0,
+        4.1
+      ],
+      "dynamic_role": "gw_buzzer",
+      "pivot": null,
+      "triangle_count": 224,
+      "bbox_min": [
+        104.0,
+        -54.0,
+        -0.4000000059604645
+      ],
+      "bbox_max": [
+        115.98999786376953,
+        -42.0,
+        8.600000381469727
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "GW-RGB",
+      "name": "Cab RGB Status LED Indicator",
+      "subsystem": "Subsystem 3 \u00b7 In-Cab Telematics Gateway",
+      "subsystem_num": 3,
+      "category": "Driver Alert UI",
+      "dimensions_mm": "3.0 \u00d7 3.0 \u00d7 5.0 mm (Original Fusion CAD)",
+      "material": "Tricolor Optical Diffuser Pipe",
+      "interface": "ESP32-WROOM-32D PWM RGB",
+      "working_role": "Shows green (compliant docked), amber (undocked/BLE or VOC warning), or flashing red (excursion/wall pry).",
+      "failure_prevented": "Gives drivers zero-glare glanceable status aligned with lid light port.",
+      "color_hex": "#b8bdc7",
+      "emissive_hex": "#000000",
+      "opacity": 1.0,
+      "metallic": 0.78,
+      "roughness": 0.28,
+      "explode_vec": [
+        18.0,
+        0.0,
+        24.0
+      ],
+      "callout_anchor": [
+        183.0,
+        -31.0,
+        2.1
+      ],
+      "dynamic_role": "gw_rgb",
+      "pivot": null,
+      "triangle_count": 192,
+      "bbox_min": [
+        181.5,
+        -32.5,
+        -0.4000000059604645
+      ],
+      "bbox_max": [
+        184.5,
+        -29.5,
+        4.599999904632568
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "GW-HARNESS",
+      "name": "5.08 mm Vehicle Power & Dock Harness Block",
+      "subsystem": "Subsystem 3 \u00b7 In-Cab Telematics Gateway",
+      "subsystem_num": 3,
+      "category": "Cradle Interconnect",
+      "dimensions_mm": "10.0 \u00d7 20.0 \u00d7 7.5 mm (Original Fusion CAD)",
+      "material": "High-Current Screw Terminal Block",
+      "interface": "12/24 V Truck In + 5-Wire Cradle Bus",
+      "working_role": "Routes +5 V, GND, UART TX/RX, and the D2F-01L wall-tamper loop between cab and cargo trailer wall.",
+      "failure_prevented": "Withstands heavy truck vibration better than unlatched jumper wires.",
+      "color_hex": "#2367b9",
+      "emissive_hex": "#000000",
+      "opacity": 1.0,
+      "metallic": 0.1,
+      "roughness": 0.44,
+      "explode_vec": [
+        -22.0,
+        -14.0,
+        20.0
+      ],
+      "callout_anchor": [
+        96.0,
+        -53.0,
+        3.35
+      ],
+      "dynamic_role": "gw_core",
+      "pivot": null,
+      "triangle_count": 12,
+      "bbox_min": [
+        91.0,
+        -63.0,
+        -0.4000000059604645
+      ],
+      "bbox_max": [
+        101.0,
+        -43.0,
+        7.099999904632568
+      ],
+      "has_vert_colors": true
+    },
+    {
+      "id": "GW-FPC",
+      "name": "10-Pin FPC Expansion Header",
+      "subsystem": "Subsystem 3 \u00b7 In-Cab Telematics Gateway",
+      "subsystem_num": 3,
+      "category": "Diagnostic / Expansion",
+      "dimensions_mm": "10.0 \u00d7 8.0 \u00d7 1.5 mm (Original Fusion CAD)",
+      "material": "ZIF Fine-Pitch Ribbon Connector",
+      "interface": "Reserved Accessory / Debug I/O",
+      "working_role": "Reserved diagnostic and accessory expansion interface on Gateway PCB.",
+      "failure_prevented": "Supports future cab display or CAN/J1939 vehicle bus expansion without PCB respin.",
+      "color_hex": "#b8bdc7",
+      "emissive_hex": "#000000",
+      "opacity": 1.0,
+      "metallic": 0.78,
+      "roughness": 0.28,
+      "explode_vec": [
+        8.0,
+        0.0,
+        18.0
+      ],
+      "callout_anchor": [
+        158.0,
+        -27.0,
+        0.35
+      ],
+      "dynamic_role": "gw_core",
+      "pivot": null,
+      "triangle_count": 12,
+      "bbox_min": [
+        153.0,
+        -31.0,
+        -0.4000000059604645
+      ],
+      "bbox_max": [
+        163.0,
+        -23.0,
+        1.100000023841858
+      ],
+      "has_vert_colors": true
+    }
+  ]
+}

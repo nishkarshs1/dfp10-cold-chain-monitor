@@ -1,0 +1,32 @@
+{
+  "name": "active-interlock-sensor-pod",
+  "version": "2.0.0",
+  "description": "Ultra-low-power, IP67 cold-chain telemetry sensor node PCB designed in tscircuit (React/TSX)",
+  "main": "src/index.tsx",
+  "scripts": {
+    "dev": "tsci dev",
+    "build": "tsci build",
+    "export:kicad": "tsci export --kicad",
+    "export:gerber": "tsci export --gerber",
+    "export:gltf": "tsci export --gltf"
+  },
+  "keywords": [
+    "tscircuit",
+    "react-hardware",
+    "pcb-design",
+    "cold-chain",
+    "ip67",
+    "esp32-s3",
+    "low-power"
+  ],
+  "author": "Hardware & RF Engineering Team",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@tscircuit/core": "^0.0.230",
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.5",
+    "typescript": "^5.5.4"
+  }
+}

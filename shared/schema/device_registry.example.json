@@ -1,0 +1,24 @@
+{
+  "devices": [
+    {
+      "pod_id": "0x10DF0001",
+      "pod_label": "POD-PHARMA-01",
+      "cargo_profile": "Vaccines (2°C to 8°C)",
+      "temp_min_c": 2.0,
+      "temp_max_c": 8.0,
+      "voc_max_index": 180,
+      "atecc608c_serial_hex": "0123A1B2C3D4E5F6EE",
+      "pubkey_xy_hex": "placeholder_provisioned_on_first_run"
+    },
+    {
+      "pod_id": "0x10DF0002",
+      "pod_label": "POD-FROZEN-02",
+      "cargo_profile": "Biologics / Frozen (-25°C to -15°C)",
+      "temp_min_c": -25.0,
+      "temp_max_c": -15.0,
+      "voc_max_index": 200,
+      "atecc608c_serial_hex": "0123B2C3D4E5F607EE",
+      "pubkey_xy_hex": "placeholder_provisioned_on_first_run"
+    }
+  ]
+}

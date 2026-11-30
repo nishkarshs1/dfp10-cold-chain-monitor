@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vercel/
+dist/
+cloud-dashboard/data/*.db-wal
+cloud-dashboard/data/*.db-shm
+
+# Local report/patent/poster artifacts kept out of lightweight GitHub deploy repo
+/patents/
+/final_patent_dossier/
+/component_bom_dossier/
+/posters/
+/samplePoster/
+/*.pdf
+/*.docx
+/*.png
+/*.html
+/*.py
+!api/**/*.py
+!cloud-dashboard/**/*.py
+!project-showcase/**/*.py

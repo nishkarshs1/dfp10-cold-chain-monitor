@@ -1,0 +1,70 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/index.py",
+      "use": "@vercel/python",
+      "config": {
+        "includeFiles": [
+          "cloud-dashboard/backend/**",
+          "cloud-dashboard/data/**",
+          "shared/**"
+        ]
+      }
+    },
+    {
+      "src": "cloud-dashboard/frontend/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "project-showcase/index.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "project-showcase/css/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "project-showcase/js/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "project-showcase/cad-models/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/api/index.py"
+    },
+    {
+      "src": "/ws/(.*)",
+      "dest": "/api/index.py"
+    },
+    {
+      "src": "/static/(.*)",
+      "dest": "/cloud-dashboard/frontend/$1"
+    },
+    {
+      "src": "/showcase",
+      "status": 308,
+      "headers": {
+        "Location": "/showcase/"
+      }
+    },
+    {
+      "src": "/showcase/",
+      "dest": "/project-showcase/index.html"
+    },
+    {
+      "src": "/showcase/(.*)",
+      "dest": "/project-showcase/$1"
+    },
+    {
+      "src": "/",
+      "dest": "/cloud-dashboard/frontend/index.html"
+    }
+  ]
+}

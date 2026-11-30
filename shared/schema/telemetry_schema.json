@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DFP-10 Cold Chain Telemetry & Security Schema",
+  "version": "1.0.0",
+  "protocol_magic": "0xDF10",
+  "pod_frame_bytes": 142,
+  "gw_envelope_bytes": 184,
+  "transports": ["UART_POGO", "BLE_GATT", "ESP_NOW", "LORA_433"],
+  "modes": {
+    "0": "INIT",
+    "1": "FAST",
+    "2": "PRODUCT",
+    "3": "CHECK",
+    "4": "STANDBY"
+  },
+  "tamper_flags": {
+    "0": "POD_UNDOCKED",
+    "1": "CRADLE_WALL_PRY",
+    "2": "SHOCK_IMPACT",
+    "3": "TILT_DROP",
+    "4": "TEMP_HIGH",
+    "5": "TEMP_LOW",
+    "6": "THERMOS_ANOMALY",
+    "7": "VOC_SPIKE",
+    "8": "SENSOR_FAULT",
+    "9": "CRYPTO_FAULT",
+    "10": "FLASH_WRAP",
+    "11": "WIRELESS_LINK"
+  },
+  "crypto": {
+    "element": "ATECC608C",
+    "curve": "NIST P-256 (secp256r1)",
+    "hash": "SHA-256",
+    "signed_byte_range": [0, 76],
+    "signature_format": "raw_64_r_concat_s"
+  }
+}
