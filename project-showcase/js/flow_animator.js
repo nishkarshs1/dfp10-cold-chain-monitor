@@ -41,12 +41,12 @@
       cloudEvent: "GPS Route + Charts",
       latency: "End-to-End Cycle: 1 Hz Pod LoRa TX (Cradle Passive)",
       speedMult: 1.0,
-      pktColor: "#0284c7",
+      pktColor: "#f0704f",
       cloudColor: "#16a34a",
       sirenActive: false,
       undocked: false,
       pried: false,
-      irColor: "#0ea5e9",
+      irColor: "#f38f65",
       ledMode: "PRODUCT",
     },
     thermos: {
@@ -98,7 +98,7 @@
       sirenActive: false,
       undocked: true,
       pried: false,
-      irColor: "#0ea5e9",
+      irColor: "#f38f65",
       ledMode: "CHECK",
     },
     pry: {
@@ -147,11 +147,11 @@
 
     // Pre-resolved SVG path specs
     const tracks = [
-      { id: "path-sens-crypto", key: "sens", phases: [0.0, 0.5], color: "#0ea5e9", r: 4.0, speed: 0.72 },
+      { id: "path-sens-crypto", key: "sens", phases: [0.0, 0.5], color: "#f38f65", r: 4.0, speed: 0.72 },
       { id: "path-crypto-frame", key: "crypto", phases: [0.25, 0.75], color: "#7c3aed", r: 4.0, speed: 0.72 },
       { id: "path-d2f-to-pod", key: "d2fPod", phases: [0.0, 0.45], color: "#dc2626", r: 4.2, speed: 0.85 },
       { id: "path-pogo-5v", key: "pwr5v", phases: [0.0, 0.5], color: "#16a34a", r: 3.6, speed: 0.55 },
-      { id: "path-lora-link", key: "lora", phases: [0.0, 0.35, 0.7], color: "#0284c7", r: 4.8, speed: 0.56 },
+      { id: "path-lora-link", key: "lora", phases: [0.0, 0.35, 0.7], color: "#f0704f", r: 4.8, speed: 0.56 },
       { id: "path-lte-cloud", key: "cloud", phases: [0.0, 0.5], color: "#16a34a", r: 5.0, speed: 0.62, onWrap: true },
     ];
 
@@ -245,7 +245,7 @@
       $("node-cradle-group").style.transform = cfg.pried ? "translate(10px, 0px)" : "translate(0px, 0px)";
 
       // Primary Pod->Gateway 433 MHz LoRa & passive Cradle->Pod lines
-      const loraColor = cfg.pried ? "#dc2626" : cfg.undocked ? "#d97706" : "#0284c7";
+      const loraColor = cfg.pried ? "#dc2626" : cfg.undocked ? "#d97706" : "#f0704f";
       const loraMarker = cfg.pried ? "url(#arrR)" : cfg.undocked ? "url(#arrA)" : "url(#arrB)";
       $("path-lora-link").setAttribute("opacity", "0.95");
       $("path-lora-link").setAttribute("stroke", loraColor);

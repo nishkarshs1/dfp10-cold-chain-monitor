@@ -314,7 +314,7 @@
       float rim = pow(1.0 - max(abs(dot(N, V)), 0.0), 3.0) * 0.14;
       vec3 lit = v_col * (0.42 + 0.58 * d1 + d2) + vec3(spec) + vec3(0.65, 0.82, 1.0) * rim;
       if (u_highlight > 0.5) {
-        lit = mix(lit, vec3(0.15, 0.72, 1.0), 0.38);
+        lit = mix(lit, vec3(0.941, 0.439, 0.310), 0.40);
       }
       outColor = vec4(lit, u_alpha);
     }
@@ -868,7 +868,7 @@
       const gl = this.gl;
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.viewport(0, 0, this.canvas.width, this.canvas.height);
-      gl.clearColor(0.953, 0.969, 0.984, 1.0); // #f3f7fb studio canvas
+      gl.clearColor(1.0, 0.969, 0.945, 1.0); // #fff7f1 warm presentation canvas
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.enable(gl.DEPTH_TEST);
       gl.enable(gl.BLEND);
@@ -955,15 +955,15 @@
         const rw = tw + 12 * dpr;
         const rh = 18 * dpr;
 
-        ctx.fillStyle = isSel ? "#0284c7" : isHov ? "#0f172a" : "rgba(255,255,255,0.88)";
-        ctx.strokeStyle = isSel ? "#0369a1" : "rgba(15,23,42,0.22)";
+        ctx.fillStyle = isSel ? "#f0704f" : isHov ? "#241614" : "rgba(255,250,246,0.92)";
+        ctx.strokeStyle = isSel ? "#eb4a40" : "rgba(240,112,79,0.28)";
         ctx.lineWidth = Math.max(1, dpr);
         ctx.beginPath();
         ctx.roundRect(px, py, rw, rh, 5 * dpr);
         ctx.fill();
         ctx.stroke();
 
-        ctx.fillStyle = isSel || isHov ? "#ffffff" : "#0f172a";
+        ctx.fillStyle = isSel || isHov ? "#ffffff" : "#241614";
         ctx.textBaseline = "middle";
         ctx.fillText(label, px + 6 * dpr, py + rh * 0.5 + 0.5 * dpr);
         ctx.restore();

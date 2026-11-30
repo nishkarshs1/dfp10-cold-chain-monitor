@@ -12,15 +12,15 @@
       title: "Zero-Drill Mount & Arming",
       subtitle: "3M VHB / E-Track + D2F-01L → Pod",
       badge: "Cradle",
-      summary: "The passive Cradle mounts without drilling and feeds +5 V dock power and D2F-01L wall-pry sense directly into the Pod.",
+      summary: "Zero-drill passive cradle feeds +5 V dock power and D2F-01L tamper state to Pod.",
       steps: [
-        "Bond passive Cradle via 3M VHB tape or E-Track clips; rear Omron D2F-01L plunger (1.5 mm) compresses against wall.",
-        "Open Hinged Flap to 105°, slide Pod down keyed rails onto rear passive pogo contacts (+5 V, GND, DOCK, D2F_SENSE).",
-        "Close Flap to 0° and thread zip-tie seal; Cradle sends nothing to Gateway or Cloud."
+        "Mount Cradle via 3M VHB or E-Track; D2F-01L arms against wall.",
+        "Open flap 105° and seat Pod onto rear 4-pin pogo pads.",
+        "Close flap 0°; passive Cradle sends zero external data."
       ],
-      inputs: "Wall contact on D2F-01L + 5V rail",
-      processing: "Passive rail detents + pogo contacts",
-      outputs: "+5 V to Pod; D2F-01L wired into Pod",
+      inputs: "D2F-01L switch + 5 V rail",
+      processing: "Passive detents + pogo contacts",
+      outputs: "+5 V + D2F sense into Pod",
       cadSync: { preset: "cradle", filter: 0, explode: 0, flapOpen: false, podUndocked: false, wallPried: false, mode: "PRODUCT", focusId: "CRD-D2F01L", xray: false }
     },
     {
@@ -28,79 +28,79 @@
       title: "Isolated Multi-Modal Sensing",
       subtitle: "SHT31 + SGP40 (1.5 mm Slot) + 35° IR",
       badge: "Sensors",
-      summary: "Bottom-ported sensors capture ambient, gas, surface IR, and shock readings without hotplate thermal bleed.",
+      summary: "Bottom-ported sensors capture air, VOC, surface IR, and shock without thermal bleed.",
       steps: [
-        "SHT31 samples cargo air (-40..+125 °C, %RH) across the 0.2 µm ePTFE membrane and compensates SGP40 VOC Index.",
-        "1.5 mm milled PCB air slot isolates SGP40 hotplate heat from SHT31.",
-        "Downward MLX90614ESF (35° FOV) reads pallet surface temp; ADXL345 watches impacts & tilt."
+        "SHT31 & SGP40 read air temp, %RH, and VOC across ePTFE.",
+        "1.5 mm milled PCB slot isolates MOx heat from SHT31.",
+        "MLX90614 scans pallet IR temp; ADXL345 logs tilt & impacts."
       ],
       inputs: "Air/VOC + 35° IR + 3-axis accel",
-      processing: "ESP32-S3 fusion & thermos delta",
-      outputs: "Calibrated multi-sensor payload",
+      processing: "ESP32-S3 fusion & thermos check",
+      outputs: "Calibrated multi-sensor frame",
       cadSync: { preset: "pcb", filter: 1, explode: 0.35, flapOpen: false, podUndocked: false, wallPried: false, mode: "PRODUCT", focusId: "POD-PCB", xray: true }
     },
     {
       num: "03",
       title: "Sub-Zero Power & Modes",
-      subtitle: "ER14505 + TPS63020 + 5.5 V Cap + D1–D4",
+      subtitle: "ER14505 + TPS63020 + 5.5 V Cap",
       badge: "Power & UI",
-      summary: "Auto-switches between passive Cradle +5 V dock power and -55 °C rated batteries while showing state on D1–D4 light pipes.",
+      summary: "Auto-switches +5 V dock rail and -55 °C cells with D1–D4 status pipes.",
       steps: [
-        "Reduces ER14505 battery draw automatically whenever passive Cradle +5 V pogo rail is present.",
-        "5.5 V supercap buffers peak 433 MHz LoRa TX / MOx pulses at sub-zero temperatures.",
-        "Firmware/remote commands select FAST, PRODUCT, CHECK, or STANDBY on sealed D1–D4 pipes."
+        "Saves ER14505 cells whenever +5 V pogo rail is active.",
+        "5.5 V supercap buffers 433 MHz LoRa TX peaks in cryo cold.",
+        "Drives sealed D1–D4 light pipes for operational modes."
       ],
-      inputs: "+5 V pogo rail & remote mode cmd",
-      processing: "TPS63020 + mode state machine",
-      outputs: "D1–D4 light pipes & LoRa TX rate",
+      inputs: "+5 V pogo rail & mode state",
+      processing: "TPS63020 + mode controller",
+      outputs: "D1–D4 LEDs & LoRa interval",
       cadSync: { preset: "pod", filter: 1, explode: 0.45, flapOpen: false, podUndocked: false, wallPried: false, mode: "CHECK", focusId: "POD-PWR", xray: true }
     },
     {
       num: "04",
-      title: "ATECC608C Sign & W25Q128 Log",
+      title: "ATECC608C Sign & Flash Log",
       subtitle: "ECDSA P-256 + SHA-256 Ring Buffer",
       badge: "Security",
-      summary: "Hardware cryptography signs every packet and chains it to prior records for tamper-proof offline storage.",
+      summary: "Hardware ECDSA P-256 signs each packet and chains offline flash storage.",
       steps: [
-        "Packs 76-byte body (header + sensors + prior SHA-256 prev_hash).",
-        "ATECC608C generates a 64-byte ECDSA P-256 signature; CRC-16 completes the 142-byte frame.",
-        "Logs frames in W25Q128 (16 MB NOR ring buffer) during RF blackouts or undocked transport."
+        "Packs 76-byte sensor payload + prior SHA-256 hash.",
+        "ATECC608C signs P-256 + CRC-16 into 142 B frame.",
+        "W25Q128 16 MB flash buffers frames during RF dropouts."
       ],
-      inputs: "76 B body + prior record hash",
-      processing: "ATECC608C P-256 hardware sign",
-      outputs: "142 B frame + flash replay queue",
+      inputs: "76 B payload + prev_hash",
+      processing: "ATECC608C P-256 sign",
+      outputs: "142 B frame + flash queue",
       cadSync: { preset: "pcb", filter: 1, explode: 0.4, flapOpen: false, podUndocked: false, wallPried: false, mode: "PRODUCT", focusId: "POD-ATECC608C", xray: true }
     },
     {
       num: "05",
-      title: "Pod-Only 433 MHz LoRa & Anti-Tamper",
-      subtitle: "SX1262/78 LoRa TX (Pod) + D2F-01L Sense",
+      title: "Pod 433 MHz LoRa & Anti-Tamper",
+      subtitle: "SX1278 LoRa TX (Pod) + D2F-01L",
       badge: "Custody Bridge",
-      summary: "Only the Sensor Pod transmits via 433 MHz LoRa to the Gateway (docked or undocked); passive Cradle sends nothing externally.",
+      summary: "Only Sensor Pod TXs telemetry & tamper SOS over 433 MHz LoRa to Gateway.",
       steps: [
-        "Docked or Undocked: Only the Sensor Pod transmits signed 142 B frames via 433 MHz LoRa (SX1262/78) to the Gateway.",
-        "Undocked: Pod loses Cradle +5 V pogo rail, runs on ER14505 battery + W25Q128 ring buffer, and continues LoRa TX.",
-        "Wall Pry: Lifting Cradle > 1.5 mm trips D2F-01L into Pod GPIO; Pod signs CRADLE_WALL_PRY SOS over LoRa -> 85 dB cab buzzer."
+        "Pod exclusively transmits signed 142 B frames over LoRa.",
+        "Undocked Pod runs on ER14505 cells with live LoRa TX.",
+        "Wall pry > 1.5 mm trips D2F-01L -> Pod LoRa SOS -> Cab siren."
       ],
-      inputs: "D2F-01L & DOCK pogo sense into Pod",
-      processing: "Pod ATECC608C sign -> 433 MHz LoRa TX",
-      outputs: "Gateway SX1262/78 RX -> 85 dB siren + RGB",
+      inputs: "D2F-01L & pogo sense into Pod",
+      processing: "Pod sign -> 433 MHz LoRa TX",
+      outputs: "Gateway RX -> 85 dB siren",
       cadSync: { preset: "assembly", filter: 0, explode: 0, flapOpen: true, podUndocked: true, wallPried: false, mode: "CHECK", focusId: "POD-POGO-PADS", xray: false }
     },
     {
       num: "06",
       title: "GPS Stamping & Cloud Audit",
-      subtitle: "A7672S/SIM7080G + 25×25 mm GPS + API",
+      subtitle: "A7672S LTE + 25×25 mm GPS + API",
       badge: "Cloud Uplink",
-      summary: "In-cab Gateway receives Pod 433 MHz LoRa frames, adds GPS location and SNTP time, and uploads ECDSA-verified envelopes over LTE.",
+      summary: "Gateway receives Pod LoRa frames, stamps GPS, and uploads signed envelopes.",
       steps: [
-        "MP1584 (9–36 V via 5.08 mm terminal) powers the In-Cab Gateway (Cradle receives only local +5 V power for Pod).",
-        "Active 25×25 mm GPS ceramic patch + A7672S/SIM7080G wrap Pod LoRa frames into 184 B envelopes.",
-        "Cloud backend verifies ECDSA signatures and SHA-256 chains across live charts & alerts."
+        "MP1584 powers Gateway (Cradle passes only +5 V to Pod).",
+        "GPS + A7672S LTE wrap 142 B frames into 184 B envelopes.",
+        "Cloud API verifies P-256 signatures and SHA-256 chains."
       ],
-      inputs: "433 MHz LoRa 142 B frame + GPS",
-      processing: "184 B wrap + LTE MQTT/HTTPS + ECDSA check",
-      outputs: "Verified GPS trail & alarm feed",
+      inputs: "142 B LoRa frame + GPS",
+      processing: "184 B wrap + LTE + ECDSA check",
+      outputs: "Verified route & alerts",
       cadSync: { preset: "gateway", filter: 3, explode: 0.35, flapOpen: false, podUndocked: false, wallPried: false, mode: "PRODUCT", focusId: "GW-CELL", xray: true }
     }
   ];
@@ -194,8 +194,9 @@
     $("insp-dim").textContent = part.dimensions_mm;
     $("insp-mat").textContent = part.material;
     $("insp-iface").textContent = part.interface;
-    $("insp-role").textContent = part.working_role;
-    $("insp-fail").textContent = part.failure_prevented;
+    const conciseRole = (part.working_role || "").split(/(?<=[.!?])\s+/)[0] || part.working_role;
+    $("insp-role").textContent = conciseRole;
+    if ($("insp-fail")) $("insp-fail").textContent = part.failure_prevented;
     $("tour-counter").textContent = `${idx + 1} / ${allParts.length}`;
 
     document.querySelectorAll(".part-row").forEach((el) => {

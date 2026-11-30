@@ -1,14 +1,21 @@
 :root {
-  --bg: #f4f7fb;
+  --bg: #fffaf6;
   --bg-elev: #ffffff;
   --bg-card: #ffffff;
-  --bg-soft: #f1f5f9;
-  --border: #dce5f2;
-  --border-hi: #b8c8df;
-  --text: #0f172a;
-  --text-muted: #475569;
-  --accent: #0284c7;
-  --accent-bright: #0ea5e9;
+  --bg-soft: #fde0c5;
+  --border: #fac7a1;
+  --border-hi: #f7ac80;
+  --text: #241614;
+  --text-muted: #6b4f47;
+  --accent: #f0704f;
+  --accent-bright: #f38f65;
+  --accent-deep: #eb4a40;
+  --peach-100: #fde0c5;
+  --peach-200: #fac7a1;
+  --peach-300: #f7ac80;
+  --coral-400: #f38f65;
+  --coral-500: #f0704f;
+  --coral-600: #eb4a40;
   --ok: #16a34a;
   --warn: #d97706;
   --danger: #dc2626;
@@ -48,8 +55,8 @@ a:hover {
 code {
   font-family: var(--mono);
   font-size: 0.86em;
-  background: rgba(2, 132, 199, 0.09);
-  color: #0369a1;
+  background: rgba(240, 112, 79, 0.12);
+  color: #b5342b;
   padding: 1px 5px;
   border-radius: 5px;
 }
@@ -88,7 +95,7 @@ code {
 }
 
 .brand-pill {
-  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  background: linear-gradient(135deg, #f38f65, #eb4a40);
   color: #fff;
   font-weight: 800;
   font-size: 12px;
@@ -168,20 +175,20 @@ code {
 
 .btn:hover {
   border-color: var(--accent);
-  color: var(--accent);
-  background: #f0f9ff;
+  color: var(--coral-600);
+  background: #fde0c5;
   text-decoration: none;
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  background: linear-gradient(135deg, #f38f65, #eb4a40);
   border-color: transparent;
   color: #fff;
 }
 .btn-primary:hover {
   filter: brightness(1.06);
   color: #fff;
-  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  background: linear-gradient(135deg, #f38f65, #eb4a40);
 }
 
 .btn-xs {
@@ -191,9 +198,9 @@ code {
 }
 
 .btn.active {
-  background: #e0f2fe;
-  border-color: var(--accent);
-  color: #0369a1;
+  background: #fde0c5;
+  border-color: #f0704f;
+  color: #9e2a22;
 }
 
 .btn-danger.active {
@@ -220,16 +227,16 @@ code {
   color: var(--text-muted);
 }
 
-.tag-blue { background: #e0f2fe; border-color: #bae6fd; color: #0369a1; }
-.tag-green { background: #dcfce7; border-color: #bbf7d0; color: #15803d; }
-.tag-amber { background: #fef3c7; border-color: #fde68a; color: #b45309; }
-.tag-red { background: #fee2e2; border-color: #fecaca; color: #b91c1c; }
-.tag-purple { background: #f3e8ff; border-color: #e9d5ff; color: #6d28d9; }
+.tag-blue { background: #fde0c5; border-color: #f7ac80; color: #9e2a22; }
+.tag-green { background: #f7ac80; border-color: #f0704f; color: #241614; }
+.tag-amber { background: #fac7a1; border-color: #f38f65; color: #7c2d12; }
+.tag-red { background: #eb4a40; border-color: #eb4a40; color: #ffffff; }
+.tag-purple { background: #fff1e4; border-color: #fac7a1; color: #b5342b; }
 
 /* Compact Hero */
 .hero {
-  padding: 28px 0 24px;
-  background: linear-gradient(135deg, #ffffff 0%, #eff6ff 55%, #ecfeff 100%);
+  padding: 36px 0 30px;
+  background: linear-gradient(135deg, #fffaf6 0%, #fde0c5 55%, #fac7a1 100%);
   border-bottom: 1px solid var(--border);
 }
 
@@ -414,12 +421,12 @@ code {
 
 .stage-btn:hover {
   border-color: var(--accent);
-  background: #f8fbff;
+  background: #fff5ec;
 }
 
 .stage-btn.active {
-  background: #e0f2fe;
-  border-color: var(--accent);
+  background: #fde0c5;
+  border-color: #f0704f;
 }
 
 .stage-num {
@@ -563,7 +570,7 @@ table.spec-table tr:last-child td {
   align-items: center;
   gap: 10px;
   padding: 10px 14px;
-  background: #f8fafc;
+  background: #fff6ee;
   border-bottom: 1px solid var(--border);
   flex-wrap: wrap;
 }
@@ -592,7 +599,7 @@ table.spec-table tr:last-child td {
 
 .viewport-pane {
   position: relative;
-  background: #eff4fb;
+  background: #fff3e9;
   min-height: 560px;
   overflow: hidden;
   display: flex;
@@ -637,8 +644,8 @@ table.spec-table tr:last-child td {
 
 .hud-badge {
   background: rgba(255, 255, 255, 0.92);
-  border: 1px solid #cbd5e1;
-  color: #0f172a;
+  border: 1px solid #fac7a1;
+  color: #241614;
   font-size: 11px;
   padding: 4px 10px;
   border-radius: 7px;
@@ -652,7 +659,7 @@ table.spec-table tr:last-child td {
   right: 10px;
   z-index: 10;
   background: rgba(255, 255, 255, 0.94);
-  border: 1px solid #cbd5e1;
+  border: 1px solid #fac7a1;
   border-radius: 10px;
   padding: 8px 12px;
   display: flex;
@@ -678,7 +685,7 @@ table.spec-table tr:last-child td {
 }
 
 input[type="range"] {
-  accent-color: #0284c7;
+  accent-color: #f0704f;
   width: 105px;
   cursor: pointer;
 }
@@ -728,7 +735,7 @@ input[type="range"] {
   gap: 4px 8px;
   font-size: 11.8px;
   margin-bottom: 8px;
-  background: #f8fafc;
+  background: #fff6ee;
   padding: 8px 10px;
   border-radius: 8px;
   border: 1px solid var(--border);
@@ -750,7 +757,7 @@ input[type="range"] {
 
 .parts-tree-head {
   padding: 8px 12px;
-  background: #f8fafc;
+  background: #fff6ee;
   border-bottom: 1px solid var(--border);
 }
 
@@ -795,12 +802,12 @@ input[type="range"] {
 }
 
 .part-row:hover {
-  background: #f1f5f9;
+  background: #fff1e4;
 }
 
 .part-row.active {
-  background: #e0f2fe;
-  border-color: var(--accent);
+  background: #fde0c5;
+  border-color: #f0704f;
 }
 
 .swatch {
@@ -830,7 +837,7 @@ input[type="range"] {
   justify-content: space-between;
   gap: 10px;
   padding: 10px 14px;
-  background: #f8fafc;
+  background: #fff6ee;
   border-top: 1px solid var(--border);
   flex-wrap: wrap;
 }
@@ -847,7 +854,7 @@ input[type="range"] {
   border-radius: 7px;
   padding: 7px 10px;
   border: 1px solid var(--border);
-  background: #f8fafc;
+  background: #fff6ee;
   font-size: 11.5px;
 }
 
@@ -872,7 +879,7 @@ input[type="range"] {
 }
 
 .member-pill {
-  background: #f8fafc;
+  background: #fff6ee;
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 8px 12px;
@@ -960,7 +967,7 @@ input[type="range"] {
   .hud-top-left {
     position: static;
     padding: 8px 10px 4px;
-    background: #eff4fb;
+    background: #fff3e9;
     order: -1;
   }
   .hud-top-left .hud-badge:first-child {
@@ -1004,7 +1011,7 @@ input[type="range"] {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
   padding: 16px;
-  background: #f3f7fb;
+  background: #fff5ec;
 }
 
 .pcb-render-card {
@@ -1034,7 +1041,7 @@ input[type="range"] {
   width: 100%;
   height: 290px;
   object-fit: contain;
-  background: #0f172a;
+  background: #241614;
   display: block;
   padding: 8px;
 }
@@ -1045,7 +1052,7 @@ input[type="range"] {
   align-items: center;
   gap: 10px;
   padding: 8px 14px;
-  background: #f8fafc;
+  background: #fff6ee;
   border-bottom: 1px solid var(--border);
   flex-wrap: wrap;
 }
@@ -1080,7 +1087,7 @@ input[type="range"] {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  background: #f8fafc;
+  background: #fff6ee;
 }
 
 .pcb-metrics-grid {
@@ -1125,7 +1132,7 @@ input[type="range"] {
 .flow-progress-strip {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  background: #f1f5f9;
+  background: #fff1e4;
   border-bottom: 1px solid var(--border);
 }
 
@@ -1151,13 +1158,13 @@ input[type="range"] {
 }
 
 .flow-step-chip:hover {
-  background: #e2e8f0;
+  background: #fac7a1;
   color: var(--text);
 }
 
 .flow-step-chip.active {
-  background: #e0f2fe;
-  color: #0369a1;
+  background: #fde0c5;
+  color: #9e2a22;
   font-weight: 700;
 }
 
@@ -1167,7 +1174,7 @@ input[type="range"] {
   left: 0;
   height: 2.5px;
   width: 0%;
-  background: #0284c7;
+  background: #f0704f;
 }
 
 .flow-step-chip .n {
@@ -1182,7 +1189,7 @@ input[type="range"] {
 }
 
 .flow-step-chip.active .n {
-  background: #0284c7;
+  background: #f0704f;
   color: #ffffff;
   border-color: transparent;
 }
@@ -1204,7 +1211,7 @@ input[type="range"] {
 }
 
 .flow-blk.stage-focus rect {
-  stroke: #0284c7 !important;
+  stroke: #f0704f !important;
   stroke-width: 2.4px !important;
   filter: url(#glowSoft);
 }
@@ -1215,7 +1222,7 @@ input[type="range"] {
   align-items: center;
   gap: 10px;
   padding: 9px 14px;
-  background: #f8fafc;
+  background: #fff6ee;
   border-top: 1px solid var(--border);
   flex-wrap: wrap;
 }
@@ -1247,7 +1254,7 @@ input[type="range"] {
   border: 1px solid var(--border);
   padding: 3px 8px;
   border-radius: 6px;
-  color: #0f172a;
+  color: #241614;
 }
 
 @keyframes flowPulse {
@@ -1265,21 +1272,21 @@ input[type="range"] {
    3D CAD & PCB STUDIO FULLSCREEN MODE (All Controls + Inspector Retained)
    ========================================================================= */
 .btn-fs {
-  border-color: #7dd3fc;
-  color: #0369a1;
-  background: #f0f9ff;
+  border-color: #f7ac80;
+  color: #9e2a22;
+  background: #fde0c5;
   font-weight: 700;
 }
 
 .btn-fs:hover {
-  background: #e0f2fe;
-  border-color: #0284c7;
+  background: #fac7a1;
+  border-color: #f0704f;
 }
 
 .btn-fs.active {
-  background: #0284c7;
+  background: #eb4a40;
   color: #ffffff;
-  border-color: #0284c7;
+  border-color: #eb4a40;
 }
 
 body.has-studio-fullscreen {

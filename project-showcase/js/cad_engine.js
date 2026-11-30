@@ -190,15 +190,15 @@
     vec3 baseCol = uUseVertCol > 0.5 ? vCol : uColor;
     vec3 lit = baseCol * (ambient + diff1 * 0.74 + diff2 + diff3) +
                mix(vec3(1.0), baseCol, uMetallic) * spec +
-               vec3(0.35, 0.60, 0.90) * fresnel * 0.22 +
+               vec3(0.95, 0.56, 0.40) * fresnel * 0.22 +
                uEmissive;
 
     if (uHighlight > 1.5) {
-      lit = mix(lit, vec3(0.08, 0.62, 0.96), 0.32) + vec3(0.12, 0.45, 0.75) * fresnel;
+      lit = mix(lit, vec3(0.941, 0.439, 0.310), 0.34) + vec3(0.922, 0.290, 0.251) * 0.55 * fresnel;
     } else if (uHighlight > 0.5) {
-      lit = mix(lit, vec3(1.0, 1.0, 1.0), 0.22) + vec3(0.15, 0.55, 0.95) * fresnel;
+      lit = mix(lit, vec3(1.0, 0.96, 0.92), 0.22) + vec3(0.953, 0.561, 0.396) * 0.8 * fresnel;
     } else if (uHighlight < -0.5) {
-      lit = mix(lit, vec3(0.52, 0.60, 0.70), 0.15);
+      lit = mix(lit, vec3(0.75, 0.62, 0.56), 0.15);
     }
 
     outColor = vec4(lit, uOpacity);
@@ -425,12 +425,12 @@
       const yGrid = -102.0;
       for (let x = -240; x <= 240; x += 20) {
         const isMajor = x % 100 === 0;
-        const c = isMajor ? [0.62, 0.72, 0.84] : [0.78, 0.84, 0.91];
+        const c = isMajor ? [0.91, 0.68, 0.56] : [0.96, 0.83, 0.74];
         gridVerts.push(x, yGrid, -160, ...c, x, yGrid, 160, ...c);
       }
       for (let z = -160; z <= 160; z += 20) {
         const isMajor = z === 0;
-        const c = isMajor ? [0.62, 0.72, 0.84] : [0.78, 0.84, 0.91];
+        const c = isMajor ? [0.91, 0.68, 0.56] : [0.96, 0.83, 0.74];
         gridVerts.push(-240, yGrid, z, ...c, 240, yGrid, z, ...c);
       }
       this.gridCount = gridVerts.length / 6;
@@ -802,7 +802,7 @@
 
       const gl = this.gl;
       gl.viewport(0, 0, this.canvas.width, this.canvas.height);
-      gl.clearColor(0.937, 0.957, 0.984, 1.0);
+      gl.clearColor(1.0, 0.969, 0.945, 1.0);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.enable(gl.DEPTH_TEST);
 
@@ -912,7 +912,7 @@
       if (this.state.subsystemFilter === 0 || this.state.subsystemFilter === 1 || this.state.subsystemFilter === 2) {
         const sub1Pt = this._project(viewProj, [-73, 78 + 148 * this.state.undockCurr, 14]);
         if (sub1Pt) {
-          this._drawPill(ctx, sub1Pt[0], sub1Pt[1], this.state.podUndocked ? "1. SENSOR POD (UNDOCKED · 433 MHz LoRa)" : "1. SENSOR POD + 2. PASSIVE CRADLE", "#38bdf8", dpr);
+          this._drawPill(ctx, sub1Pt[0], sub1Pt[1], this.state.podUndocked ? "1. SENSOR POD (UNDOCKED · 433 MHz LoRa)" : "1. SENSOR POD + 2. PASSIVE CRADLE", "#f0704f", dpr);
         }
       }
       if (this.state.subsystemFilter === 0 || this.state.subsystemFilter === 3) {
@@ -938,7 +938,7 @@
           ctx.setLineDash([]);
           const midX = (pPod[0] + pGw[0]) * 0.5;
           const midY = Math.min(pPod[1], pGw[1]) - 24 * dpr;
-          const loraCol = this.state.wallPried ? "#ef4444" : this.state.podUndocked ? "#f59e0b" : "#38bdf8";
+          const loraCol = this.state.wallPried ? "#ef4444" : this.state.podUndocked ? "#f59e0b" : "#f0704f";
           const loraTxt = this.state.wallPried
             ? "433 MHz LoRa SOS (POD → GATEWAY)"
             : this.state.podUndocked
@@ -985,7 +985,7 @@
           ctx.roundRect(pt[0] - tw * 0.5, pt[1] - 8 * dpr, tw, 16 * dpr, 4 * dpr);
           ctx.fill();
           ctx.stroke();
-          ctx.fillStyle = "#0f172a";
+          ctx.fillStyle = "#241614";
           ctx.textBaseline = "middle";
           ctx.textAlign = "center";
           ctx.fillText(label, pt[0], pt[1]);
@@ -1005,19 +1005,19 @@
             const lx = Math.min(w - 195 * dpr, Math.max(12 * dpr, ax + 22 * dpr));
             const ly = Math.max(26 * dpr, ay - 26 * dpr);
 
-            ctx.strokeStyle = "#38bdf8";
+            ctx.strokeStyle = "#f0704f";
             ctx.lineWidth = 1.6 * dpr;
             ctx.beginPath();
             ctx.moveTo(ax, ay);
             ctx.lineTo(lx, ly);
             ctx.stroke();
 
-            ctx.fillStyle = "#38bdf8";
+            ctx.fillStyle = "#f0704f";
             ctx.beginPath();
             ctx.arc(ax, ay, 4.2 * dpr, 0, Math.PI * 2);
             ctx.fill();
 
-            this._drawPill(ctx, lx, ly, `${p.id}: ${p.name}`, "#38bdf8", dpr, true);
+            this._drawPill(ctx, lx, ly, `${p.id}: ${p.name}`, "#f0704f", dpr, true);
           }
         }
       }
@@ -1045,7 +1045,7 @@
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = "#0f172a";
+      ctx.fillStyle = "#241614";
       ctx.textBaseline = "middle";
       ctx.textAlign = "left";
       ctx.fillText(text, rx + padX, ry + boxH * 0.5);
