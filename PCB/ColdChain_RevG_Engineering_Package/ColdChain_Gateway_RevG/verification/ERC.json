@@ -1,0 +1,19 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-30T19:13:49+0530",
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "9.0.9",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/c8978b02-ab20-5958-96cf-d62f6c37a88e",
+            "violations": []
+        }
+    ],
+    "source": "ColdChain_Gateway_RevG.kicad_sch"
+}

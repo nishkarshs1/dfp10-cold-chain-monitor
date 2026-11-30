@@ -1,0 +1,400 @@
+{
+  "method": "Open CASCADE STEPCAF re-import. Positive-volume Boolean common between distinct exported component model occurrences. The PCB, its surface pads and intra-model details are excluded. Threshold 0.001 mm3.",
+  "schema_ap214": true,
+  "colour_entities": 15,
+  "solid_occurrences": 484,
+  "component_model_occurrences": 28,
+  "occurrences": [
+    {
+      "ref": "R_BZ",
+      "model": "R0805",
+      "solids": 3,
+      "xyz_bounds": [
+        25.1825,
+        -54.625,
+        1.595,
+        27.8175,
+        -53.375,
+        2.145
+      ]
+    },
+    {
+      "ref": "J_GPS",
+      "model": "Socket4",
+      "solids": 9,
+      "xyz_bounds": [
+        65.98,
+        -28.39,
+        -0.305,
+        68.52,
+        -18.23,
+        10.095
+      ]
+    },
+    {
+      "ref": "J_GPS",
+      "model": "Module_J_GPS",
+      "solids": 1,
+      "xyz_bounds": [
+        69.0,
+        -34.0,
+        1.595,
+        94.0,
+        -9.0,
+        5.595
+      ]
+    },
+    {
+      "ref": "J_PWR",
+      "model": "Terminal508",
+      "solids": 5,
+      "xyz_bounds": [
+        3.95,
+        -62.2,
+        -0.405,
+        14.15,
+        -53.6,
+        10.315
+      ]
+    },
+    {
+      "ref": "J_FPC",
+      "model": "FPC10",
+      "solids": 14,
+      "xyz_bounds": [
+        67.75,
+        -44.72,
+        1.605,
+        78.25,
+        -39.033,
+        3.645
+      ]
+    },
+    {
+      "ref": "R_G2",
+      "model": "R0805",
+      "solids": 3,
+      "xyz_bounds": [
+        91.375,
+        -49.8175,
+        1.595,
+        92.625,
+        -47.1825,
+        2.145
+      ]
+    },
+    {
+      "ref": "JP_GW",
+      "model": "Jumper2",
+      "solids": 4,
+      "xyz_bounds": [
+        54.73,
+        -49.27,
+        -0.605,
+        59.81,
+        -46.73,
+        9.895
+      ]
+    },
+    {
+      "ref": "J_DOCK",
+      "model": "XH4",
+      "solids": 9,
+      "xyz_bounds": [
+        5.55,
+        -39.4,
+        -0.405,
+        17.95,
+        -33.65,
+        8.595
+      ]
+    },
+    {
+      "ref": "BZ1",
+      "model": "Piezo12",
+      "solids": 3,
+      "xyz_bounds": [
+        15.31,
+        -69.0,
+        -0.405,
+        27.31,
+        -57.0,
+        11.095
+      ]
+    },
+    {
+      "ref": "D_REV",
+      "model": "SOD123",
+      "solids": 4,
+      "xyz_bounds": [
+        19.023,
+        -48.85,
+        1.595,
+        22.977,
+        -47.15,
+        2.915
+      ]
+    },
+    {
+      "ref": "C_TAMP",
+      "model": "C0805",
+      "solids": 3,
+      "xyz_bounds": [
+        30.375,
+        -33.3175,
+        1.595,
+        31.625,
+        -30.6825,
+        2.145
+      ]
+    },
+    {
+      "ref": "U1_L",
+      "model": "Socket15_L",
+      "solids": 31,
+      "xyz_bounds": [
+        36.03,
+        -45.05,
+        -0.305,
+        38.57,
+        -6.95,
+        10.095
+      ]
+    },
+    {
+      "ref": "U1_L",
+      "model": "Module_U1_L",
+      "solids": 4,
+      "xyz_bounds": [
+        36.0,
+        -50.9,
+        10.095,
+        64.0,
+        -1.0,
+        15.395
+      ]
+    },
+    {
+      "ref": "R_G1",
+      "model": "R0805",
+      "solids": 3,
+      "xyz_bounds": [
+        87.375,
+        -49.8175,
+        1.595,
+        88.625,
+        -47.1825,
+        2.145
+      ]
+    },
+    {
+      "ref": "C_G2",
+      "model": "C0805",
+      "solids": 3,
+      "xyz_bounds": [
+        64.875,
+        -47.8175,
+        1.595,
+        66.125,
+        -45.1825,
+        2.145
+      ]
+    },
+    {
+      "ref": "C_G3",
+      "model": "C0805",
+      "solids": 3,
+      "xyz_bounds": [
+        65.375,
+        -36.8175,
+        1.595,
+        66.625,
+        -34.1825,
+        2.145
+      ]
+    },
+    {
+      "ref": "J_CELL",
+      "model": "Socket6",
+      "solids": 13,
+      "xyz_bounds": [
+        71.23,
+        -55.27,
+        -0.305,
+        86.47,
+        -52.73,
+        10.095
+      ]
+    },
+    {
+      "ref": "U1_R",
+      "model": "Socket15_R",
+      "solids": 31,
+      "xyz_bounds": [
+        61.43,
+        -45.05,
+        -0.305,
+        63.97,
+        -6.95,
+        10.095
+      ]
+    },
+    {
+      "ref": "U_BUCK",
+      "model": "Buck22x17",
+      "solids": 7,
+      "xyz_bounds": [
+        34.0,
+        -68.0,
+        -0.305,
+        56.0,
+        -51.0,
+        8.995
+      ]
+    },
+    {
+      "ref": "J_TAMPER",
+      "model": "XH2",
+      "solids": 5,
+      "xyz_bounds": [
+        21.55,
+        -39.4,
+        -0.405,
+        28.95,
+        -33.65,
+        8.595
+      ]
+    },
+    {
+      "ref": "D_RGB",
+      "model": "RGB5",
+      "solids": 5,
+      "xyz_bounds": [
+        88.5,
+        -45.5,
+        -0.405,
+        93.5,
+        -40.5,
+        7.995
+      ]
+    },
+    {
+      "ref": "F_GW",
+      "model": "F1812",
+      "solids": 3,
+      "xyz_bounds": [
+        8.375,
+        -49.66,
+        1.595,
+        13.625,
+        -46.34,
+        2.895
+      ]
+    },
+    {
+      "ref": "C_G1",
+      "model": "C0805",
+      "solids": 3,
+      "xyz_bounds": [
+        70.6825,
+        -59.625,
+        1.595,
+        73.3175,
+        -58.375,
+        2.145
+      ]
+    },
+    {
+      "ref": "C_CELL",
+      "model": "Radial_470P5",
+      "solids": 4,
+      "xyz_bounds": [
+        60.05,
+        -70.45,
+        -0.405,
+        69.95,
+        -60.55,
+        14.075
+      ]
+    },
+    {
+      "ref": "R_TAMP",
+      "model": "R0805",
+      "solids": 3,
+      "xyz_bounds": [
+        25.6825,
+        -31.125,
+        1.595,
+        28.3175,
+        -29.875,
+        2.145
+      ]
+    },
+    {
+      "ref": "R_G3",
+      "model": "R0805",
+      "solids": 3,
+      "xyz_bounds": [
+        95.375,
+        -49.8175,
+        1.595,
+        96.625,
+        -47.1825,
+        2.145
+      ]
+    },
+    {
+      "ref": "U_LORA",
+      "model": "Radio2x8",
+      "solids": 34,
+      "xyz_bounds": [
+        7.11,
+        -24.16,
+        -0.305,
+        24.89,
+        -3.84,
+        10.095
+      ]
+    },
+    {
+      "ref": "U_LORA",
+      "model": "Module_U_LORA",
+      "solids": 2,
+      "xyz_bounds": [
+        6.4,
+        -24.1,
+        10.095,
+        25.6,
+        -3.9,
+        14.695
+      ]
+    },
+    {
+      "ref": "=>[0:1:1:216]",
+      "model": "ColdChain_Gateway_RevG_pad",
+      "solids": 268,
+      "xyz_bounds": [
+        5.25,
+        -67.15,
+        -0.04,
+        96.7,
+        -4.3588,
+        1.55
+      ]
+    },
+    {
+      "ref": "=>[0:1:1:217]",
+      "model": "ColdChain_Gateway_RevG_PCB",
+      "solids": 1,
+      "xyz_bounds": [
+        -0.0,
+        -80.0,
+        0.0,
+        105.0,
+        0.0,
+        1.51
+      ]
+    }
+  ],
+  "modeled_body_collisions": []
+}

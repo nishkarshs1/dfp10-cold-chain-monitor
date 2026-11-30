@@ -1,0 +1,858 @@
+{
+  "board": "ColdChain_Gateway_RevG",
+  "board_mm": [
+    105,
+    80,
+    1.6
+  ],
+  "corner_radius_mm": 1.5,
+  "carrier_footprints": 29,
+  "mounted_carrier_references": 25,
+  "numbered_pads_matched": 110,
+  "nets_including_explicit_nc": 47,
+  "functional_nets": 33,
+  "schematic_board_pad_mismatches": 0,
+  "native_failing_continuity_nets": 0,
+  "gerber_failing_continuity_nets": 0,
+  "between_net_gerber_shorts": [],
+  "copper_layers": 2,
+  "gerber_layers": 9,
+  "plated_drill_hits": 136,
+  "mounting_drills_mm": [
+    [
+      4.0,
+      4.0,
+      2.8
+    ],
+    [
+      4.0,
+      76.0,
+      2.8
+    ],
+    [
+      101.0,
+      4.0,
+      2.8
+    ],
+    [
+      101.0,
+      76.0,
+      2.8
+    ]
+  ],
+  "via_count": 58,
+  "ground_vias": 42,
+  "trace_widths_mm_counts": {
+    "0.5": 31,
+    "0.8": 29,
+    "0.25": 273,
+    "0.2": 1
+  },
+  "minimum_rgb_pad_clearance_mm": 0.27,
+  "local_model_files_resolved": 21,
+  "ground_filled_layers": [
+    0,
+    1
+  ],
+  "net_classes_width_clearance_mm": {
+    "Default": [
+      0.25,
+      0.2
+    ],
+    "PWR_3V3": [
+      0.5,
+      0.2
+    ],
+    "PWR_5V": [
+      0.8,
+      0.25
+    ]
+  },
+  "board_design_rules": {
+    "max_error": 0.005,
+    "min_clearance": 0.2,
+    "min_connection": 0.0,
+    "min_copper_edge_clearance": 0.5,
+    "min_groove_width": 0.0,
+    "min_hole_clearance": 0.25,
+    "min_hole_to_hole": 0.25,
+    "min_microvia_diameter": 0.2,
+    "min_microvia_drill": 0.1,
+    "min_resolved_spokes": 2,
+    "min_silk_clearance": 0.0,
+    "min_text_height": 0.8,
+    "min_text_thickness": 0.08,
+    "min_through_hole_diameter": 0.3,
+    "min_track_width": 0.2,
+    "min_via_annular_width": 0.1,
+    "min_via_diameter": 0.5,
+    "solder_mask_to_copper_clearance": 0.0,
+    "use_height_for_length_calcs": true
+  },
+  "board_per_net": {
+    "BUZZER_SIG": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "BUZZER_DRIVE": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "+3V3": {
+      "copper_components": 1,
+      "pads": 7,
+      "layer_regions": [
+        3,
+        2
+      ]
+    },
+    "GND": {
+      "copper_components": 1,
+      "pads": 20,
+      "layer_regions": [
+        2,
+        3
+      ]
+    },
+    "GPS_TX": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        1
+      ]
+    },
+    "GPS_RX": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        2
+      ]
+    },
+    "V_CAB": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "FPC_IO2": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        1
+      ]
+    },
+    "FPC_GPIO_IN": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        4,
+        3
+      ]
+    },
+    "+5V": {
+      "copper_components": 1,
+      "pads": 7,
+      "layer_regions": [
+        6,
+        3
+      ]
+    },
+    "unconnected-(J_FPC-NC-Pad6)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        0
+      ]
+    },
+    "unconnected-(J_FPC-NC-Pad7)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        0
+      ]
+    },
+    "unconnected-(J_FPC-NC-Pad8)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        0
+      ]
+    },
+    "unconnected-(J_FPC-NC-Pad9)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        0
+      ]
+    },
+    "unconnected-(J_FPC-NC-Pad10)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        0
+      ]
+    },
+    "RGB_G": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "RGB_G_A": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "+5V_BUCK": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        2
+      ]
+    },
+    "DOCK_UART_TX": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        2
+      ]
+    },
+    "DOCK_UART_RX": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        1
+      ]
+    },
+    "V_CAB_PROT": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "V_CAB_F": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        0
+      ]
+    },
+    "TAMPER_SW": {
+      "copper_components": 1,
+      "pads": 4,
+      "layer_regions": [
+        1,
+        2
+      ]
+    },
+    "unconnected-(U1_L-EN-Pad1)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "CELL_STATUS": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        2
+      ]
+    },
+    "LORA_DIO0": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        1
+      ]
+    },
+    "LORA_DIO1": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        1
+      ]
+    },
+    "LORA_RST": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        2
+      ]
+    },
+    "unconnected-(U1_L-IO12-Pad12)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "RGB_B": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        1
+      ]
+    },
+    "RGB_R": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "RGB_R_A": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "CELL_TXD": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        2
+      ]
+    },
+    "CELL_RXD": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        2
+      ]
+    },
+    "CELL_PWRKEY": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        1
+      ]
+    },
+    "LORA_MOSI": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        1
+      ]
+    },
+    "unconnected-(U1_R-TX0-Pad3)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(U1_R-RX0-Pad4)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "LORA_MISO": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        1
+      ]
+    },
+    "LORA_SCK": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        1
+      ]
+    },
+    "LORA_NSS": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        2
+      ]
+    },
+    "RGB_B_A": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(U_LORA-RES-Pad1)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(U_LORA-DIO2-Pad7)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(U_LORA-DIO3-Pad8)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(U_LORA-DIO4-Pad10)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(U_LORA-DIO5-Pad11)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    }
+  },
+  "gerber_per_net": {
+    "BUZZER_SIG": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "BUZZER_DRIVE": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "+3V3": {
+      "copper_components": 1,
+      "pads": 7,
+      "layer_regions": [
+        3,
+        2
+      ]
+    },
+    "GND": {
+      "copper_components": 1,
+      "pads": 20,
+      "layer_regions": [
+        2,
+        3
+      ]
+    },
+    "GPS_TX": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        1
+      ]
+    },
+    "GPS_RX": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        2
+      ]
+    },
+    "V_CAB": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "FPC_IO2": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        1
+      ]
+    },
+    "FPC_GPIO_IN": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        4,
+        3
+      ]
+    },
+    "+5V": {
+      "copper_components": 1,
+      "pads": 7,
+      "layer_regions": [
+        6,
+        3
+      ]
+    },
+    "unconnected-(J_FPC-NC-Pad6)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        0
+      ]
+    },
+    "unconnected-(J_FPC-NC-Pad7)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        0
+      ]
+    },
+    "unconnected-(J_FPC-NC-Pad8)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        0
+      ]
+    },
+    "unconnected-(J_FPC-NC-Pad9)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        0
+      ]
+    },
+    "unconnected-(J_FPC-NC-Pad10)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        0
+      ]
+    },
+    "RGB_G": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "RGB_G_A": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "+5V_BUCK": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        2
+      ]
+    },
+    "DOCK_UART_TX": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        2
+      ]
+    },
+    "DOCK_UART_RX": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        1
+      ]
+    },
+    "V_CAB_PROT": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "V_CAB_F": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        0
+      ]
+    },
+    "TAMPER_SW": {
+      "copper_components": 1,
+      "pads": 4,
+      "layer_regions": [
+        1,
+        2
+      ]
+    },
+    "unconnected-(U1_L-EN-Pad1)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "CELL_STATUS": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        2
+      ]
+    },
+    "LORA_DIO0": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        1
+      ]
+    },
+    "LORA_DIO1": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        1
+      ]
+    },
+    "LORA_RST": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        2
+      ]
+    },
+    "unconnected-(U1_L-IO12-Pad12)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "RGB_B": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        1
+      ]
+    },
+    "RGB_R": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "RGB_R_A": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "CELL_TXD": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        2
+      ]
+    },
+    "CELL_RXD": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        2
+      ]
+    },
+    "CELL_PWRKEY": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        1
+      ]
+    },
+    "LORA_MOSI": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        1
+      ]
+    },
+    "unconnected-(U1_R-TX0-Pad3)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(U1_R-RX0-Pad4)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "LORA_MISO": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        1
+      ]
+    },
+    "LORA_SCK": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        1
+      ]
+    },
+    "LORA_NSS": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        2
+      ]
+    },
+    "RGB_B_A": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(U_LORA-RES-Pad1)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(U_LORA-DIO2-Pad7)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(U_LORA-DIO3-Pad8)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(U_LORA-DIO4-Pad10)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(U_LORA-DIO5-Pad11)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    }
+  },
+  "checked_with": "Native KiCad 9.0.9 plus independent Shapely polygon unions. RS-274X X2 nets and Excellon coordinates were parsed from the plotted files. Copper connectivity spans layers only through matched plated holes. Each intentionally unconnected pin is an isolated single-pad net.",
+  "plotted_copper_clearances": {
+    "min_edge_copper_mm": 0.5005,
+    "hole_at_4.0_4.0_copper_to_bore_mm": 0.7005,
+    "hole_at_4.0_76.0_copper_to_bore_mm": 0.7005,
+    "hole_at_101.0_4.0_copper_to_bore_mm": 0.7005,
+    "hole_at_101.0_76.0_copper_to_bore_mm": 0.7005,
+    "GATEWAY_ANT_copper_area_inside_mm2": 0.0,
+    "GPS_PATCH_KEEPOUT_copper_area_inside_mm2": 0.0
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "source": "Cached local Autodesk Fusion design archive containing Sensor Pod PCBA (Rev G Interlock) and In-Cab Telematics Gateway (ABS). Geometry was taken from topology-linked B-rep points and analytic circle axes. Provisional component bodies are present in this assembly.",
+  "archive_sha256": "361111026ca6d82d10bbe06030f70b168401311996a627968347ac9c00228b50",
+  "archive_bytes": 3941651,
+  "identified_components": [
+    "Docking Cradle Chassis (PC)",
+    "Enclosure Base (PC, IP66 target)",
+    "Enclosure Lid (PC, IP66 target)",
+    "Gateway PCBA (1.6mm FR4)",
+    "In-Cab Telematics Gateway (ABS)",
+    "MLX90614 IR Sensor (TO-39)",
+    "SGP40 VOC Gas Sensor (DFN-6)",
+    "SHT31 Temp/RH Sensor (DFN-8)",
+    "Sensor Pod PCBA (Rev G Interlock)"
+  ],
+  "units": "mm",
+  "pod_world_to_KiCad_top_XY": "[x+20,-y]",
+  "gateway_world_to_KiCad_top_XY": "[x-215,-y-30]",
+  "pod_reference_board_world_extents": [
+    [
+      -20.0,
+      112.0
+    ],
+    [
+      -96.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.6
+    ]
+  ],
+  "gateway_reference_board_world_extents": [
+    [
+      215.0,
+      320.0
+    ],
+    [
+      -110.0,
+      -30.0
+    ],
+    [
+      -2.0,
+      -0.4
+    ]
+  ],
+  "pod_mounts_xy": [
+    [
+      24.0,
+      4.0
+    ],
+    [
+      24.0,
+      59.5
+    ],
+    [
+      126.0,
+      4.0
+    ],
+    [
+      126.0,
+      59.5
+    ]
+  ],
+  "gateway_mounts_xy": [
+    [
+      4.0,
+      4.0
+    ],
+    [
+      4.0,
+      76.0
+    ],
+    [
+      101.0,
+      4.0
+    ],
+    [
+      101.0,
+      76.0
+    ]
+  ],
+  "pod_slot_xy_corners": [
+    [
+      17.25,
+      74.0
+    ],
+    [
+      17.25,
+      96.0
+    ],
+    [
+      18.75,
+      74.0
+    ],
+    [
+      18.75,
+      96.0
+    ]
+  ],
+  "pod_pogo_reference_drills_xy": [
+    [
+      68.19,
+      75.0
+    ],
+    [
+      70.73,
+      75.0
+    ],
+    [
+      73.27,
+      75.0
+    ],
+    [
+      75.81,
+      75.0
+    ]
+  ],
+  "pod_pogo_carrier_xy": [
+    [
+      68.19,
+      74.56
+    ],
+    [
+      70.73,
+      74.56
+    ],
+    [
+      73.27,
+      74.56
+    ],
+    [
+      75.81,
+      74.56
+    ]
+  ],
+  "first_pogo_feedthrough_axis_xy": [
+    [
+      68.19,
+      75.0
+    ]
+  ],
+  "pogo_y_offset_mm": 0.44,
+  "pod_led_centres_xy": [
+    [
+      96.2,
+      27.94
+    ],
+    [
+      101.28,
+      27.94
+    ],
+    [
+      106.36,
+      27.94
+    ],
+    [
+      111.44,
+      27.94
+    ]
+  ],
+  "pod_lid_indicator_axes_xy": [
+    [
+      96.2,
+      27.94
+    ],
+    [
+      101.28,
+      27.94
+    ],
+    [
+      106.36,
+      27.94
+    ],
+    [
+      111.44,
+      27.94
+    ]
+  ],
+  "pod_ref_sensor_xy": {
+    "SGP40": [
+      8.0,
+      88.0
+    ],
+    "SHT31": [
+      105.0,
+      88.0
+    ],
+    "ADXL345": [
+      85.0,
+      25.0
+    ]
+  },
+  "ir_reference_axis_xy": [
+    30.0,
+    92.0
+  ],
+  "ir_reference_can_radius": 4.55,
+  "ir_reference_world_z": [
+    -4.2,
+    0.0
+  ],
+  "ir_carrier_optical_xy_r": [
+    30,
+    91,
+    5.2
+  ],
+  "ir_radial_clearance_at_reference_axis": -0.35,
+  "sgp_width_available": 15.5,
+  "sgp_vendor_dimensions_lwh": [
+    25,
+    17,
+    4
+  ],
+  "sgp_width_deficit": 1.5,
+  "gateway_patch_world_extents": [
+    [
+      284.0,
+      309.0
+    ],
+    [
+      -64.0,
+      -39.0
+    ],
+    [
+      -0.4,
+      3.6
+    ]
+  ],
+  "gateway_patch_carrier_bounds_xy": [
+    69,
+    9,
+    94,
+    34
+  ],
+  "gateway_copper_patch_keepout_xy": [
+    75,
+    10,
+    96,
+    31
+  ],
+  "gateway_cover_world_z": [
+    17.0,
+    20.5
+  ],
+  "gateway_top_headroom": 17.4,
+  "pod_lid_lower_nominal_world_z": 34,
+  "pod_nominal_board_top_to_lid_face": 32.4,
+  "reference_corner_vertices": "Both Fusion board bodies have vertices at the four square bounding-box corners. Gerber centre lines implement the requested R1.50 corners."
+}

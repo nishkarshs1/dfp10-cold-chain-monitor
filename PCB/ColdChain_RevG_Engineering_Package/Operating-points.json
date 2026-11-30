@@ -1,0 +1,68 @@
+{
+  "method": "Closed-form estimates from carrier values. R is nominal unless tolerance is stated. No physical measurements or supplier-specific qualification.",
+  "pod": {
+    "cells_parallel": 2,
+    "cell_nominal_v": 3.6,
+    "capacity_if_each_2p4_Ah": 4.8,
+    "diode_forward_drop_assumed_V": 0.3,
+    "sys_in_dock_V": 4.7,
+    "sys_in_battery_V": 3.3000000000000003,
+    "dock_divider_fraction": 0.591304347826087,
+    "divider_nominal_V": 2.9565217391304346,
+    "divider_nominal_uA": 43.47826086956522,
+    "divider_4p75_to_5p25_V_R_1pct_range_V": [
+      2.785695618085199,
+      3.129676243381651
+    ],
+    "i2c_pullup_ohm": 4700,
+    "i2c_risetime_us_at_pF": {
+      "100": 0.39823100000000006,
+      "200": 0.7964620000000001,
+      "400": 1.5929240000000002
+    },
+    "max_pF_for_1us": 251.11053634699456,
+    "min_pullup_ohm_at_3mA_VOL_0p4": 966.6666666666666,
+    "supercap_F": 1.0,
+    "stored_J_at_4p7V": 11.045000000000002,
+    "charge_C_at_4p7V": 4.7,
+    "hold_seconds_efficiency_85pct_4p7_to_3p3V": {
+      "100mA": 14.424242424242427,
+      "300mA": 4.808080808080811
+    },
+    "regulator_loss_W_at_100mA_eta_0p85": 0.05823529411764707,
+    "regulator_loss_W_at_300mA_eta_0p85": 0.17470588235294118,
+    "LED_forward_voltage_assumptions_V": [
+      2.1,
+      2.2,
+      1.9,
+      2.9
+    ],
+    "LED_current_mA_D1_to_D4": [
+      1.1999999999999997,
+      1.0999999999999996,
+      1.4,
+      0.3999999999999999
+    ]
+  },
+  "gateway": {
+    "buck_load_5V_A": 1,
+    "efficiency_assumed": 0.85,
+    "buck_loss_W": 0.8823529411764708,
+    "input_A_at_9V_and_28V_Vf0p3": [
+      0.676132521974307,
+      0.21235931195582927
+    ],
+    "diode_loss_W_at_9V_and_28V": [
+      0.20283975659229211,
+      0.06370779358674879
+    ],
+    "470uF_droop_V_if_1A_net_for_0p5ms": 1.0638297872340425,
+    "rgb_mA_Vf_2p0_and_3p0": [
+      3.9393939393939386,
+      0.9090909090909085
+    ],
+    "buzzer_upper_bound_mA_100ohm": 33.0,
+    "tamper_RC_ms": 1.0,
+    "tamper_closed_uA": 330.0
+  }
+}

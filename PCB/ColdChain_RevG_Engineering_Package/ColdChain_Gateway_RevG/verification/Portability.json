@@ -1,0 +1,7 @@
+{
+  "erc": 0,
+  "drc": 0,
+  "distinct_solid_definitions_in_reexport": 463,
+  "colour_entities_in_reexport": 15,
+  "relocation": "Both native projects checked from a separately copied directory with empty global symbol and footprint tables. Local footprints, symbols and STEP components resolved."
+}

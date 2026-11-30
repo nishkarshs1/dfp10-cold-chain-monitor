@@ -21,7 +21,7 @@
       </div>
 
       <div class="nav-actions">
-        <a href="#cad-explorer" class="btn btn-primary btn-xs">3D CAD Model</a>
+        <a href="#pcb-explorer" class="btn btn-primary btn-xs">PCB Rev G</a>
         <a id="btn-live-dashboard" href="http://127.0.0.1:8000" target="_blank" rel="noopener" class="btn btn-xs">Live Dashboard &#8599;</a>
         <button id="btn-nav-toggle" class="nav-toggle" aria-label="Toggle Menu">&#9776;</button>
       </div>
@@ -30,6 +30,7 @@
         <a href="#overview">Architecture</a>
         <a href="#working">Working</a>
         <a href="#cad-explorer">3D CAD</a>
+        <a href="#pcb-explorer">PCB Rev G</a>
         <a href="#specs">Protocol &amp; BOM</a>
       </nav>
     </div>
@@ -46,6 +47,7 @@
         </p>
         <div class="hero-cta">
           <a href="#cad-explorer" class="btn btn-primary">Explore 3D CAD (39 Parts)</a>
+          <a href="#pcb-explorer" class="btn">Explore Rev G PCBs</a>
           <a href="#working" class="btn">How It Works</a>
           <a href="cad-models/DFP10_Complete_Assembly.stl" download class="btn">Download .STL</a>
         </div>
@@ -419,12 +421,158 @@
     </div>
   </section>
 
-  <!-- SECTION 4: COMPACT PROTOCOL & FINALIZED BOM -->
+  <!-- SECTION 4: INTERACTIVE KICAD REV G PCB STUDIO -->
+  <section id="pcb-explorer" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">04 · Rev G Hardware PCBs</div>
+          <h2 class="section-title">Interactive 3D KiCad PCBs, Schematics &amp; Fabrication Package</h2>
+        </div>
+        <div class="toolbar-group">
+          <span class="tag tag-green" id="pcb-verify-badge">KiCad 9.0.9 · 0 ERC / 0 DRC / 0 Shorts</span>
+          <span class="tag tag-blue" id="pcb-stats-badge">Pod + Gateway Carriers</span>
+        </div>
+      </div>
+
+      <div class="cad-studio">
+        <div class="cad-toolbar">
+          <div class="toolbar-group">
+            <span class="toolbar-label">Carrier Board</span>
+            <button class="btn btn-xs active pcb-board-btn" data-board="0">Pod Rev G (132×96 mm)</button>
+            <button class="btn btn-xs pcb-board-btn" data-board="1">Gateway Rev G (105×80 mm)</button>
+          </div>
+          <div class="toolbar-group">
+            <span class="toolbar-label">Studio View</span>
+            <button class="btn btn-xs active pcb-mode-btn" data-mode="3d">3D Interactive</button>
+            <button class="btn btn-xs pcb-mode-btn" data-mode="renders">KiCad 3D Renders</button>
+            <button class="btn btn-xs pcb-mode-btn" data-mode="copper">Copper &amp; Silk SVG</button>
+            <button class="btn btn-xs pcb-mode-btn" data-mode="schematic">Schematic SVG</button>
+            <button class="btn btn-xs pcb-mode-btn" data-mode="specs">Verification &amp; BOM</button>
+          </div>
+        </div>
+
+        <!-- VIEW 1: 3D INTERACTIVE WEBGL2 PCB -->
+        <div id="pcb-panel-3d" class="pcb-mode-panel active">
+          <div class="cad-body">
+            <div class="viewport-pane">
+              <div class="canvas-stage">
+                <canvas id="pcb-canvas"></canvas>
+                <canvas id="pcb-overlay"></canvas>
+
+                <div class="hud-top-left">
+                  <div class="hud-badge">Drag: Orbit &middot; Right-drag: Pan &middot; Scroll: Zoom &middot; Click any component/module</div>
+                  <div class="hud-badge" id="pcb-hud-stats">Loading PCB geometry…</div>
+                </div>
+
+                <div class="hud-controls">
+                  <div class="ctrl-cluster">
+                    <label>View</label>
+                    <button class="btn btn-xs active pcb-preset-btn" data-preset="iso">Iso</button>
+                    <button class="btn btn-xs pcb-preset-btn" data-preset="top">Top (F.Cu)</button>
+                    <button class="btn btn-xs pcb-preset-btn" data-preset="bottom">Bottom (B.Cu)</button>
+                    <button class="btn btn-xs pcb-preset-btn" data-preset="edge">Edge Profile</button>
+                  </div>
+
+                  <div class="ctrl-cluster">
+                    <label for="pcb-explode-slider">Stackup Explode</label>
+                    <input id="pcb-explode-slider" type="range" min="0" max="100" value="0" />
+                    <span id="pcb-explode-pct" style="font-family:var(--mono); font-size:11px; width:32px;">0%</span>
+                  </div>
+
+                  <div class="ctrl-cluster">
+                    <label>Layers</label>
+                    <button class="btn btn-xs active pcb-layer-btn" data-layer="topCopper">F.Cu</button>
+                    <button class="btn btn-xs active pcb-layer-btn" data-layer="botCopper">B.Cu</button>
+                    <button class="btn btn-xs active pcb-layer-btn" data-layer="solderMask">Mask</button>
+                    <button class="btn btn-xs active pcb-layer-btn" data-layer="silkscreen">Silk</button>
+                    <button class="btn btn-xs active pcb-layer-btn" data-layer="modules">Modules</button>
+                    <button class="btn btn-xs active pcb-layer-btn" data-layer="labels">Labels</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="inspector-pane">
+              <div class="part-detail-box">
+                <div class="part-detail-top">
+                  <span class="tag tag-blue" id="pcb-insp-ref">--</span>
+                  <div class="part-tour-btns">
+                    <button class="btn btn-xs" id="pcb-prev-comp">&#8592; Prev</button>
+                    <span id="pcb-comp-counter" style="font-size:11px; font-family:var(--mono); color:var(--text-muted);">1 / 36</span>
+                    <button class="btn btn-xs" id="pcb-next-comp">Next &#8594;</button>
+                  </div>
+                </div>
+                <h3 class="part-title" id="pcb-insp-name">Loading component…</h3>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+                  <span class="tag" id="pcb-insp-side">--</span>
+                  <span class="tag tag-purple" id="pcb-insp-cat">--</span>
+                </div>
+                <div class="part-meta-kv">
+                  <span class="k">Package</span><span id="pcb-insp-pkg">--</span>
+                  <span class="k">Placement</span><span id="pcb-insp-pos" class="mono">--</span>
+                  <span class="k">Assembly</span><span id="pcb-insp-asm">--</span>
+                  <span class="k">MPN / Status</span><span id="pcb-insp-mpn">--</span>
+                </div>
+                <p class="part-prose" style="margin-bottom:0;"><strong>Engineering Note:</strong> <span id="pcb-insp-note">--</span></p>
+              </div>
+
+              <div class="parts-tree-head">
+                <input id="pcb-comp-search" class="parts-search" type="search" placeholder="Filter RefDes / MPN (e.g. C_SCAP, SGP40, BUCK)…" />
+              </div>
+              <div id="pcb-comp-list" class="parts-list"></div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- VIEW 2: KICAD PHOTOREALISTIC 3D RENDERS -->
+        <div id="pcb-panel-renders" class="pcb-mode-panel">
+          <div class="pcb-render-grid" id="pcb-renders-container"></div>
+        </div>
+
+        <!-- VIEW 3 & 4: PAN/ZOOM VECTOR INSPECTOR (COPPER / SCHEMATIC) -->
+        <div id="pcb-panel-vector" class="pcb-mode-panel">
+          <div class="pcb-vector-bar">
+            <div class="toolbar-group" id="pcb-vector-layer-btns"></div>
+            <div class="toolbar-group">
+              <span id="pcb-zoom-readout" class="mono" style="font-size:11.5px; color:var(--text-muted);">100%</span>
+              <button class="btn btn-xs" id="pcb-zoom-out">&minus;</button>
+              <button class="btn btn-xs" id="pcb-zoom-reset">Fit View</button>
+              <button class="btn btn-xs" id="pcb-zoom-in">+</button>
+              <a id="pcb-vector-open-raw" href="#" target="_blank" rel="noopener" class="btn btn-xs">Open Full SVG &#8599;</a>
+            </div>
+          </div>
+          <div id="pcb-vector-stage" class="pcb-vector-stage">
+            <img id="pcb-vector-img" src="" alt="KiCad Vector Drawing" draggable="false" />
+          </div>
+        </div>
+
+        <!-- VIEW 5: VERIFICATION, ERC/DRC, OPERATING POINTS & BOM/CPL -->
+        <div id="pcb-panel-specs" class="pcb-mode-panel">
+          <div id="pcb-specs-container" class="pcb-specs-wrap"></div>
+        </div>
+
+        <div class="cad-exports-bar">
+          <span class="muted" style="font-weight:700;">Rev G Engineering Package:</span>
+          <div class="toolbar-group">
+            <a href="pcb-assets/RevG_Verification.pdf" target="_blank" rel="noopener" class="btn btn-xs btn-primary">Verification Report .PDF</a>
+            <a href="pcb-assets/System-BOM.csv" download class="btn btn-xs">System-BOM.csv</a>
+            <a id="pcb-dl-bom" href="pcb-assets/pod/BOM.csv" download class="btn btn-xs">Board BOM.csv</a>
+            <a id="pcb-dl-cpl" href="pcb-assets/pod/CPL.csv" download class="btn btn-xs">Board CPL.csv</a>
+            <a id="pcb-dl-top-svg" href="pcb-assets/pod/Top-copper-silk.svg" download class="btn btn-xs">Top Copper .SVG</a>
+            <a id="pcb-dl-sch-svg" href="pcb-assets/pod/Schematic.svg" download class="btn btn-xs">Schematic .SVG</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: COMPACT PROTOCOL & FINALIZED BOM -->
   <section id="specs" class="section">
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="section-kicker">04 · Protocol &amp; Specifications</div>
+          <div class="section-kicker">05 · Protocol &amp; Specifications</div>
           <h2 class="section-title">Packet Layout &amp; Finalized BOM Summary</h2>
         </div>
         <span class="tag tag-purple">PlatformIO (Arduino-ESP32) + FastAPI Cloud</span>
@@ -497,6 +645,9 @@
 
   <script src="js/cad_parts_data.js"></script>
   <script src="js/cad_engine.js"></script>
+  <script src="js/pcb_data.js"></script>
+  <script src="js/pcb_engine.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/pcb_ui.js"></script>
 </body>
 </html>

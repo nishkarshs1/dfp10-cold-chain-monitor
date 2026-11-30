@@ -1,0 +1,1 @@
+(sym_lib_table (version 7) (lib (name "DFP10") (type "KiCad") (uri "${KIPRJMOD}/DFP10.kicad_sym") (options "") (descr "DFP-10 carrier interfaces")))

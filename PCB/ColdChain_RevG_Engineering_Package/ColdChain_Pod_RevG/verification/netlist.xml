@@ -1,0 +1,1353 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>ColdChain_Pod_RevG.kicad_sch</source>
+    <date>2026-11-30T19:32:50+0530</date>
+    <tool>Eeschema 9.0.9</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Cold chain / Sensor pod carrier</title>
+        <company>Group DFP-10</company>
+        <rev>G / REVIEW</rev>
+        <date>2026-11-30</date>
+        <source>ColdChain_Pod_RevG.kicad_sch</source>
+        <comment number="1" value="Verify breakout drawings before assembly."/>
+        <comment number="2" value="Engineering sample. See verification and harness notes."/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="BT1">
+      <value>ER14505</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="Interface_BT1" description="DFP-10 Rev G / Interface_BT1"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1035542a-0c0c-58b2-a3f7-f9dece69e8b5</tstamps>
+    </comp>
+    <comp ref="BT2">
+      <value>ER14505</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="Interface_BT2" description="DFP-10 Rev G / Interface_BT2"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>db678922-2e07-5123-b034-921b1441af2a</tstamps>
+    </comp>
+    <comp ref="C1">
+      <value>100 nF</value>
+      <footprint>DFP10:C0805</footprint>
+      <fields>
+        <field name="BOM item">13</field>
+        <field name="Footprint">DFP10:C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="C0805" description="DFP-10 Rev G / C0805"/>
+      <property name="BOM item" value="13"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f5e2b92b-0c25-5a57-886c-95defa52737a</tstamps>
+    </comp>
+    <comp ref="C2">
+      <value>10 uF</value>
+      <footprint>DFP10:C0805</footprint>
+      <fields>
+        <field name="BOM item">13</field>
+        <field name="Footprint">DFP10:C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="C0805" description="DFP-10 Rev G / C0805"/>
+      <property name="BOM item" value="13"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>05c901ba-fe3b-58d3-ac74-bb8422f25b28</tstamps>
+    </comp>
+    <comp ref="C3">
+      <value>100 nF</value>
+      <footprint>DFP10:C0805</footprint>
+      <fields>
+        <field name="BOM item">13</field>
+        <field name="Footprint">DFP10:C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="C0805" description="DFP-10 Rev G / C0805"/>
+      <property name="BOM item" value="13"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>07aff9a0-ab83-519c-bd57-5d91939fd8b2</tstamps>
+    </comp>
+    <comp ref="C4">
+      <value>100 nF</value>
+      <footprint>DFP10:C0805</footprint>
+      <fields>
+        <field name="BOM item">13</field>
+        <field name="Footprint">DFP10:C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="C0805" description="DFP-10 Rev G / C0805"/>
+      <property name="BOM item" value="13"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7ff2be04-6c09-5e48-ba5c-6aa2e18a2cde</tstamps>
+    </comp>
+    <comp ref="C5">
+      <value>10 uF</value>
+      <footprint>DFP10:C0805</footprint>
+      <fields>
+        <field name="BOM item">13</field>
+        <field name="Footprint">DFP10:C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="C0805" description="DFP-10 Rev G / C0805"/>
+      <property name="BOM item" value="13"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0f724490-42ff-57d6-9c1a-29fd830cfe59</tstamps>
+    </comp>
+    <comp ref="C6">
+      <value>100 nF</value>
+      <footprint>DFP10:C0805</footprint>
+      <fields>
+        <field name="BOM item">13</field>
+        <field name="Footprint">DFP10:C0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="C0805" description="DFP-10 Rev G / C0805"/>
+      <property name="BOM item" value="13"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7481d1e7-bc0b-5944-9320-1cb908d1b9d4</tstamps>
+    </comp>
+    <comp ref="C_SCAP">
+      <value>1 F / 5.5 V</value>
+      <footprint>DFP10:Radial_SC10P5</footprint>
+      <fields>
+        <field name="BOM item">16</field>
+        <field name="Footprint">DFP10:Radial_SC10P5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="Radial_SC10P5" description="DFP-10 Rev G / Radial_SC10P5"/>
+      <property name="BOM item" value="16"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3e6a98b0-c5b0-56e6-9b47-1d96bee7cf12</tstamps>
+    </comp>
+    <comp ref="D1">
+      <value>FAST / Amber</value>
+      <footprint>DFP10:LED_Amber</footprint>
+      <fields>
+        <field name="BOM item">13</field>
+        <field name="Footprint">DFP10:LED_Amber</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="LED_Amber" description="DFP-10 Rev G / LED_Amber"/>
+      <property name="BOM item" value="13"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d11d42ac-d7e7-5924-a5f8-c127ef3cf127</tstamps>
+    </comp>
+    <comp ref="D2">
+      <value>PRODUCT / Green</value>
+      <footprint>DFP10:LED_Green</footprint>
+      <fields>
+        <field name="BOM item">13</field>
+        <field name="Footprint">DFP10:LED_Green</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="LED_Green" description="DFP-10 Rev G / LED_Green"/>
+      <property name="BOM item" value="13"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ae87d801-718f-522f-a577-d5baaf6bf881</tstamps>
+    </comp>
+    <comp ref="D3">
+      <value>CHECK / Red</value>
+      <footprint>DFP10:LED_Red</footprint>
+      <fields>
+        <field name="BOM item">13</field>
+        <field name="Footprint">DFP10:LED_Red</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="LED_Red" description="DFP-10 Rev G / LED_Red"/>
+      <property name="BOM item" value="13"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e74a58fa-b9c7-502e-801d-64d42aa40056</tstamps>
+    </comp>
+    <comp ref="D4">
+      <value>POWER / Blue</value>
+      <footprint>DFP10:LED_Blue</footprint>
+      <fields>
+        <field name="BOM item">13</field>
+        <field name="Footprint">DFP10:LED_Blue</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="LED_Blue" description="DFP-10 Rev G / LED_Blue"/>
+      <property name="BOM item" value="13"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5a7ab25e-7f2e-502b-8b9e-0fcc77745bce</tstamps>
+    </comp>
+    <comp ref="D_BAT">
+      <value>1N5819HW</value>
+      <footprint>DFP10:SOD123</footprint>
+      <fields>
+        <field name="BOM item">13</field>
+        <field name="Footprint">DFP10:SOD123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="SOD123" description="DFP-10 Rev G / SOD123"/>
+      <property name="BOM item" value="13"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>328635e7-2570-5828-90b0-8441bf794199</tstamps>
+    </comp>
+    <comp ref="D_DOCK">
+      <value>1N5819HW</value>
+      <footprint>DFP10:SOD123</footprint>
+      <fields>
+        <field name="BOM item">13</field>
+        <field name="Footprint">DFP10:SOD123</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="SOD123" description="DFP-10 Rev G / SOD123"/>
+      <property name="BOM item" value="13"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>17e303ac-e5de-50e3-817c-69e14ed9fac3</tstamps>
+    </comp>
+    <comp ref="F1">
+      <value>1812L110/16DR</value>
+      <footprint>DFP10:F1812</footprint>
+      <fields>
+        <field name="BOM item">13</field>
+        <field name="Footprint">DFP10:F1812</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="F1812" description="DFP-10 Rev G / F1812"/>
+      <property name="BOM item" value="13"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>331fd860-ef49-5685-a323-259bd7595fc1</tstamps>
+    </comp>
+    <comp ref="H1">
+      <value>M3 clearance</value>
+      <footprint>DFP10:Hole32</footprint>
+      <fields>
+        <field name="BOM item">10/24/32</field>
+        <field name="Footprint">DFP10:Hole32</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="Hole32" description="DFP-10 Rev G / Hole32"/>
+      <property name="BOM item" value="10/24/32"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d1d6435f-80ed-5dda-9880-99b1d17a5c36</tstamps>
+    </comp>
+    <comp ref="H2">
+      <value>M3 clearance</value>
+      <footprint>DFP10:Hole32</footprint>
+      <fields>
+        <field name="BOM item">10/24/32</field>
+        <field name="Footprint">DFP10:Hole32</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="Hole32" description="DFP-10 Rev G / Hole32"/>
+      <property name="BOM item" value="10/24/32"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b59ad68f-ba8c-5551-8fe7-8a46b575ec50</tstamps>
+    </comp>
+    <comp ref="H3">
+      <value>M3 clearance</value>
+      <footprint>DFP10:Hole32</footprint>
+      <fields>
+        <field name="BOM item">10/24/32</field>
+        <field name="Footprint">DFP10:Hole32</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="Hole32" description="DFP-10 Rev G / Hole32"/>
+      <property name="BOM item" value="10/24/32"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>43d20543-6b22-569e-962a-1397c2c22e3b</tstamps>
+    </comp>
+    <comp ref="H4">
+      <value>M3 clearance</value>
+      <footprint>DFP10:Hole32</footprint>
+      <fields>
+        <field name="BOM item">10/24/32</field>
+        <field name="Footprint">DFP10:Hole32</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="Hole32" description="DFP-10 Rev G / Hole32"/>
+      <property name="BOM item" value="10/24/32"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6ebb5331-e68f-5da0-a5ea-0c1b0a96617b</tstamps>
+    </comp>
+    <comp ref="J1">
+      <value>DevKitC-1 / J1</value>
+      <footprint>DFP10:Socket22</footprint>
+      <fields>
+        <field name="BOM item">1/32</field>
+        <field name="Footprint">DFP10:Socket22</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="Interface_J1" description="DFP-10 Rev G / carrier interface"/>
+      <property name="BOM item" value="1/32"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0899fed7-f8ff-5850-b472-76041c17cba9</tstamps>
+    </comp>
+    <comp ref="J2">
+      <value>DevKitC-1 / J3</value>
+      <footprint>DFP10:Socket22</footprint>
+      <fields>
+        <field name="BOM item">1/32</field>
+        <field name="Footprint">DFP10:Socket22</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="Interface_J2" description="DFP-10 Rev G / carrier interface"/>
+      <property name="BOM item" value="1/32"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c4e4cd38-335c-557b-8c72-f27c2a0f17e5</tstamps>
+    </comp>
+    <comp ref="JP1">
+      <value>REMOVE FOR USB</value>
+      <footprint>DFP10:Jumper2</footprint>
+      <fields>
+        <field name="BOM item">13/32</field>
+        <field name="Footprint">DFP10:Jumper2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="Interface_JP1" description="DFP-10 Rev G / carrier interface"/>
+      <property name="BOM item" value="13/32"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b2dceeb3-d3e5-5a2d-ab55-f1097afb4cc4</tstamps>
+    </comp>
+    <comp ref="J_ACC">
+      <value>GY-291 / 0x53</value>
+      <footprint>DFP10:Socket8_ACC</footprint>
+      <fields>
+        <field name="BOM item">6/32</field>
+        <field name="Footprint">DFP10:Socket8_ACC</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="Interface_J_ACC" description="DFP-10 Rev G / carrier interface"/>
+      <property name="BOM item" value="6/32"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4fc2c0ed-dcb3-544c-80ba-d76ff068e470</tstamps>
+    </comp>
+    <comp ref="J_BAT">
+      <value>Parallel pack / XH</value>
+      <footprint>DFP10:XH2</footprint>
+      <fields>
+        <field name="BOM item">14/15/32</field>
+        <field name="Footprint">DFP10:XH2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="Interface_J_BAT" description="DFP-10 Rev G / carrier interface"/>
+      <property name="BOM item" value="14/15/32"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d58ca27a-cc0a-527c-950f-06962d9c1c6a</tstamps>
+    </comp>
+    <comp ref="J_DOCK">
+      <value>Gold feedthroughs</value>
+      <footprint>DFP10:Pogo4</footprint>
+      <fields>
+        <field name="BOM item">18</field>
+        <field name="Footprint">DFP10:Pogo4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="Interface_J_DOCK" description="DFP-10 Rev G / carrier interface"/>
+      <property name="BOM item" value="18"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>134dc561-6f9b-5176-9903-568c83464b0f</tstamps>
+    </comp>
+    <comp ref="J_FLASH">
+      <value>W25Q128 / SPI</value>
+      <footprint>DFP10:Socket8</footprint>
+      <fields>
+        <field name="BOM item">12/32</field>
+        <field name="Footprint">DFP10:Socket8</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="Interface_J_FLASH" description="DFP-10 Rev G / carrier interface"/>
+      <property name="BOM item" value="12/32"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>30933864-ded8-575f-b866-f134b2b378a3</tstamps>
+    </comp>
+    <comp ref="J_IR">
+      <value>GY-906 / 0x5A</value>
+      <footprint>DFP10:Socket4_IR</footprint>
+      <fields>
+        <field name="BOM item">5/32</field>
+        <field name="Footprint">DFP10:Socket4_IR</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="Interface_J_IR" description="DFP-10 Rev G / carrier interface"/>
+      <property name="BOM item" value="5/32"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4f65b7ac-da34-5444-befa-34194e293d97</tstamps>
+    </comp>
+    <comp ref="J_SEC">
+      <value>ATECC608C / 0x60</value>
+      <footprint>DFP10:Socket4</footprint>
+      <fields>
+        <field name="BOM item">11/32</field>
+        <field name="Footprint">DFP10:Socket4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="Interface_J_SEC" description="DFP-10 Rev G / carrier interface"/>
+      <property name="BOM item" value="11/32"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>851ed6fb-669d-5508-bef6-4a8a7e3aff87</tstamps>
+    </comp>
+    <comp ref="J_SGP">
+      <value>SmartElex SGP40 / 0x59</value>
+      <footprint>DFP10:Socket4</footprint>
+      <fields>
+        <field name="BOM item">4/32</field>
+        <field name="Footprint">DFP10:Socket4</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="Interface_J_SGP" description="DFP-10 Rev G / carrier interface"/>
+      <property name="BOM item" value="4/32"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3980bc4d-b806-53b4-95ab-ae21b4a29f44</tstamps>
+    </comp>
+    <comp ref="J_SHT">
+      <value>GY-SHT31-D / 0x44</value>
+      <footprint>DFP10:Socket6</footprint>
+      <fields>
+        <field name="BOM item">3/32</field>
+        <field name="Footprint">DFP10:Socket6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="Interface_J_SHT" description="DFP-10 Rev G / carrier interface"/>
+      <property name="BOM item" value="3/32"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0a858175-5820-54ed-a4dc-c9db964254c5</tstamps>
+    </comp>
+    <comp ref="R1">
+      <value>4.7 k</value>
+      <footprint>DFP10:R0805</footprint>
+      <fields>
+        <field name="BOM item">13</field>
+        <field name="Footprint">DFP10:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="R0805" description="DFP-10 Rev G / R0805"/>
+      <property name="BOM item" value="13"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>61a3c178-41af-51f5-8267-d0f91c0a537c</tstamps>
+    </comp>
+    <comp ref="R2">
+      <value>4.7 k</value>
+      <footprint>DFP10:R0805</footprint>
+      <fields>
+        <field name="BOM item">13</field>
+        <field name="Footprint">DFP10:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="R0805" description="DFP-10 Rev G / R0805"/>
+      <property name="BOM item" value="13"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>04fb7d73-8cd9-51cb-a57e-7eb0c58b1ea6</tstamps>
+    </comp>
+    <comp ref="R11">
+      <value>1 k</value>
+      <footprint>DFP10:R0805</footprint>
+      <fields>
+        <field name="BOM item">13</field>
+        <field name="Footprint">DFP10:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="R0805" description="DFP-10 Rev G / R0805"/>
+      <property name="BOM item" value="13"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0a298a77-eb73-5ea2-9278-d5fdd18d18d8</tstamps>
+    </comp>
+    <comp ref="R12">
+      <value>1 k</value>
+      <footprint>DFP10:R0805</footprint>
+      <fields>
+        <field name="BOM item">13</field>
+        <field name="Footprint">DFP10:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="R0805" description="DFP-10 Rev G / R0805"/>
+      <property name="BOM item" value="13"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1584b732-8e30-5430-8b3e-7dfd585b4686</tstamps>
+    </comp>
+    <comp ref="R13">
+      <value>1 k</value>
+      <footprint>DFP10:R0805</footprint>
+      <fields>
+        <field name="BOM item">13</field>
+        <field name="Footprint">DFP10:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="R0805" description="DFP-10 Rev G / R0805"/>
+      <property name="BOM item" value="13"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>532be8e8-031c-50aa-916e-38da60ce810e</tstamps>
+    </comp>
+    <comp ref="R14">
+      <value>1 k</value>
+      <footprint>DFP10:R0805</footprint>
+      <fields>
+        <field name="BOM item">13</field>
+        <field name="Footprint">DFP10:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="R0805" description="DFP-10 Rev G / R0805"/>
+      <property name="BOM item" value="13"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a95011ec-7bcf-5f1e-bd59-f739c9f1a4f3</tstamps>
+    </comp>
+    <comp ref="R15">
+      <value>10 k</value>
+      <footprint>DFP10:R0805</footprint>
+      <fields>
+        <field name="BOM item">13</field>
+        <field name="Footprint">DFP10:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="R0805" description="DFP-10 Rev G / R0805"/>
+      <property name="BOM item" value="13"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>83660cf9-4019-56d8-aff4-da4c98c24465</tstamps>
+    </comp>
+    <comp ref="R_PG">
+      <value>100 k</value>
+      <footprint>DFP10:R0805</footprint>
+      <fields>
+        <field name="BOM item">13</field>
+        <field name="Footprint">DFP10:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="R0805" description="DFP-10 Rev G / R0805"/>
+      <property name="BOM item" value="13"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>68a20c5f-8806-5ea8-8fc4-44b5a44648a4</tstamps>
+    </comp>
+    <comp ref="R_SNS1">
+      <value>47 k</value>
+      <footprint>DFP10:R0805</footprint>
+      <fields>
+        <field name="BOM item">13</field>
+        <field name="Footprint">DFP10:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="R0805" description="DFP-10 Rev G / R0805"/>
+      <property name="BOM item" value="13"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2254d3c8-ae53-5be3-b67c-ad76848288d5</tstamps>
+    </comp>
+    <comp ref="R_SNS2">
+      <value>68 k</value>
+      <footprint>DFP10:R0805</footprint>
+      <fields>
+        <field name="BOM item">13</field>
+        <field name="Footprint">DFP10:R0805</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="R0805" description="DFP-10 Rev G / R0805"/>
+      <property name="BOM item" value="13"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b83759e0-e45c-567f-90a5-4bde22c4ce75</tstamps>
+    </comp>
+    <comp ref="U1_PMIC">
+      <value>TPS63020 / 3.3 V</value>
+      <footprint>DFP10:PMIC6</footprint>
+      <fields>
+        <field name="BOM item">13</field>
+        <field name="Footprint">DFP10:PMIC6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="DFP10" part="Interface_U1_PMIC" description="DFP-10 Rev G / carrier interface"/>
+      <property name="BOM item" value="13"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="ColdChain_Pod_RevG.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>165d76d9-02fa-51a2-8ec2-53758fe8f9b8</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="DFP10" part="C0805">
+      <description>DFP-10 Rev G / C0805</description>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C0805</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">DFP-10 Rev G / C0805</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="DFP10" part="F1812">
+      <description>DFP-10 Rev G / F1812</description>
+      <fields>
+        <field name="Reference">F</field>
+        <field name="Value">F1812</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">DFP-10 Rev G / F1812</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="DFP10" part="Hole32">
+      <description>DFP-10 Rev G / Hole32</description>
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">Hole32</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">DFP-10 Rev G / Hole32</field>
+      </fields>
+    </libpart>
+    <libpart lib="DFP10" part="Interface_BT1">
+      <description>DFP-10 Rev G / Interface_BT1</description>
+      <fields>
+        <field name="Reference">BT</field>
+        <field name="Value">Interface_BT1</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">DFP-10 Rev G / Interface_BT1</field>
+      </fields>
+      <pins>
+        <pin num="1" name="+" type="passive"/>
+        <pin num="2" name="-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="DFP10" part="Interface_BT2">
+      <description>DFP-10 Rev G / Interface_BT2</description>
+      <fields>
+        <field name="Reference">BT</field>
+        <field name="Value">Interface_BT2</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">DFP-10 Rev G / Interface_BT2</field>
+      </fields>
+      <pins>
+        <pin num="1" name="+" type="passive"/>
+        <pin num="2" name="-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="DFP10" part="Interface_J1">
+      <description>DFP-10 Rev G / carrier interface</description>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Interface_J1</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">DFP-10 Rev G / carrier interface</field>
+      </fields>
+      <pins>
+        <pin num="1" name="3V3" type="power_in"/>
+        <pin num="2" name="3V3" type="power_in"/>
+        <pin num="3" name="EN" type="input"/>
+        <pin num="4" name="IO4" type="input"/>
+        <pin num="5" name="IO5" type="input"/>
+        <pin num="6" name="IO6" type="output"/>
+        <pin num="7" name="IO7" type="input"/>
+        <pin num="8" name="IO15" type="bidirectional"/>
+        <pin num="9" name="IO16" type="output"/>
+        <pin num="10" name="IO17" type="output"/>
+        <pin num="11" name="IO18" type="output"/>
+        <pin num="12" name="IO8" type="input"/>
+        <pin num="13" name="IO3" type="bidirectional"/>
+        <pin num="14" name="IO46" type="input"/>
+        <pin num="15" name="IO9" type="input"/>
+        <pin num="16" name="IO10" type="output"/>
+        <pin num="17" name="IO11" type="output"/>
+        <pin num="18" name="IO12" type="output"/>
+        <pin num="19" name="IO13" type="input"/>
+        <pin num="20" name="IO14" type="input"/>
+        <pin num="21" name="5V" type="power_in"/>
+        <pin num="22" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="DFP10" part="Interface_J2">
+      <description>DFP-10 Rev G / carrier interface</description>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Interface_J2</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">DFP-10 Rev G / carrier interface</field>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="passive"/>
+        <pin num="2" name="TX0" type="passive"/>
+        <pin num="3" name="RX0" type="passive"/>
+        <pin num="4" name="IO1" type="passive"/>
+        <pin num="5" name="IO2" type="passive"/>
+        <pin num="6" name="IO42" type="passive"/>
+        <pin num="7" name="IO41" type="passive"/>
+        <pin num="8" name="IO40" type="passive"/>
+        <pin num="9" name="IO39" type="passive"/>
+        <pin num="10" name="IO38" type="passive"/>
+        <pin num="11" name="IO37" type="passive"/>
+        <pin num="12" name="IO36" type="passive"/>
+        <pin num="13" name="IO35" type="passive"/>
+        <pin num="14" name="IO0" type="passive"/>
+        <pin num="15" name="IO45" type="passive"/>
+        <pin num="16" name="IO48*" type="passive"/>
+        <pin num="17" name="IO47" type="passive"/>
+        <pin num="18" name="IO21" type="passive"/>
+        <pin num="19" name="IO20" type="passive"/>
+        <pin num="20" name="IO19" type="passive"/>
+        <pin num="21" name="GND" type="passive"/>
+        <pin num="22" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="DFP10" part="Interface_JP1">
+      <description>DFP-10 Rev G / carrier interface</description>
+      <fields>
+        <field name="Reference">JP</field>
+        <field name="Value">Interface_JP1</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">DFP-10 Rev G / carrier interface</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="DFP10" part="Interface_J_ACC">
+      <description>DFP-10 Rev G / carrier interface</description>
+      <fields>
+        <field name="Reference">J_ACC</field>
+        <field name="Value">Interface_J_ACC</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">DFP-10 Rev G / carrier interface</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VCC" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="CS" type="passive"/>
+        <pin num="4" name="INT1" type="passive"/>
+        <pin num="5" name="INT2" type="passive"/>
+        <pin num="6" name="SDO" type="passive"/>
+        <pin num="7" name="SDA" type="passive"/>
+        <pin num="8" name="SCL" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="DFP10" part="Interface_J_BAT">
+      <description>DFP-10 Rev G / carrier interface</description>
+      <fields>
+        <field name="Reference">J_BAT</field>
+        <field name="Value">Interface_J_BAT</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">DFP-10 Rev G / carrier interface</field>
+      </fields>
+      <pins>
+        <pin num="1" name="BAT+" type="passive"/>
+        <pin num="2" name="BAT-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="DFP10" part="Interface_J_DOCK">
+      <description>DFP-10 Rev G / carrier interface</description>
+      <fields>
+        <field name="Reference">J_DOCK</field>
+        <field name="Value">Interface_J_DOCK</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">DFP-10 Rev G / carrier interface</field>
+      </fields>
+      <pins>
+        <pin num="1" name="5V_IN" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="TX_(pod)" type="passive"/>
+        <pin num="4" name="RX_(pod)" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="DFP10" part="Interface_J_FLASH">
+      <description>DFP-10 Rev G / carrier interface</description>
+      <fields>
+        <field name="Reference">J_FLASH</field>
+        <field name="Value">Interface_J_FLASH</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">DFP-10 Rev G / carrier interface</field>
+      </fields>
+      <pins>
+        <pin num="1" name="CS#" type="passive"/>
+        <pin num="2" name="DO" type="passive"/>
+        <pin num="3" name="WP#" type="passive"/>
+        <pin num="4" name="GND" type="passive"/>
+        <pin num="5" name="DI" type="passive"/>
+        <pin num="6" name="CLK" type="passive"/>
+        <pin num="7" name="HOLD#" type="passive"/>
+        <pin num="8" name="VCC" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="DFP10" part="Interface_J_IR">
+      <description>DFP-10 Rev G / carrier interface</description>
+      <fields>
+        <field name="Reference">J_IR</field>
+        <field name="Value">Interface_J_IR</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">DFP-10 Rev G / carrier interface</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VIN" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="SCL" type="passive"/>
+        <pin num="4" name="SDA" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="DFP10" part="Interface_J_SEC">
+      <description>DFP-10 Rev G / carrier interface</description>
+      <fields>
+        <field name="Reference">J_SEC</field>
+        <field name="Value">Interface_J_SEC</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">DFP-10 Rev G / carrier interface</field>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="passive"/>
+        <pin num="2" name="3V3" type="passive"/>
+        <pin num="3" name="SDA" type="passive"/>
+        <pin num="4" name="SCL" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="DFP10" part="Interface_J_SGP">
+      <description>DFP-10 Rev G / carrier interface</description>
+      <fields>
+        <field name="Reference">J_SGP</field>
+        <field name="Value">Interface_J_SGP</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">DFP-10 Rev G / carrier interface</field>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="passive"/>
+        <pin num="2" name="3V3" type="passive"/>
+        <pin num="3" name="SDA" type="passive"/>
+        <pin num="4" name="SCL" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="DFP10" part="Interface_J_SHT">
+      <description>DFP-10 Rev G / carrier interface</description>
+      <fields>
+        <field name="Reference">J_SHT</field>
+        <field name="Value">Interface_J_SHT</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">DFP-10 Rev G / carrier interface</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VIN" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="SCL" type="passive"/>
+        <pin num="4" name="SDA" type="passive"/>
+        <pin num="5" name="ADDR" type="passive"/>
+        <pin num="6" name="ALERT" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="DFP10" part="Interface_U1_PMIC">
+      <description>DFP-10 Rev G / carrier interface</description>
+      <fields>
+        <field name="Reference">U1_PMIC</field>
+        <field name="Value">Interface_U1_PMIC</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">DFP-10 Rev G / carrier interface</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VIN" type="power_in"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="EN" type="input"/>
+        <pin num="4" name="PS/SYNC" type="input"/>
+        <pin num="5" name="VOUT" type="power_out"/>
+        <pin num="6" name="PG" type="open_collector"/>
+      </pins>
+    </libpart>
+    <libpart lib="DFP10" part="LED_Amber">
+      <description>DFP-10 Rev G / LED_Amber</description>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">LED_Amber</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">DFP-10 Rev G / LED_Amber</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="DFP10" part="LED_Blue">
+      <description>DFP-10 Rev G / LED_Blue</description>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">LED_Blue</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">DFP-10 Rev G / LED_Blue</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="DFP10" part="LED_Green">
+      <description>DFP-10 Rev G / LED_Green</description>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">LED_Green</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">DFP-10 Rev G / LED_Green</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="DFP10" part="LED_Red">
+      <description>DFP-10 Rev G / LED_Red</description>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">LED_Red</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">DFP-10 Rev G / LED_Red</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="DFP10" part="R0805">
+      <description>DFP-10 Rev G / R0805</description>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R0805</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">DFP-10 Rev G / R0805</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="DFP10" part="Radial_SC10P5">
+      <description>DFP-10 Rev G / Radial_SC10P5</description>
+      <fields>
+        <field name="Reference">C_SCAP</field>
+        <field name="Value">Radial_SC10P5</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">DFP-10 Rev G / Radial_SC10P5</field>
+      </fields>
+      <pins>
+        <pin num="1" name="+" type="passive"/>
+        <pin num="2" name="-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="DFP10" part="SOD123">
+      <description>DFP-10 Rev G / SOD123</description>
+      <fields>
+        <field name="Reference">D_BAT</field>
+        <field name="Value">SOD123</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">DFP-10 Rev G / SOD123</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="DFP10">
+      <uri>DFP10.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="+3V3" class="PWR_3V3,Default">
+      <node ref="C1" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C2" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C3" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C4" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="J1" pin="1" pinfunction="3V3" pintype="power_in"/>
+      <node ref="J1" pin="2" pinfunction="3V3" pintype="power_in"/>
+      <node ref="JP1" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="J_ACC" pin="1" pinfunction="VCC" pintype="passive"/>
+      <node ref="J_ACC" pin="3" pinfunction="CS" pintype="passive"/>
+      <node ref="J_FLASH" pin="3" pinfunction="WP#" pintype="passive"/>
+      <node ref="J_FLASH" pin="7" pinfunction="HOLD#" pintype="passive"/>
+      <node ref="J_FLASH" pin="8" pinfunction="VCC" pintype="passive"/>
+      <node ref="J_IR" pin="1" pinfunction="VIN" pintype="passive"/>
+      <node ref="J_SEC" pin="2" pinfunction="3V3" pintype="passive"/>
+      <node ref="J_SGP" pin="2" pinfunction="3V3" pintype="passive"/>
+      <node ref="J_SHT" pin="1" pinfunction="VIN" pintype="passive"/>
+      <node ref="R1" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R14" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R15" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R2" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R_PG" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="2" name="+3V3_PMIC" class="PWR_3V3,Default">
+      <node ref="C6" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="JP1" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1_PMIC" pin="5" pinfunction="VOUT" pintype="power_out"/>
+    </net>
+    <net code="3" name="+5V_DOCK" class="PWR_5V,Default">
+      <node ref="F1" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="J_DOCK" pin="1" pinfunction="5V_IN" pintype="passive"/>
+    </net>
+    <net code="4" name="+5V_DOCK_F" class="PWR_5V,Default">
+      <node ref="D_DOCK" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="F1" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R_SNS1" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="5" name="+VBAT" class="PWR_5V,Default">
+      <node ref="BT1" pin="1" pinfunction="+" pintype="passive"/>
+      <node ref="BT2" pin="1" pinfunction="+" pintype="passive"/>
+      <node ref="D_BAT" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="J_BAT" pin="1" pinfunction="BAT+" pintype="passive"/>
+    </net>
+    <net code="6" name="ACC_INT1" class="Default">
+      <node ref="J1" pin="20" pinfunction="IO14" pintype="input"/>
+      <node ref="J_ACC" pin="4" pinfunction="INT1" pintype="passive"/>
+    </net>
+    <net code="7" name="ACC_INT2" class="Default">
+      <node ref="J1" pin="15" pinfunction="IO9" pintype="input"/>
+      <node ref="J_ACC" pin="5" pinfunction="INT2" pintype="passive"/>
+    </net>
+    <net code="8" name="A_CHECK" class="Default">
+      <node ref="D3" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="R13" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="9" name="A_FAST" class="Default">
+      <node ref="D1" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="R11" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="10" name="A_POWER" class="Default">
+      <node ref="D4" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="R14" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="11" name="A_PRODUCT" class="Default">
+      <node ref="D2" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="R12" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="12" name="DOCK_DET" class="Default">
+      <node ref="J1" pin="4" pinfunction="IO4" pintype="input"/>
+      <node ref="R_SNS1" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R_SNS2" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="13" name="DOCK_UART_RX" class="Default">
+      <node ref="J1" pin="7" pinfunction="IO7" pintype="input"/>
+      <node ref="J_DOCK" pin="4" pinfunction="RX_(pod)" pintype="passive"/>
+    </net>
+    <net code="14" name="DOCK_UART_TX" class="Default">
+      <node ref="J1" pin="6" pinfunction="IO6" pintype="output"/>
+      <node ref="J_DOCK" pin="3" pinfunction="TX_(pod)" pintype="passive"/>
+    </net>
+    <net code="15" name="FLASH_CS" class="Default">
+      <node ref="J1" pin="16" pinfunction="IO10" pintype="output"/>
+      <node ref="J_FLASH" pin="1" pinfunction="CS#" pintype="passive"/>
+      <node ref="R15" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="16" name="GND" class="Default">
+      <node ref="BT1" pin="2" pinfunction="-" pintype="passive"/>
+      <node ref="BT2" pin="2" pinfunction="-" pintype="passive"/>
+      <node ref="C1" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C2" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C3" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C4" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C5" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C6" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="C_SCAP" pin="2" pinfunction="-" pintype="passive"/>
+      <node ref="D1" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="D2" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="D3" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="D4" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="J1" pin="22" pinfunction="GND" pintype="passive"/>
+      <node ref="J2" pin="1" pinfunction="GND" pintype="passive"/>
+      <node ref="J2" pin="21" pinfunction="GND" pintype="passive"/>
+      <node ref="J2" pin="22" pinfunction="GND" pintype="passive"/>
+      <node ref="J_ACC" pin="2" pinfunction="GND" pintype="passive"/>
+      <node ref="J_ACC" pin="6" pinfunction="SDO" pintype="passive"/>
+      <node ref="J_BAT" pin="2" pinfunction="BAT-" pintype="passive"/>
+      <node ref="J_DOCK" pin="2" pinfunction="GND" pintype="passive"/>
+      <node ref="J_FLASH" pin="4" pinfunction="GND" pintype="passive"/>
+      <node ref="J_IR" pin="2" pinfunction="GND" pintype="passive"/>
+      <node ref="J_SEC" pin="1" pinfunction="GND" pintype="passive"/>
+      <node ref="J_SGP" pin="1" pinfunction="GND" pintype="passive"/>
+      <node ref="J_SHT" pin="2" pinfunction="GND" pintype="passive"/>
+      <node ref="J_SHT" pin="5" pinfunction="ADDR" pintype="passive"/>
+      <node ref="R_SNS2" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="U1_PMIC" pin="2" pinfunction="GND" pintype="passive"/>
+    </net>
+    <net code="17" name="I2C_SCL" class="Default">
+      <node ref="J2" pin="8" pinfunction="IO40" pintype="passive"/>
+      <node ref="J_ACC" pin="8" pinfunction="SCL" pintype="passive"/>
+      <node ref="J_IR" pin="3" pinfunction="SCL" pintype="passive"/>
+      <node ref="J_SEC" pin="4" pinfunction="SCL" pintype="passive"/>
+      <node ref="J_SGP" pin="4" pinfunction="SCL" pintype="passive"/>
+      <node ref="J_SHT" pin="3" pinfunction="SCL" pintype="passive"/>
+      <node ref="R2" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="18" name="I2C_SDA" class="Default">
+      <node ref="J2" pin="7" pinfunction="IO41" pintype="passive"/>
+      <node ref="J_ACC" pin="7" pinfunction="SDA" pintype="passive"/>
+      <node ref="J_IR" pin="4" pinfunction="SDA" pintype="passive"/>
+      <node ref="J_SEC" pin="3" pinfunction="SDA" pintype="passive"/>
+      <node ref="J_SGP" pin="3" pinfunction="SDA" pintype="passive"/>
+      <node ref="J_SHT" pin="4" pinfunction="SDA" pintype="passive"/>
+      <node ref="R1" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="19" name="LED_CHECK" class="Default">
+      <node ref="J1" pin="9" pinfunction="IO16" pintype="output"/>
+      <node ref="R13" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="20" name="LED_FAST" class="Default">
+      <node ref="J1" pin="11" pinfunction="IO18" pintype="output"/>
+      <node ref="R11" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="21" name="LED_PRODUCT" class="Default">
+      <node ref="J1" pin="10" pinfunction="IO17" pintype="output"/>
+      <node ref="R12" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="22" name="PMIC_PG" class="Default">
+      <node ref="J1" pin="5" pinfunction="IO5" pintype="input"/>
+      <node ref="R_PG" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="U1_PMIC" pin="6" pinfunction="PG" pintype="open_collector"/>
+    </net>
+    <net code="23" name="SHT_ALERT" class="Default">
+      <node ref="J1" pin="12" pinfunction="IO8" pintype="input"/>
+      <node ref="J_SHT" pin="6" pinfunction="ALERT" pintype="passive"/>
+    </net>
+    <net code="24" name="SPI_MISO" class="Default">
+      <node ref="J1" pin="19" pinfunction="IO13" pintype="input"/>
+      <node ref="J_FLASH" pin="2" pinfunction="DO" pintype="passive"/>
+    </net>
+    <net code="25" name="SPI_MOSI" class="Default">
+      <node ref="J1" pin="17" pinfunction="IO11" pintype="output"/>
+      <node ref="J_FLASH" pin="5" pinfunction="DI" pintype="passive"/>
+    </net>
+    <net code="26" name="SPI_SCK" class="Default">
+      <node ref="J1" pin="18" pinfunction="IO12" pintype="output"/>
+      <node ref="J_FLASH" pin="6" pinfunction="CLK" pintype="passive"/>
+    </net>
+    <net code="27" name="V_SYS_IN" class="PWR_5V,Default">
+      <node ref="C5" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="C_SCAP" pin="1" pinfunction="+" pintype="passive"/>
+      <node ref="D_BAT" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="D_DOCK" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="U1_PMIC" pin="1" pinfunction="VIN" pintype="power_in"/>
+      <node ref="U1_PMIC" pin="3" pinfunction="EN" pintype="input"/>
+      <node ref="U1_PMIC" pin="4" pinfunction="PS/SYNC" pintype="input"/>
+    </net>
+    <net code="28" name="unconnected-(J1-5V-Pad21)" class="Default">
+      <node ref="J1" pin="21" pinfunction="5V" pintype="power_in+no_connect"/>
+    </net>
+    <net code="29" name="unconnected-(J1-EN-Pad3)" class="Default">
+      <node ref="J1" pin="3" pinfunction="EN" pintype="input+no_connect"/>
+    </net>
+    <net code="30" name="unconnected-(J1-IO3-Pad13)" class="Default">
+      <node ref="J1" pin="13" pinfunction="IO3" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="31" name="unconnected-(J1-IO15-Pad8)" class="Default">
+      <node ref="J1" pin="8" pinfunction="IO15" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="32" name="unconnected-(J1-IO46-Pad14)" class="Default">
+      <node ref="J1" pin="14" pinfunction="IO46" pintype="input+no_connect"/>
+    </net>
+    <net code="33" name="unconnected-(J2-IO0-Pad14)" class="Default">
+      <node ref="J2" pin="14" pinfunction="IO0" pintype="passive+no_connect"/>
+    </net>
+    <net code="34" name="unconnected-(J2-IO1-Pad4)" class="Default">
+      <node ref="J2" pin="4" pinfunction="IO1" pintype="passive+no_connect"/>
+    </net>
+    <net code="35" name="unconnected-(J2-IO2-Pad5)" class="Default">
+      <node ref="J2" pin="5" pinfunction="IO2" pintype="passive+no_connect"/>
+    </net>
+    <net code="36" name="unconnected-(J2-IO19-Pad20)" class="Default">
+      <node ref="J2" pin="20" pinfunction="IO19" pintype="passive+no_connect"/>
+    </net>
+    <net code="37" name="unconnected-(J2-IO20-Pad19)" class="Default">
+      <node ref="J2" pin="19" pinfunction="IO20" pintype="passive+no_connect"/>
+    </net>
+    <net code="38" name="unconnected-(J2-IO21-Pad18)" class="Default">
+      <node ref="J2" pin="18" pinfunction="IO21" pintype="passive+no_connect"/>
+    </net>
+    <net code="39" name="unconnected-(J2-IO35-Pad13)" class="Default">
+      <node ref="J2" pin="13" pinfunction="IO35" pintype="passive+no_connect"/>
+    </net>
+    <net code="40" name="unconnected-(J2-IO36-Pad12)" class="Default">
+      <node ref="J2" pin="12" pinfunction="IO36" pintype="passive+no_connect"/>
+    </net>
+    <net code="41" name="unconnected-(J2-IO37-Pad11)" class="Default">
+      <node ref="J2" pin="11" pinfunction="IO37" pintype="passive+no_connect"/>
+    </net>
+    <net code="42" name="unconnected-(J2-IO38-Pad10)" class="Default">
+      <node ref="J2" pin="10" pinfunction="IO38" pintype="passive+no_connect"/>
+    </net>
+    <net code="43" name="unconnected-(J2-IO39-Pad9)" class="Default">
+      <node ref="J2" pin="9" pinfunction="IO39" pintype="passive+no_connect"/>
+    </net>
+    <net code="44" name="unconnected-(J2-IO42-Pad6)" class="Default">
+      <node ref="J2" pin="6" pinfunction="IO42" pintype="passive+no_connect"/>
+    </net>
+    <net code="45" name="unconnected-(J2-IO45-Pad15)" class="Default">
+      <node ref="J2" pin="15" pinfunction="IO45" pintype="passive+no_connect"/>
+    </net>
+    <net code="46" name="unconnected-(J2-IO47-Pad17)" class="Default">
+      <node ref="J2" pin="17" pinfunction="IO47" pintype="passive+no_connect"/>
+    </net>
+    <net code="47" name="unconnected-(J2-IO48*-Pad16)" class="Default">
+      <node ref="J2" pin="16" pinfunction="IO48*" pintype="passive+no_connect"/>
+    </net>
+    <net code="48" name="unconnected-(J2-RX0-Pad3)" class="Default">
+      <node ref="J2" pin="3" pinfunction="RX0" pintype="passive+no_connect"/>
+    </net>
+    <net code="49" name="unconnected-(J2-TX0-Pad2)" class="Default">
+      <node ref="J2" pin="2" pinfunction="TX0" pintype="passive+no_connect"/>
+    </net>
+  </nets>
+</export>

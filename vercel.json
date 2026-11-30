@@ -32,6 +32,10 @@
     {
       "src": "project-showcase/cad-models/**",
       "use": "@vercel/static"
+    },
+    {
+      "src": "project-showcase/pcb-assets/**",
+      "use": "@vercel/static"
     }
   ],
   "routes": [

@@ -1,0 +1,892 @@
+{
+  "board": "ColdChain_Pod_RevG",
+  "board_mm": [
+    132,
+    96,
+    1.6
+  ],
+  "corner_radius_mm": 1.5,
+  "carrier_footprints": 40,
+  "mounted_carrier_references": 36,
+  "numbered_pads_matched": 140,
+  "nets_including_explicit_nc": 49,
+  "functional_nets": 27,
+  "schematic_board_pad_mismatches": 0,
+  "native_failing_continuity_nets": 0,
+  "gerber_failing_continuity_nets": 0,
+  "between_net_gerber_shorts": [],
+  "copper_layers": 2,
+  "gerber_layers": 9,
+  "plated_drill_hits": 182,
+  "mounting_drills_mm": [
+    [
+      24.0,
+      4.0,
+      3.2
+    ],
+    [
+      24.0,
+      59.5,
+      3.2
+    ],
+    [
+      126.0,
+      4.0,
+      3.2
+    ],
+    [
+      126.0,
+      59.5,
+      3.2
+    ]
+  ],
+  "via_count": 88,
+  "ground_vias": 73,
+  "trace_widths_mm_counts": {
+    "0.5": 88,
+    "0.8": 25,
+    "0.25": 342
+  },
+  "minimum_rgb_pad_clearance_mm": null,
+  "local_model_files_resolved": 28,
+  "ground_filled_layers": [
+    0,
+    1
+  ],
+  "net_classes_width_clearance_mm": {
+    "Default": [
+      0.25,
+      0.2
+    ],
+    "PWR_3V3": [
+      0.5,
+      0.2
+    ],
+    "PWR_5V": [
+      0.8,
+      0.25
+    ]
+  },
+  "board_design_rules": {
+    "max_error": 0.005,
+    "min_clearance": 0.2,
+    "min_connection": 0.0,
+    "min_copper_edge_clearance": 0.5,
+    "min_groove_width": 0.0,
+    "min_hole_clearance": 0.25,
+    "min_hole_to_hole": 0.25,
+    "min_microvia_diameter": 0.2,
+    "min_microvia_drill": 0.1,
+    "min_resolved_spokes": 2,
+    "min_silk_clearance": 0.0,
+    "min_text_height": 0.8,
+    "min_text_thickness": 0.08,
+    "min_through_hole_diameter": 0.3,
+    "min_track_width": 0.25,
+    "min_via_annular_width": 0.1,
+    "min_via_diameter": 0.5,
+    "solder_mask_to_copper_clearance": 0.0,
+    "use_height_for_length_calcs": true
+  },
+  "board_per_net": {
+    "+5V_DOCK_F": {
+      "copper_components": 1,
+      "pads": 3,
+      "layer_regions": [
+        1,
+        0
+      ]
+    },
+    "DOCK_DET": {
+      "copper_components": 1,
+      "pads": 3,
+      "layer_regions": [
+        2,
+        1
+      ]
+    },
+    "+5V_DOCK": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        1
+      ]
+    },
+    "+3V3": {
+      "copper_components": 1,
+      "pads": 21,
+      "layer_regions": [
+        6,
+        7
+      ]
+    },
+    "FLASH_CS": {
+      "copper_components": 1,
+      "pads": 3,
+      "layer_regions": [
+        2,
+        2
+      ]
+    },
+    "GND": {
+      "copper_components": 1,
+      "pads": 27,
+      "layer_regions": [
+        3,
+        2
+      ]
+    },
+    "ACC_INT1": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        2
+      ]
+    },
+    "ACC_INT2": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        1
+      ]
+    },
+    "I2C_SDA": {
+      "copper_components": 1,
+      "pads": 7,
+      "layer_regions": [
+        6,
+        4
+      ]
+    },
+    "I2C_SCL": {
+      "copper_components": 1,
+      "pads": 7,
+      "layer_regions": [
+        4,
+        4
+      ]
+    },
+    "unconnected-(J2-TX0-Pad2)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J2-RX0-Pad3)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J2-IO1-Pad4)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J2-IO2-Pad5)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J2-IO42-Pad6)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J2-IO39-Pad9)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J2-IO38-Pad10)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J2-IO37-Pad11)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J2-IO36-Pad12)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J2-IO35-Pad13)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J2-IO0-Pad14)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J2-IO45-Pad15)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J2-IO48*-Pad16)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J2-IO47-Pad17)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J2-IO21-Pad18)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J2-IO20-Pad19)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J2-IO19-Pad20)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "V_SYS_IN": {
+      "copper_components": 1,
+      "pads": 7,
+      "layer_regions": [
+        3,
+        2
+      ]
+    },
+    "+3V3_PMIC": {
+      "copper_components": 1,
+      "pads": 3,
+      "layer_regions": [
+        1,
+        2
+      ]
+    },
+    "PMIC_PG": {
+      "copper_components": 1,
+      "pads": 3,
+      "layer_regions": [
+        3,
+        1
+      ]
+    },
+    "A_POWER": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        0
+      ]
+    },
+    "SHT_ALERT": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        2
+      ]
+    },
+    "DOCK_UART_TX": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        2
+      ]
+    },
+    "DOCK_UART_RX": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        2
+      ]
+    },
+    "SPI_MISO": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        2
+      ]
+    },
+    "SPI_MOSI": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        2
+      ]
+    },
+    "SPI_SCK": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        2
+      ]
+    },
+    "A_PRODUCT": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        0
+      ]
+    },
+    "+VBAT": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "A_FAST": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        0
+      ]
+    },
+    "LED_FAST": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        1
+      ]
+    },
+    "unconnected-(J1-EN-Pad3)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J1-IO15-Pad8)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "LED_CHECK": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        1
+      ]
+    },
+    "LED_PRODUCT": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        1
+      ]
+    },
+    "unconnected-(J1-IO3-Pad13)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J1-IO46-Pad14)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J1-5V-Pad21)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "A_CHECK": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        0
+      ]
+    }
+  },
+  "gerber_per_net": {
+    "+5V_DOCK_F": {
+      "copper_components": 1,
+      "pads": 3,
+      "layer_regions": [
+        1,
+        0
+      ]
+    },
+    "DOCK_DET": {
+      "copper_components": 1,
+      "pads": 3,
+      "layer_regions": [
+        2,
+        1
+      ]
+    },
+    "+5V_DOCK": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        1
+      ]
+    },
+    "+3V3": {
+      "copper_components": 1,
+      "pads": 21,
+      "layer_regions": [
+        6,
+        7
+      ]
+    },
+    "FLASH_CS": {
+      "copper_components": 1,
+      "pads": 3,
+      "layer_regions": [
+        2,
+        2
+      ]
+    },
+    "GND": {
+      "copper_components": 1,
+      "pads": 27,
+      "layer_regions": [
+        3,
+        2
+      ]
+    },
+    "ACC_INT1": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        2
+      ]
+    },
+    "ACC_INT2": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        1
+      ]
+    },
+    "I2C_SDA": {
+      "copper_components": 1,
+      "pads": 7,
+      "layer_regions": [
+        6,
+        4
+      ]
+    },
+    "I2C_SCL": {
+      "copper_components": 1,
+      "pads": 7,
+      "layer_regions": [
+        4,
+        4
+      ]
+    },
+    "unconnected-(J2-TX0-Pad2)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J2-RX0-Pad3)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J2-IO1-Pad4)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J2-IO2-Pad5)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J2-IO42-Pad6)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J2-IO39-Pad9)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J2-IO38-Pad10)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J2-IO37-Pad11)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J2-IO36-Pad12)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J2-IO35-Pad13)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J2-IO0-Pad14)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J2-IO45-Pad15)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J2-IO48*-Pad16)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J2-IO47-Pad17)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J2-IO21-Pad18)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J2-IO20-Pad19)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J2-IO19-Pad20)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "V_SYS_IN": {
+      "copper_components": 1,
+      "pads": 7,
+      "layer_regions": [
+        3,
+        2
+      ]
+    },
+    "+3V3_PMIC": {
+      "copper_components": 1,
+      "pads": 3,
+      "layer_regions": [
+        1,
+        2
+      ]
+    },
+    "PMIC_PG": {
+      "copper_components": 1,
+      "pads": 3,
+      "layer_regions": [
+        3,
+        1
+      ]
+    },
+    "A_POWER": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        0
+      ]
+    },
+    "SHT_ALERT": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        2
+      ]
+    },
+    "DOCK_UART_TX": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        2
+      ]
+    },
+    "DOCK_UART_RX": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        2
+      ]
+    },
+    "SPI_MISO": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        2
+      ]
+    },
+    "SPI_MOSI": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        2
+      ]
+    },
+    "SPI_SCK": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        2
+      ]
+    },
+    "A_PRODUCT": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        0
+      ]
+    },
+    "+VBAT": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "A_FAST": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        0
+      ]
+    },
+    "LED_FAST": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        1
+      ]
+    },
+    "unconnected-(J1-EN-Pad3)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J1-IO15-Pad8)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "LED_CHECK": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        1
+      ]
+    },
+    "LED_PRODUCT": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        2,
+        1
+      ]
+    },
+    "unconnected-(J1-IO3-Pad13)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J1-IO46-Pad14)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "unconnected-(J1-5V-Pad21)": {
+      "copper_components": 1,
+      "pads": 1,
+      "layer_regions": [
+        1,
+        1
+      ]
+    },
+    "A_CHECK": {
+      "copper_components": 1,
+      "pads": 2,
+      "layer_regions": [
+        1,
+        0
+      ]
+    }
+  },
+  "checked_with": "Native KiCad 9.0.9 plus independent Shapely polygon unions. RS-274X X2 nets and Excellon coordinates were parsed from the plotted files. Copper connectivity spans layers only through matched plated holes. Each intentionally unconnected pin is an isolated single-pad net.",
+  "plotted_copper_clearances": {
+    "min_edge_copper_mm": 0.5005,
+    "hole_at_24.0_4.0_copper_to_bore_mm": 0.7005,
+    "hole_at_24.0_59.5_copper_to_bore_mm": 0.7005,
+    "hole_at_126.0_4.0_copper_to_bore_mm": 0.7005,
+    "hole_at_126.0_59.5_copper_to_bore_mm": 0.7005,
+    "min_copper_to_slot_walls_mm": 0.65,
+    "true_optical_axis_to_nearest_copper_mm": 5.20221,
+    "IR_OPTICAL_copper_area_inside_mm2": 0.0,
+    "THERMAL_SLOT_copper_area_inside_mm2": 0.0,
+    "POD_ANT_copper_area_inside_mm2": 0.0
+  }
+}

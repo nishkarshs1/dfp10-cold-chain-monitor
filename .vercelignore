@@ -6,6 +6,7 @@ __pycache__
 *.pyo
 dist
 cad_model
+PCB
 posters
 samplePoster
 patents

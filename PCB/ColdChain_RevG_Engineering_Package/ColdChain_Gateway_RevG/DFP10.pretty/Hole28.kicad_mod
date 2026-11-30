@@ -1,0 +1,13 @@
+(footprint "Hole28"
+(version 20241229) (generator "dfp10")
+(layer "F.Cu")
+(descr "DFP-10 Rev G carrier land pattern. Hole28")
+(attr exclude_from_pos_files exclude_from_bom)
+(property "Reference" "REF**" (at 0 -2.4 0) (layer "F.SilkS") (uuid "0c6f5f39-c0d6-5b4a-a7ce-151a8160aab8") (effects (font (size 0.84 0.84) (thickness 0.12))))
+(property "Value" "Hole28" (at 0 0 0) (layer "F.Fab") (uuid "45b8a09e-50a3-5b62-b9a3-4f33775fc4bd") (effects (font (size 0.84 0.84) (thickness 0.12)) (hide yes)))
+(fp_circle (center 0 0) (end 1.4 0) (stroke (width .1) (type solid)) (fill none) (layer "F.Fab") (uuid "9ceae0a3-f35a-5bb2-8922-8fe253b88fb0"))
+(fp_line (start -1.65 -1.65) (end 1.65 -1.65) (stroke (width 0.05) (type solid)) (layer "F.CrtYd") (uuid "1806ce6a-7361-5354-a524-6e6f96477905"))
+(fp_line (start 1.65 -1.65) (end 1.65 1.65) (stroke (width 0.05) (type solid)) (layer "F.CrtYd") (uuid "f8a9b185-47e7-5c47-9b4b-7c3f1d1951a9"))
+(fp_line (start 1.65 1.65) (end -1.65 1.65) (stroke (width 0.05) (type solid)) (layer "F.CrtYd") (uuid "4e0e381f-efa8-52e1-aef8-776fd2f5be7c"))
+(fp_line (start -1.65 1.65) (end -1.65 -1.65) (stroke (width 0.05) (type solid)) (layer "F.CrtYd") (uuid "f0d692eb-e14d-52ee-9b40-b0b24aeb6bc8"))
+(pad "" np_thru_hole circle (at 0 0 0) (size 2.8 2.8) (drill 2.8) (layers "*.Cu" "*.Mask")   (uuid "97ae0cdc-fb0b-589f-b02d-f037248eaf83")))

@@ -1,0 +1,6 @@
+(version 1)
+(rule "Signal routing" (condition "A.Type == 'Track'") (constraint track_width (min 0.25mm)))
+(rule "Mounting hardware copper setback" (condition "A.memberOfFootprint('H*') || B.memberOfFootprint('H*')") (constraint hole_clearance (min 0.70mm)))
+(rule "PWR_3V3 width" (condition "A.hasNetclass('PWR_3V3')") (constraint track_width (min 0.5mm)))
+(rule "PWR_5V width" (condition "A.hasNetclass('PWR_5V')") (constraint track_width (min 0.8mm)))
+(rule "ZIF escape only" (condition "A.Type == 'Track' && (A.NetName == 'FPC_IO2' || A.NetName == 'FPC_GPIO_IN') && A.enclosedByArea('FPC_ESCAPE')") (constraint track_width (min 0.20mm)))
