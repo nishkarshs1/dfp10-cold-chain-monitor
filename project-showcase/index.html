@@ -144,10 +144,239 @@
       <div class="section-head">
         <div>
           <div class="section-kicker">02 · Structured Working</div>
-          <h2 class="section-title">End-to-End Operational Flow</h2>
-          <p class="section-sub">Select any stage to read its signal flow or animate it on the 3D prototype</p>
+          <h2 class="section-title">End-to-End Animated Operational Flow</h2>
+          <p class="section-sub">Watch live telemetry packets, ECDSA signing, power handoff, D2F-01L interrupts, and cloud verification animate across all 3 subsystems</p>
         </div>
-        <button id="btn-sync-cad-stage" class="btn btn-primary btn-xs">Show Active Stage in 3D</button>
+        <div class="toolbar-group">
+          <button id="btn-flow-play" class="btn btn-primary btn-xs">&#9646;&#9646; Pause Flow</button>
+          <button id="btn-flow-cycle" class="btn btn-xs active">Auto-Cycle Stages</button>
+          <button id="btn-sync-cad-stage" class="btn btn-xs">Sync to 3D CAD &#8595;</button>
+        </div>
+      </div>
+
+      <!-- Full-Width End-to-End Animated Telemetry & Tamper Pipeline -->
+      <div class="card flow-studio-card" style="margin-bottom:16px; padding:0; overflow:hidden;">
+        <div class="cad-toolbar">
+          <div class="toolbar-group">
+            <span class="toolbar-label">Live Scenario</span>
+            <button class="btn btn-xs active flow-scen-btn" data-scen="normal">Normal Transit (PRODUCT)</button>
+            <button class="btn btn-xs flow-scen-btn" data-scen="thermos">Thermos Fraud (FAST)</button>
+            <button class="btn btn-xs flow-scen-btn" data-scen="undock">Pod Undocked (BLE + W25Q128)</button>
+            <button class="btn btn-xs btn-danger flow-scen-btn" data-scen="pry">Cradle Wall Pry (D2F-01L)</button>
+          </div>
+          <div class="toolbar-group">
+            <span class="tag tag-blue" id="flow-stage-pill">Stage 01 · Cradle Arming</span>
+            <span class="tag tag-green" id="flow-link-pill">UART Pogo + 5V</span>
+          </div>
+        </div>
+
+        <!-- Stage Progress Strip (01 -> 06) -->
+        <div id="flow-progress-strip" class="flow-progress-strip"></div>
+
+        <!-- Animated SVG Canvas -->
+        <div class="arch-svg-wrap flow-canvas-wrap">
+          <svg id="flow-svg" viewBox="0 0 1120 295" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block; height:auto; min-width:720px;">
+            <defs>
+              <marker id="arrB" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                <path d="M0,0 L7,3.5 L0,7 Z" fill="#0284c7"/>
+              </marker>
+              <marker id="arrG" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                <path d="M0,0 L7,3.5 L0,7 Z" fill="#16a34a"/>
+              </marker>
+              <marker id="arrR" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                <path d="M0,0 L7,3.5 L0,7 Z" fill="#dc2626"/>
+              </marker>
+              <marker id="arrA" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                <path d="M0,0 L7,3.5 L0,7 Z" fill="#d97706"/>
+              </marker>
+              <marker id="arrP" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                <path d="M0,0 L7,3.5 L0,7 Z" fill="#7c3aed"/>
+              </marker>
+              <filter id="glowSoft" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="3" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <!-- Reefer Wall Strip (Far Left Edge) -->
+            <rect x="6" y="18" width="12" height="252" rx="3" fill="#94a3b8"/>
+            <text x="12" y="146" transform="rotate(-90 12 146)" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="800" letter-spacing="1">REEFER TRAILER WALL</text>
+
+            <!-- Reefer Cargo Bay Frame -->
+            <rect x="24" y="12" width="602" height="270" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="38" y="30" fill="#0369a1" font-size="10.5" font-weight="800">REEFER CARGO BAY (-55 °C RATED)</text>
+
+            <!-- WIRELESS BLE / ESP-NOW ARC (Active when Pod Undocked) -->
+            <path id="path-ble-bypass" d="M 190 36 C 340 2, 540 2, 745 50" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6 5" opacity="0.22" marker-end="url(#arrA)"/>
+            <text id="lbl-ble-bypass" x="455" y="14" text-anchor="middle" fill="#b45309" font-size="9.2" font-weight="800" opacity="0.4">BLE / ESP-NOW FALLBACK LINK</text>
+
+            <!-- 1. DETACHABLE SENSOR POD (Animated group shifts left-up on Undock) -->
+            <g id="node-pod-group" class="flow-anim-group">
+              <rect id="box-pod" x="38" y="42" width="322" height="226" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
+              <text x="50" y="61" fill="#0f172a" font-size="11.5" font-weight="800">1. Sensor Pod (ESP32-S3-N8)</text>
+
+              <!-- D1-D4 Sealed Light Pipes -->
+              <g id="pod-leds-group">
+                <circle id="flow-led-d1" cx="272" cy="56" r="5" fill="#e2e8f0" stroke="#94a3b8"/>
+                <text x="272" y="69" text-anchor="middle" fill="#64748b" font-size="7.5" font-weight="700">D1</text>
+                <circle id="flow-led-d2" cx="294" cy="56" r="5" fill="#22c55e" stroke="#15803d"/>
+                <text x="294" y="69" text-anchor="middle" fill="#15803d" font-size="7.5" font-weight="700">D2</text>
+                <circle id="flow-led-d3" cx="316" cy="56" r="5" fill="#e2e8f0" stroke="#94a3b8"/>
+                <text x="316" y="69" text-anchor="middle" fill="#64748b" font-size="7.5" font-weight="700">D3</text>
+                <circle id="flow-led-d4" cx="338" cy="56" r="5" fill="#38bdf8" stroke="#0284c7"/>
+                <text x="338" y="69" text-anchor="middle" fill="#0284c7" font-size="7.5" font-weight="700">D4</text>
+              </g>
+
+              <!-- Sub-block: Sensors (Stage 02) -->
+              <g id="blk-sensors" class="flow-blk">
+                <rect x="50" y="78" width="142" height="58" rx="7" fill="#eff6ff" stroke="#7dd3fc" stroke-width="1.4"/>
+                <text x="59" y="95" fill="#0369a1" font-size="10" font-weight="800">Bottom Sensors</text>
+                <text x="59" y="109" fill="#334155" font-size="8.8">SHT31 + SGP40 (1.5mm slot)</text>
+                <text id="txt-sensor-live" x="59" y="124" fill="#0284c7" font-size="8.8" font-weight="700">Air: 3.8°C · IR: 4.1°C</text>
+                <!-- 35 deg IR Scan Cone -->
+                <polygon id="ir-scan-beam" points="168,136 146,162 190,162" fill="#0ea5e9" opacity="0.22"/>
+              </g>
+
+              <!-- Sub-block: Crypto & Ring Buffer (Stage 04) -->
+              <g id="blk-crypto" class="flow-blk">
+                <rect x="206" y="78" width="142" height="58" rx="7" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4"/>
+                <text x="215" y="95" fill="#6d28d9" font-size="10" font-weight="800">Crypto &amp; NOR Flash</text>
+                <text x="215" y="109" fill="#334155" font-size="8.8">ATECC608C P-256 + SHA-256</text>
+                <text id="txt-flash-live" x="215" y="124" fill="#7c3aed" font-size="8.8" font-weight="700">W25Q128 Queue: 0 slots</text>
+              </g>
+
+              <!-- Sub-block: Power (Stage 03) -->
+              <g id="blk-power" class="flow-blk">
+                <rect x="50" y="150" width="142" height="54" rx="7" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+                <text x="59" y="167" fill="#15803d" font-size="10" font-weight="800">Sub-Zero Power</text>
+                <text x="59" y="181" fill="#334155" font-size="8.8">2× ER14505 + TPS63020</text>
+                <text id="txt-power-live" x="59" y="195" fill="#16a34a" font-size="8.8" font-weight="700">+5V Dock Active (Bat Idle)</text>
+              </g>
+
+              <!-- Sub-block: MCU Frame Packer -->
+              <g id="blk-frame" class="flow-blk">
+                <rect x="206" y="150" width="142" height="54" rx="7" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+                <text x="215" y="167" fill="#b45309" font-size="10" font-weight="800">Frame Builder</text>
+                <text x="215" y="181" fill="#334155" font-size="8.8">142 B Signed Telemetry</text>
+                <text id="txt-frame-seq" x="215" y="195" fill="#d97706" font-size="8.8" font-weight="700">Seq #101 · CRC16 OK</text>
+              </g>
+
+              <!-- Internal Signal Paths -->
+              <path id="path-sens-crypto" d="M 192 104 L 204 104" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrP)"/>
+              <path id="path-crypto-frame" d="M 277 136 L 277 148" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#arrA)"/>
+
+              <!-- Footer summary inside Pod -->
+              <rect x="50" y="214" width="298" height="42" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+              <text x="199" y="232" text-anchor="middle" fill="#0f172a" font-size="9.4" font-weight="800">Rear 4-Pin Gold Pogo Interface (+5V, GND, TX, RX)</text>
+              <text x="199" y="247" text-anchor="middle" fill="#475569" font-size="8.6">Zero external cables inside cargo hold; isolated 1.5 mm SHT31/SGP40</text>
+            </g>
+
+            <!-- Pogo Forward UART & Reverse +5V Power Paths -->
+            <path id="path-pod-uart" d="M 360 112 L 410 112" fill="none" stroke="#0284c7" stroke-width="2.4" marker-end="url(#arrB)"/>
+            <text x="385" y="102" text-anchor="middle" fill="#0369a1" font-size="8.3" font-weight="800">UART</text>
+            <path id="path-pogo-5v" d="M 412 174 L 362 174" fill="none" stroke="#16a34a" stroke-width="2.4" marker-end="url(#arrG)"/>
+            <text x="387" y="187" text-anchor="middle" fill="#15803d" font-size="8.3" font-weight="800">+5V Rail</text>
+
+            <!-- 2. DOCKING CRADLE (Animated group shifts slightly right on Wall Pry) -->
+            <g id="node-cradle-group" class="flow-anim-group">
+              <rect id="box-cradle" x="412" y="42" width="200" height="226" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+              <text x="424" y="61" fill="#0f172a" font-size="11.5" font-weight="800">2. Docking Cradle</text>
+
+              <g id="blk-pogo" class="flow-blk">
+                <rect x="424" y="78" width="176" height="54" rx="7" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+                <text x="433" y="96" fill="#92400e" font-size="10" font-weight="800">4-Pin Pogo Contacts</text>
+                <text x="433" y="110" fill="#334155" font-size="8.8">2.54 mm · Instant Dock Det</text>
+                <text id="txt-pogo-live" x="433" y="123" fill="#b45309" font-size="8.8" font-weight="700">MATED · Low Impedance</text>
+              </g>
+
+              <g id="blk-d2f" class="flow-blk">
+                <rect id="box-d2f" x="424" y="144" width="176" height="58" rx="7" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+                <text x="433" y="162" fill="#b91c1c" font-size="10" font-weight="800">Omron D2F-01L Switch</text>
+                <text x="433" y="176" fill="#334155" font-size="8.8">1.5 mm rear wall plunger</text>
+                <text id="txt-d2f-live" x="433" y="191" fill="#15803d" font-size="8.8" font-weight="800">CLOSED (Wall Armed)</text>
+              </g>
+
+              <g id="blk-flap" class="flow-blk">
+                <rect x="424" y="212" width="176" height="44" rx="7" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.2"/>
+                <text x="433" y="230" fill="#0369a1" font-size="9.6" font-weight="800">0°/105° Hinged Flap</text>
+                <text x="433" y="244" fill="#334155" font-size="8.6">Zip-tie eyelet + 3M VHB</text>
+              </g>
+            </g>
+
+            <!-- Wall Harness Links: Cradle -> Cab Gateway -->
+            <path id="path-gw-uart" d="M 612 104 L 680 80" fill="none" stroke="#0284c7" stroke-width="2.4" marker-end="url(#arrB)"/>
+            <text x="646" y="79" text-anchor="middle" fill="#0369a1" font-size="8.5" font-weight="800">UART +5V</text>
+
+            <path id="path-gw-tamper" d="M 612 174 L 680 194" fill="none" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arrR)"/>
+            <text x="646" y="198" text-anchor="middle" fill="#b91c1c" font-size="8.5" font-weight="800">D2F Loop</text>
+
+            <!-- 3. IN-CAB TELEMATICS GATEWAY -->
+            <g id="node-gw-group">
+              <rect id="box-gw" x="682" y="12" width="248" height="270" rx="12" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+              <text x="696" y="32" fill="#15803d" font-size="10.8" font-weight="800">3. CAB GATEWAY (ESP32-WROOM-32D)</text>
+
+              <g id="blk-gw-hub" class="flow-blk">
+                <rect x="696" y="46" width="220" height="54" rx="7" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.4"/>
+                <text x="706" y="64" fill="#0f172a" font-size="10" font-weight="800">Multi-Link Receiver Hub</text>
+                <text x="706" y="78" fill="#334155" font-size="8.8">UART Bridge · BLE · SX1278 LoRa</text>
+                <text id="txt-gw-rx" x="706" y="92" fill="#0284c7" font-size="8.8" font-weight="700">Active RX: UART_POGO</text>
+              </g>
+
+              <g id="blk-gw-gps" class="flow-blk">
+                <rect x="696" y="110" width="220" height="54" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+                <text x="706" y="128" fill="#0369a1" font-size="10" font-weight="800">25×25 mm GPS + A7672S LTE</text>
+                <text x="706" y="142" fill="#334155" font-size="8.8">Wraps 142 B → 184 B Envelope</text>
+                <text id="txt-gps-live" x="706" y="155" fill="#1d4ed8" font-size="8.6" font-weight="700">23.17°N, 80.02°E · 11 Sats</text>
+              </g>
+
+              <g id="blk-gw-alert" class="flow-blk">
+                <rect x="696" y="174" width="220" height="54" rx="7" fill="#fff7ed" stroke="#fdba74" stroke-width="1.4"/>
+                <text x="706" y="192" fill="#c2410c" font-size="10" font-weight="800">Driver Alerts: Piezo + RGB</text>
+                <text id="txt-alarm-live" x="706" y="206" fill="#15803d" font-size="8.8" font-weight="700">85 dB Buzzer: SILENT · LED: GREEN</text>
+                <!-- Siren Ripple Rings + RGB Indicator -->
+                <circle id="flow-gw-rgb" cx="894" cy="192" r="6" fill="#22c55e" stroke="#15803d"/>
+                <circle id="siren-wave-1" cx="894" cy="192" r="10" fill="none" stroke="#dc2626" stroke-width="1.8" opacity="0"/>
+                <circle id="siren-wave-2" cx="894" cy="192" r="16" fill="none" stroke="#dc2626" stroke-width="1.4" opacity="0"/>
+              </g>
+
+              <rect x="696" y="236" width="220" height="34" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/>
+              <text x="806" y="257" text-anchor="middle" fill="#15803d" font-size="9.2" font-weight="800">MP1584 (9–28 V Truck) + 10-Pin FPC</text>
+            </g>
+
+            <!-- LTE Cloud Link Path -->
+            <path id="path-lte-cloud" d="M 930 137 L 976 137" fill="none" stroke="#16a34a" stroke-width="2.6" marker-end="url(#arrG)"/>
+            <text x="953" y="124" text-anchor="middle" fill="#15803d" font-size="8.5" font-weight="800">LTE MQTT</text>
+
+            <!-- 4. CLOUD AUDIT BACKEND -->
+            <g id="node-cloud-group">
+              <rect id="box-cloud" x="978" y="48" width="134" height="182" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+              <text x="1045" y="73" text-anchor="middle" fill="#6d28d9" font-size="11.5" font-weight="800">4. Cloud API</text>
+              <rect x="990" y="86" width="110" height="44" rx="7" fill="#f5f3ff" stroke="#ddd6fe"/>
+              <text x="1045" y="104" text-anchor="middle" fill="#5b21b6" font-size="9.3" font-weight="800">ECDSA Verifier</text>
+              <text id="txt-cloud-sig" x="1045" y="119" text-anchor="middle" fill="#16a34a" font-size="8.8" font-weight="800">P-256 VERIFIED</text>
+
+              <rect x="990" y="138" width="110" height="42" rx="7" fill="#f0fdf4" stroke="#bbf7d0"/>
+              <text x="1045" y="155" text-anchor="middle" fill="#166534" font-size="9.2" font-weight="800">SHA-256 Ledger</text>
+              <text id="txt-cloud-chain" x="1045" y="170" text-anchor="middle" fill="#15803d" font-size="8.6" font-weight="700">Chain Validated</text>
+
+              <text x="1045" y="200" text-anchor="middle" fill="#0284c7" font-size="9" font-weight="800">184 B Envelope</text>
+              <text id="txt-cloud-event" x="1045" y="216" text-anchor="middle" fill="#475569" font-size="8.3">GPS Route + Charts</text>
+            </g>
+
+            <!-- Dynamic Animated Packet Layer (Driven at 60 fps by flow_animator.js) -->
+            <g id="flow-packets-layer"></g>
+          </svg>
+        </div>
+
+        <!-- Live Packet Stream Readout -->
+        <div class="flow-ticker-bar">
+          <div class="toolbar-group">
+            <span class="flow-live-dot" id="flow-live-dot"></span>
+            <strong style="font-size:12px;">Live Telemetry Wire:</strong>
+            <code id="flow-ticker-msg" class="flow-ticker-code">0xDF10 Seq #101 | UART_POGO | SHT31 3.8°C / IR 4.1°C / VOC 98 | ATECC608C P-256 OK</code>
+          </div>
+          <span class="muted" id="flow-ticker-latency">End-to-End Cycle: Nominal 1 Hz Telemetry</span>
+        </div>
       </div>
 
       <div class="working-layout">
@@ -155,104 +384,6 @@
 
         <div>
           <div id="stage-detail" class="stage-detail-card"></div>
-
-          <!-- Clean Bright Hardware Topology Diagram -->
-          <div class="arch-svg-wrap">
-            <svg viewBox="0 0 1080 230" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block; height:auto; min-width:680px;">
-              <defs>
-                <marker id="arrB" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-                  <path d="M0,0 L8,4 L0,8 Z" fill="#0284c7"/>
-                </marker>
-                <marker id="arrG" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-                  <path d="M0,0 L8,4 L0,8 Z" fill="#16a34a"/>
-                </marker>
-                <marker id="arrR" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-                  <path d="M0,0 L8,4 L0,8 Z" fill="#dc2626"/>
-                </marker>
-              </defs>
-
-              <!-- Cargo Box -->
-              <rect x="8" y="10" width="614" height="210" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-              <text x="20" y="28" fill="#0369a1" font-size="10.5" font-weight="800">REEFER CARGO BAY (-55 °C RATED)</text>
-
-              <!-- Pod -->
-              <rect x="20" y="38" width="330" height="170" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/>
-              <text x="32" y="56" fill="#0f172a" font-size="11.5" font-weight="800">1. Sensor Pod (ESP32-S3-N8)</text>
-              <rect x="32" y="66" width="148" height="38" rx="6" fill="#eff6ff" stroke="#bae6fd"/>
-              <text x="40" y="82" fill="#0369a1" font-size="10" font-weight="700">Bottom Sensors</text>
-              <text x="40" y="96" fill="#334155" font-size="9">SHT31 · SGP40 · MLX90614</text>
-
-              <rect x="190" y="66" width="148" height="38" rx="6" fill="#f5f3ff" stroke="#ddd6fe"/>
-              <text x="198" y="82" fill="#6d28d9" font-size="10" font-weight="700">Crypto &amp; Memory</text>
-              <text x="198" y="96" fill="#334155" font-size="9">ATECC608C · W25Q128 · ADXL</text>
-
-              <rect x="32" y="112" width="148" height="38" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/>
-              <text x="40" y="128" fill="#15803d" font-size="10" font-weight="700">Sub-Zero Power</text>
-              <text x="40" y="142" fill="#334155" font-size="9">2× ER14505 · TPS63020 · 5.5V</text>
-
-              <rect x="190" y="112" width="148" height="38" rx="6" fill="#fffbeb" stroke="#fde68a"/>
-              <text x="198" y="128" fill="#b45309" font-size="10" font-weight="700">Status &amp; Wireless</text>
-              <text x="198" y="142" fill="#334155" font-size="9">D1–D4 Pipes · BLE / ESP-NOW</text>
-
-              <rect x="32" y="158" width="306" height="38" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
-              <text x="185" y="175" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="700">142 B Signed Frame (ECDSA P-256 + SHA-256 Chain)</text>
-              <text x="185" y="189" text-anchor="middle" fill="#475569" font-size="8.8">Buffered in W25Q128 during RF outage; replayed on dock</text>
-
-              <!-- Cradle -->
-              <rect x="392" y="38" width="218" height="170" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
-              <text x="404" y="56" fill="#0f172a" font-size="11.5" font-weight="800">2. Docking Cradle</text>
-              <rect x="404" y="68" width="194" height="38" rx="6" fill="#fffbeb" stroke="#fcd34d"/>
-              <text x="412" y="84" fill="#92400e" font-size="10" font-weight="700">4-Pin Gold Pogo (2.54 mm)</text>
-              <text x="412" y="98" fill="#334155" font-size="9">+5V · GND · UART_TX · UART_RX</text>
-
-              <rect x="404" y="114" width="194" height="38" rx="6" fill="#fef2f2" stroke="#fecaca"/>
-              <text x="412" y="130" fill="#b91c1c" font-size="10" font-weight="700">Omron D2F-01L Switch</text>
-              <text x="412" y="144" fill="#334155" font-size="9">1.5 mm plunger vs 3M VHB wall</text>
-
-              <rect x="404" y="160" width="194" height="36" rx="6" fill="#f0f9ff" stroke="#bae6fd"/>
-              <text x="412" y="176" fill="#0369a1" font-size="10" font-weight="700">0°/105° Hinged Flap + Eyelet</text>
-              <text x="412" y="189" fill="#334155" font-size="8.8">Keyed rails + passive detents</text>
-
-              <line x1="350" y1="84" x2="390" y2="84" stroke="#0284c7" stroke-width="2" marker-end="url(#arrB)"/>
-              <line x1="392" y1="96" x2="352" y2="96" stroke="#16a34a" stroke-width="2" marker-end="url(#arrG)"/>
-
-              <!-- Cab Gateway -->
-              <rect x="664" y="10" width="244" height="210" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>
-              <text x="678" y="28" fill="#15803d" font-size="10.5" font-weight="800">3. DRIVER CAB GATEWAY</text>
-
-              <rect x="678" y="38" width="216" height="40" rx="6" fill="#f0f9ff" stroke="#bae6fd"/>
-              <text x="686" y="54" fill="#0f172a" font-size="10" font-weight="700">ESP32-WROOM-32D Hub</text>
-              <text x="686" y="69" fill="#334155" font-size="9">UART · BLE/ESP-NOW · 433 MHz LoRa</text>
-
-              <rect x="678" y="86" width="216" height="40" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
-              <text x="686" y="102" fill="#0369a1" font-size="10" font-weight="700">A7672S / SIM7080G + GPS</text>
-              <text x="686" y="117" fill="#334155" font-size="9">LTE Uplink · 25×25 mm Ceramic Patch</text>
-
-              <rect x="678" y="134" width="216" height="38" rx="6" fill="#fff7ed" stroke="#fed7aa"/>
-              <text x="686" y="150" fill="#c2410c" font-size="10" font-weight="700">85 dB Buzzer + RGB LED</text>
-              <text x="686" y="164" fill="#334155" font-size="9">Instant Driver Tamper/Excursion Alert</text>
-
-              <rect x="678" y="180" width="216" height="30" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/>
-              <text x="686" y="199" fill="#15803d" font-size="9.5" font-weight="700">MP1584 (9–36 V) + 10-Pin FPC</text>
-
-              <line x1="610" y1="86" x2="676" y2="58" stroke="#0284c7" stroke-width="2" marker-end="url(#arrB)"/>
-              <text x="642" y="60" text-anchor="middle" fill="#0369a1" font-size="8.5" font-weight="700">UART+5V</text>
-
-              <line x1="610" y1="132" x2="676" y2="146" stroke="#dc2626" stroke-width="2" marker-end="url(#arrR)"/>
-              <text x="642" y="155" text-anchor="middle" fill="#b91c1c" font-size="8.5" font-weight="700">D2F Loop</text>
-
-              <!-- Cloud -->
-              <rect x="942" y="50" width="130" height="130" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
-              <text x="1007" y="76" text-anchor="middle" fill="#6d28d9" font-size="11.5" font-weight="800">Cloud API</text>
-              <text x="1007" y="98" text-anchor="middle" fill="#334155" font-size="9.5">ECDSA Verify</text>
-              <text x="1007" y="114" text-anchor="middle" fill="#334155" font-size="9.5">Hash Ledger</text>
-              <text x="1007" y="130" text-anchor="middle" fill="#334155" font-size="9.5">GPS + Charts</text>
-              <text x="1007" y="154" text-anchor="middle" fill="#0284c7" font-size="9" font-weight="700">184 B Envelope</text>
-
-              <line x1="894" y1="108" x2="940" y2="108" stroke="#16a34a" stroke-width="2.2" marker-end="url(#arrG)"/>
-              <text x="917" y="98" text-anchor="middle" fill="#15803d" font-size="8.5" font-weight="700">MQTT</text>
-            </svg>
-          </div>
         </div>
       </div>
 
@@ -647,6 +778,7 @@
   <script src="js/cad_engine.js"></script>
   <script src="js/pcb_data.js"></script>
   <script src="js/pcb_engine.js"></script>
+  <script src="js/flow_animator.js"></script>
   <script src="js/app.js"></script>
   <script src="js/pcb_ui.js"></script>
 </body>

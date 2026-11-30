@@ -109,6 +109,7 @@
   // 2. Render Structured Working Stages
   // -------------------------------------------------------------------------
   let activeStageIdx = 0;
+  let flowAnimator = null;
 
   function renderWorkingStages() {
     const nav = $("stage-nav");
@@ -144,6 +145,7 @@
       btn.addEventListener("click", () => {
         activeStageIdx = Number(btn.dataset.stage);
         renderWorkingStages();
+        flowAnimator?.setStage(activeStageIdx);
       });
     });
   }
@@ -463,12 +465,16 @@
       btn.addEventListener("click", () => {
         const d = btn.dataset.demo;
         if (d === "fast") {
+          flowAnimator?.setScenario("thermos");
           applyCadState({ filter: 0, preset: "assembly", explode: 0, flapOpen: false, podUndocked: false, wallPried: false, mode: "FAST", xray: false, focusId: "POD-MLX90614" });
         } else if (d === "pry") {
+          flowAnimator?.setScenario("pry");
           applyCadState({ filter: 0, preset: "cradle", explode: 0, flapOpen: false, podUndocked: false, wallPried: true, mode: "FAST", xray: false, focusId: "CRD-D2F01L" });
         } else if (d === "undock") {
+          flowAnimator?.setScenario("undock");
           applyCadState({ filter: 0, preset: "assembly", explode: 0, flapOpen: true, podUndocked: true, wallPried: false, mode: "CHECK", xray: false, focusId: "POD-POGO-PADS" });
         } else {
+          flowAnimator?.setScenario("normal");
           applyCadState({ filter: 0, preset: "assembly", explode: 0, flapOpen: false, podUndocked: false, wallPried: false, mode: "PRODUCT", xray: false, focusId: "POD-LID" });
         }
         $("cad-explorer").scrollIntoView({ behavior: "smooth" });
@@ -478,6 +484,15 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     renderWorkingStages();
+    if (window.createDFP10FlowAnimator) {
+      flowAnimator = window.createDFP10FlowAnimator({
+        stages: WORKING_STAGES,
+        onStageChange: (nextIdx) => {
+          activeStageIdx = nextIdx;
+          renderWorkingStages();
+        },
+      });
+    }
     initCadExplorer();
     wireControls();
   });
