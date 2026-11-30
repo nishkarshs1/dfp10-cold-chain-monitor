@@ -339,12 +339,32 @@
         uViewProj: gl.getUniformLocation(this.progLine, "uViewProj"),
       };
 
+      // Decode raw CAD buffers & optionally embed Rev G KiCad PCBs inside Pod/Gateway enclosures
+      const rawDecodedMap = new Map();
+      cadData.parts.forEach((raw) => {
+        rawDecodedMap.set(raw.id, {
+          pos: b64ToFloat32(raw.pos_b64),
+          nrm: b64ToFloat32(raw.nrm_b64),
+          col: raw.col_b64 ? b64ToFloat32(raw.col_b64) : null,
+        });
+      });
+
+      const pcbOverrides =
+        typeof window.buildDFP10RevGCadOverrides === "function" && window.DFP10_PCB_DATA
+          ? window.buildDFP10RevGCadOverrides(rawDecodedMap, window.DFP10_PCB_DATA)
+          : new Map();
+
+      let totalTris = 0;
+
       // Upload each part VAO
       cadData.parts.forEach((raw, idx) => {
-        const pos = b64ToFloat32(raw.pos_b64);
-        const nrm = b64ToFloat32(raw.nrm_b64);
-        const col = raw.col_b64 ? b64ToFloat32(raw.col_b64) : null;
+        const dec = rawDecodedMap.get(raw.id);
+        const ov = pcbOverrides.get(raw.id);
+        const pos = ov ? ov.pos : dec.pos;
+        const nrm = ov ? ov.nrm : dec.nrm;
+        const col = ov ? ov.col : dec.col;
         const vertCount = pos.length / 3;
+        totalTris += vertCount / 3;
 
         const vao = gl.createVertexArray();
         gl.bindVertexArray(vao);
@@ -380,6 +400,12 @@
 
         const partObj = {
           ...raw,
+          bbox_min: ov ? ov.bbox_min : raw.bbox_min,
+          bbox_max: ov ? ov.bbox_max : raw.bbox_max,
+          callout_anchor: ov ? ov.anchor : raw.callout_anchor,
+          triangle_count: Math.round(vertCount / 3),
+          metallic: ov && (raw.id === "POD-PCB" || raw.id === "GW-MCU") ? 0.25 : raw.metallic,
+          roughness: ov && (raw.id === "POD-PCB" || raw.id === "GW-MCU") ? 0.42 : raw.roughness,
           vao,
           vertCount,
           hasVertCol: Boolean(col),
@@ -392,6 +418,7 @@
         this.parts.push(partObj);
         this.partMap.set(raw.id, partObj);
       });
+      cadData.total_triangles = Math.round(totalTris);
 
       // Floor engineering grid VAO (Y = -102 mm, cleanly below Fusion enclosure & IR cone)
       const gridVerts = [];
