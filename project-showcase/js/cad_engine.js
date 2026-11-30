@@ -1052,9 +1052,43 @@
     }
   }
 
-  function bindStudioFullscreen(studioEl, btnEl, onResize) {
+  function bindStudioFullscreen(studioEl, btnEl, onResize, opts) {
     if (!studioEl || !btnEl) return;
     let nativeActive = false;
+    const sidebarBtn = opts && opts.sidebarBtn;
+    const edgeBtn = opts && opts.edgeBtn;
+
+    const triggerResize = () => {
+      if (typeof onResize !== "function") return;
+      requestAnimationFrame(() => {
+        onResize();
+        setTimeout(onResize, 70);
+        setTimeout(onResize, 260);
+      });
+    };
+
+    const syncSidebar = (fsActive) => {
+      if (!fsActive) studioEl.classList.remove("sidebar-collapsed");
+      const collapsed = fsActive && studioEl.classList.contains("sidebar-collapsed");
+      if (sidebarBtn) {
+        sidebarBtn.innerHTML = collapsed ? "&#171; Show Panel" : "Hide Panel &#187;";
+        sidebarBtn.title = collapsed ? "Expand right sidebar" : "Collapse right sidebar";
+      }
+      if (edgeBtn) {
+        edgeBtn.innerHTML = collapsed ? "&#171; Panel" : "&#187;";
+        edgeBtn.title = collapsed ? "Expand right sidebar" : "Minimize right sidebar";
+      }
+    };
+
+    const toggleSidebar = () => {
+      if (document.fullscreenElement !== studioEl && !studioEl.classList.contains("is-fullscreen")) return;
+      studioEl.classList.toggle("sidebar-collapsed");
+      syncSidebar(true);
+      triggerResize();
+    };
+
+    if (sidebarBtn) sidebarBtn.addEventListener("click", toggleSidebar);
+    if (edgeBtn) edgeBtn.addEventListener("click", toggleSidebar);
 
     const sync = () => {
       const active = document.fullscreenElement === studioEl || studioEl.classList.contains("is-fullscreen");
@@ -1062,12 +1096,8 @@
       document.body.classList.toggle("has-studio-fullscreen", anyFs);
       btnEl.classList.toggle("active", active);
       btnEl.innerHTML = active ? "&#x2715; Exit Full Screen" : "&#x26F6; Full Screen";
-      if (typeof onResize === "function") {
-        requestAnimationFrame(() => {
-          onResize();
-          setTimeout(onResize, 60);
-        });
-      }
+      syncSidebar(active);
+      triggerResize();
     };
 
     const enter = async () => {

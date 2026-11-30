@@ -464,12 +464,14 @@
             <button class="btn btn-xs active" id="btn-ir-cone">35° IR Cone</button>
             <button class="btn btn-xs active" id="btn-wall-plane">Wall</button>
             <button class="btn btn-xs" id="btn-all-pins">All Pins</button>
+            <button class="btn btn-xs btn-sidebar-toggle" id="btn-cad-sidebar" type="button" title="Collapse right sidebar">Hide Panel &#187;</button>
             <button class="btn btn-xs btn-fs" id="btn-cad-fullscreen" type="button" title="Toggle Full Screen">&#x26F6; Full Screen</button>
           </div>
         </div>
 
         <div class="cad-body">
           <div class="viewport-pane">
+            <button class="sidebar-edge-tab" id="cad-edge-sidebar" type="button" title="Minimize right sidebar">&#187;</button>
             <div class="canvas-stage">
               <canvas id="cad-canvas"></canvas>
               <canvas id="cad-overlay"></canvas>
@@ -577,6 +579,7 @@
             <button class="btn btn-xs pcb-mode-btn" data-mode="copper">Copper &amp; Silk SVG</button>
             <button class="btn btn-xs pcb-mode-btn" data-mode="schematic">Schematic SVG</button>
             <button class="btn btn-xs pcb-mode-btn" data-mode="specs">Verification &amp; BOM</button>
+            <button class="btn btn-xs btn-sidebar-toggle" id="btn-pcb-sidebar" type="button" title="Collapse right sidebar">Hide Panel &#187;</button>
             <button class="btn btn-xs btn-fs" id="btn-pcb-fullscreen" type="button" title="Toggle Full Screen">&#x26F6; Full Screen</button>
           </div>
         </div>
@@ -585,6 +588,7 @@
         <div id="pcb-panel-3d" class="pcb-mode-panel active">
           <div class="cad-body">
             <div class="viewport-pane">
+              <button class="sidebar-edge-tab" id="pcb-edge-sidebar" type="button" title="Minimize right sidebar">&#187;</button>
               <div class="canvas-stage">
                 <canvas id="pcb-canvas"></canvas>
                 <canvas id="pcb-overlay"></canvas>

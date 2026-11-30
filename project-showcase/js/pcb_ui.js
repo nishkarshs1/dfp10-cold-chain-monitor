@@ -364,6 +364,9 @@
     if (window.DFP10BindFullscreen) {
       window.DFP10BindFullscreen($("pcb-studio"), $("btn-pcb-fullscreen"), () => {
         if (mode === "3d") viewport?._resize();
+      }, {
+        sidebarBtn: $("btn-pcb-sidebar"),
+        edgeBtn: $("pcb-edge-sidebar"),
       });
     }
 

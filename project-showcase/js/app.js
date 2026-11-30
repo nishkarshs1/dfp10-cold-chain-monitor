@@ -497,7 +497,10 @@
     initCadExplorer();
     wireControls();
     if (window.DFP10BindFullscreen) {
-      window.DFP10BindFullscreen($("cad-studio"), $("btn-cad-fullscreen"), () => viewport?._resize());
+      window.DFP10BindFullscreen($("cad-studio"), $("btn-cad-fullscreen"), () => viewport?._resize(), {
+        sidebarBtn: $("btn-cad-sidebar"),
+        edgeBtn: $("cad-edge-sidebar"),
+      });
     }
   });
 })();
