@@ -291,7 +291,15 @@
         continue;
       }
 
-      if (body.hint === "cyl") {
+      if (body.hint === "helical" || m.includes("helical")) {
+        const coilR = Math.min(sy, sz) * 0.42;
+        const nTurns = 7;
+        acc.box(cx - sx * 0.42, cy, cz, 2.2, sy * 0.45, sz * 0.45, [0.90, 0.74, 0.25]);
+        for (let k = 0; k < nTurns; k++) {
+          const cxTurn = cx - sx * 0.30 + (k / (nTurns - 1)) * sx * 0.72;
+          acc.cylX(cxTurn, cy, cz, coilR, 0.78, 14, [0.86, 0.58, 0.22]);
+        }
+      } else if (body.hint === "cyl") {
         const rad = Math.min(sx, sy) * 0.48;
         acc.cylZ(cx, cy, cz, rad, sz, 18, col);
         if (m.includes("radial_470") || m.includes("radial_sc")) {
@@ -460,6 +468,7 @@
 
     const podPartGroups = {
       "POD-MCU": ["J1", "J2"],
+      "POD-LORA": ["U_LORA", "AE1"],
       "POD-SHT31": ["J_SHT"],
       "POD-SGP40": ["J_SGP"],
       "POD-MLX90614": ["J_IR"],

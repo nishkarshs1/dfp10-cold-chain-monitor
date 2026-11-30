@@ -615,6 +615,45 @@
         0.0,
         1.51
       ]
+    },
+    {
+      "ref": "U_LORA",
+      "model": "Radio2x8",
+      "solids": 34,
+      "xyz_bounds": [
+        113.31,
+        -33.16,
+        -0.305,
+        131.09,
+        -12.84,
+        10.095
+      ]
+    },
+    {
+      "ref": "U_LORA",
+      "model": "Module_U_LORA",
+      "solids": 2,
+      "xyz_bounds": [
+        112.6,
+        -33.1,
+        10.095,
+        131.8,
+        -12.9,
+        14.695
+      ]
+    },
+    {
+      "ref": "AE1",
+      "model": "Helical433",
+      "solids": 8,
+      "xyz_bounds": [
+        130.5,
+        -18.8,
+        10.2,
+        143.5,
+        -13.2,
+        15.8
+      ]
     }
   ],
   "modeled_body_collisions": []

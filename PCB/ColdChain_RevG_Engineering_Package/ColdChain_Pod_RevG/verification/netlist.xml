@@ -1179,11 +1179,11 @@
       <node ref="R_SNS1" pin="2" pinfunction="2" pintype="passive"/>
       <node ref="R_SNS2" pin="1" pinfunction="1" pintype="passive"/>
     </net>
-    <net code="13" name="DOCK_UART_RX" class="Default">
+    <net code="13" name="D2F_SENSE" class="Default">
       <node ref="J1" pin="7" pinfunction="IO7" pintype="input"/>
       <node ref="J_DOCK" pin="4" pinfunction="RX_(pod)" pintype="passive"/>
     </net>
-    <net code="14" name="DOCK_UART_TX" class="Default">
+    <net code="14" name="DOCK_DET_P3" class="Default">
       <node ref="J1" pin="6" pinfunction="IO6" pintype="output"/>
       <node ref="J_DOCK" pin="3" pinfunction="TX_(pod)" pintype="passive"/>
     </net>
@@ -1301,10 +1301,10 @@
     <net code="33" name="unconnected-(J2-IO0-Pad14)" class="Default">
       <node ref="J2" pin="14" pinfunction="IO0" pintype="passive+no_connect"/>
     </net>
-    <net code="34" name="unconnected-(J2-IO1-Pad4)" class="Default">
+    <net code="34" name="LORA_NSS" class="Default">
       <node ref="J2" pin="4" pinfunction="IO1" pintype="passive+no_connect"/>
     </net>
-    <net code="35" name="unconnected-(J2-IO2-Pad5)" class="Default">
+    <net code="35" name="LORA_RST" class="Default">
       <node ref="J2" pin="5" pinfunction="IO2" pintype="passive+no_connect"/>
     </net>
     <net code="36" name="unconnected-(J2-IO19-Pad20)" class="Default">
@@ -1328,10 +1328,10 @@
     <net code="42" name="unconnected-(J2-IO38-Pad10)" class="Default">
       <node ref="J2" pin="10" pinfunction="IO38" pintype="passive+no_connect"/>
     </net>
-    <net code="43" name="unconnected-(J2-IO39-Pad9)" class="Default">
+    <net code="43" name="LORA_DIO1" class="Default">
       <node ref="J2" pin="9" pinfunction="IO39" pintype="passive+no_connect"/>
     </net>
-    <net code="44" name="unconnected-(J2-IO42-Pad6)" class="Default">
+    <net code="44" name="LORA_DIO0" class="Default">
       <node ref="J2" pin="6" pinfunction="IO42" pintype="passive+no_connect"/>
     </net>
     <net code="45" name="unconnected-(J2-IO45-Pad15)" class="Default">

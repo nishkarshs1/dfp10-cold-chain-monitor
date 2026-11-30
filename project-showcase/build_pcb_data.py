@@ -177,7 +177,7 @@ def classify_component(ref: str, val: str, pkg_name: str) -> tuple[str, str]:
         return "Sensors & GNSS", "#0d9488"
     if any(k in text for k in ["atecc", "w25q", "j_sec", "j_fl", "flash", "crypto"]):
         return "Security & Flash", "#7c3aed"
-    if any(k in text for k in ["lora", "radio", "sx12", "cell", "modem", "sim70", "a767", "j_fpc"]):
+    if any(k in text for k in ["lora", "radio", "sx12", "helical", "ae1", "cell", "modem", "sim70", "a767", "j_fpc"]):
         return "RF & Telemetry", "#0284c7"
     if any(k in text for k in ["pmic", "tps63", "buck", "mp1584", "bat", "scap", "pogo", "f1", "f_gw", "d_dock", "d_bat", "d_rev", "j_pwr", "470 uf", "jp"]):
         return "Power & Protection", "#d97706"
@@ -192,6 +192,8 @@ def infer_shape_hint(model: str) -> str:
         return "cyl"
     if "module_j_ir" in m:
         return "ir_can"
+    if "helical" in m:
+        return "helical"
     return "box"
 
 
@@ -496,14 +498,14 @@ def main() -> None:
     pod = parse_board(
         "pod",
         "ColdChain_Pod_RevG",
-        "Sensor Pod Carrier — Rev G",
-        "ESP32-S3-WROOM-1 · SHT31 / SGP40 / MLX90614 / ADXL345 · ATECC608C · W25Q128 · TPS63020 + 1F Supercap · 1.5 mm Thermal Slot",
+        "Sensor Pod Carrier — Rev H (433 MHz LoRa TX)",
+        "ESP32-S3-WROOM-1 · SX1278 433 MHz LoRa + Helical Coil · SHT31 / SGP40 / MLX90614 / ADXL345 · ATECC608C · W25Q128 · TPS63020 + 1F Supercap · Passive D2F Pogo",
     )
     gateway = parse_board(
         "gateway",
         "ColdChain_Gateway_RevG",
-        "In-Cab Telematics Gateway Carrier — Rev G",
-        "ESP32-WROOM-32D · MP1584 9–28 V Buck · SX1278 LoRa · A7672S/SIM7080G Cellular · GNSS · Omron D2F-01L Tamper · 85 dB Piezo",
+        "In-Cab Telematics Gateway Carrier — Rev H (433 MHz LoRa RX)",
+        "ESP32-WROOM-32D · SX1278 433 MHz LoRa RX · MP1584 9–28 V Buck · A7672S/SIM7080G Cellular · GNSS · 85 dB Piezo (Zero Cradle Wires)",
     )
 
     data = {

@@ -597,7 +597,16 @@
             opaqueAcc.cylinderX(wx, wy + 0.5, wz + sz * 0.23, cellR, sx * 0.84, 16, [0.76, 0.82, 0.87]);
           }
 
-          if (body.hint === "cyl") {
+          if (body.hint === "helical" || m.includes("helical")) {
+            // Wound copper/brass 433 MHz internal helical coil antenna extending along +X
+            const coilR = Math.min(sz, sy) * 0.42;
+            const nTurns = 7;
+            targetAcc.box(wx - sx * 0.42, wy, wz, 2.2, sy * 0.45, sz * 0.45, [0.88, 0.72, 0.24]);
+            for (let k = 0; k < nTurns; k++) {
+              const cxTurn = wx - sx * 0.30 + (k / (nTurns - 1)) * sx * 0.72;
+              targetAcc.cylinderX(cxTurn, wy, wz, coilR, 0.78, 14, [0.85, 0.56, 0.22]);
+            }
+          } else if (body.hint === "cyl") {
             const rad = Math.min(sx, sz) * 0.48;
             targetAcc.cylinder(wx, wy, wz, rad, sy, 18, col);
             if (m.includes("radial_470") || m.includes("radial_sc")) {
