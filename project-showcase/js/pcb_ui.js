@@ -360,6 +360,13 @@
       applyVectorTransform();
     });
 
+    // Fullscreen toggle keeping all PCB tabs, layer toggles & inspector available
+    if (window.DFP10BindFullscreen) {
+      window.DFP10BindFullscreen($("pcb-studio"), $("btn-pcb-fullscreen"), () => {
+        if (mode === "3d") viewport?._resize();
+      });
+    }
+
     // Initial hydration
     updateBoardBanner();
     renderCompList();

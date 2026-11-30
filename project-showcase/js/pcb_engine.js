@@ -755,6 +755,9 @@
         this.cam.dist = Math.max(42, Math.min(340, this.cam.dist * (1 + e.deltaY * 0.001)));
       }, { passive: false });
       window.addEventListener("resize", () => this._resize());
+      if (typeof ResizeObserver !== "undefined") {
+        new ResizeObserver(() => this._resize()).observe(this.canvas);
+      }
     }
 
     _resize() {

@@ -551,6 +551,9 @@
       );
 
       window.addEventListener("resize", () => this._resize());
+      if (typeof ResizeObserver !== "undefined") {
+        new ResizeObserver(() => this._resize()).observe(this.canvas);
+      }
     }
 
     _pickAtClientPos(clientX, clientY) {
@@ -1049,5 +1052,70 @@
     }
   }
 
+  function bindStudioFullscreen(studioEl, btnEl, onResize) {
+    if (!studioEl || !btnEl) return;
+    let nativeActive = false;
+
+    const sync = () => {
+      const active = document.fullscreenElement === studioEl || studioEl.classList.contains("is-fullscreen");
+      const anyFs = Boolean(document.fullscreenElement || document.querySelector(".cad-studio.is-fullscreen"));
+      document.body.classList.toggle("has-studio-fullscreen", anyFs);
+      btnEl.classList.toggle("active", active);
+      btnEl.innerHTML = active ? "&#x2715; Exit Full Screen" : "&#x26F6; Full Screen";
+      if (typeof onResize === "function") {
+        requestAnimationFrame(() => {
+          onResize();
+          setTimeout(onResize, 60);
+        });
+      }
+    };
+
+    const enter = async () => {
+      studioEl.classList.add("is-fullscreen");
+      sync();
+      if (studioEl.requestFullscreen) {
+        try {
+          await studioEl.requestFullscreen();
+        } catch (_) {
+          // .is-fullscreen fixed viewport fallback stays active cleanly
+        }
+      }
+    };
+
+    const exit = async () => {
+      studioEl.classList.remove("is-fullscreen");
+      if (document.fullscreenElement === studioEl && document.exitFullscreen) {
+        try {
+          await document.exitFullscreen();
+        } catch (_) {
+          // Ignore fullscreen exit errors
+        }
+      }
+      sync();
+    };
+
+    btnEl.addEventListener("click", () => {
+      const active = document.fullscreenElement === studioEl || studioEl.classList.contains("is-fullscreen");
+      if (active) exit();
+      else enter();
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      const nowNative = document.fullscreenElement === studioEl;
+      if (nativeActive && !nowNative) {
+        studioEl.classList.remove("is-fullscreen");
+      }
+      nativeActive = nowNative;
+      sync();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && studioEl.classList.contains("is-fullscreen") && !document.fullscreenElement) {
+        exit();
+      }
+    });
+  }
+
   window.DFP10CadViewport = DFP10CadViewport;
+  window.DFP10BindFullscreen = bindStudioFullscreen;
 })();
