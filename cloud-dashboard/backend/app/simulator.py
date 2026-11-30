@@ -44,7 +44,7 @@ class PodSimState:
     mode: str = "PRODUCT"
     docked: bool = True
     cradle_wall_open: bool = False
-    transport: str = "UART_POGO"
+    transport: str = "LORA_433"
     base_temp_c: float = 4.3
     temp_offset_c: float = 0.0
     thermos_offset_c: float = 0.0
@@ -95,13 +95,13 @@ def _build_req_from_state(st: PodSimState, ts: int, source: str = "LIVE", overri
         st.mode = "FAST"
 
     if st.docked:
-        st.transport = "UART_POGO"
+        st.transport = "LORA_433"
         vdock_mv = 5010
-        rssi = 0
+        rssi = random.randint(-56, -48)
     else:
-        st.transport = "BLE_GATT" if random.random() > 0.35 else "ESP_NOW"
+        st.transport = "LORA_433"
         vdock_mv = st.vbat_mv
-        rssi = random.randint(-78, -58)
+        rssi = random.randint(-78, -60)
         st.vbat_mv = max(3250, st.vbat_mv - 1)
 
     req = JsonTelemetryIngestRequest(
@@ -251,7 +251,7 @@ def step_simulation(pod_id: str, db_path=DB_PATH) -> dict[str, Any]:
         raise ValueError(f"Pod {pod_id} not registered")
     ts = max(int(time.time()), st.last_ts + 5)
 
-    # If Pod is undocked in buffer-only demo, send BLE telemetry while noting buffered slots
+    # If Pod is undocked in buffer-only demo, send LORA_433 telemetry while noting buffered slots
     if st.scenario_active == "POD_UNDOCK_BUFFER":
         req = _build_req_from_state(st, ts, source="LIVE")
         req.flash_pending = len(st.offline_buffer)
@@ -338,7 +338,7 @@ def run_scenario(pod_id: str, scenario: str, db_path=DB_PATH) -> dict[str, Any]:
             snap = st.offline_buffer.pop(0)
             buf_req = _build_req_from_state(st, ts + int(snap["ts_offset"]), source="W25Q128_REPLAY")
             buf_req.docked = False
-            buf_req.transport = "BLE_GATT"
+            buf_req.transport = "LORA_433"
             buf_req.flash_pending = len(st.offline_buffer)
             replayed.append(ingest_json_telemetry(buf_req, db_path=db_path))
 
@@ -400,7 +400,7 @@ def run_scenario(pod_id: str, scenario: str, db_path=DB_PATH) -> dict[str, Any]:
                 seq=st.seq,
                 timestamp_s=ts,
                 mode="PRODUCT",
-                transport="UART_POGO",
+                transport="LORA_433",
                 source="LIVE",
                 amb_temp_c=14.2,
                 amb_rh_pct=65.0,

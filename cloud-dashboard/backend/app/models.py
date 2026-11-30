@@ -46,7 +46,7 @@ class JsonTelemetryIngestRequest(BaseModel):
     seq: int = Field(..., ge=1)
     timestamp_s: int = Field(..., ge=0)
     mode: Literal["INIT", "FAST", "PRODUCT", "CHECK", "STANDBY"] = "PRODUCT"
-    transport: Literal["UART_POGO", "BLE_GATT", "ESP_NOW", "LORA_433"] = "UART_POGO"
+    transport: Literal["UART_POGO", "BLE_GATT", "ESP_NOW", "LORA_433"] = "LORA_433"
     source: Literal["LIVE", "W25Q128_REPLAY"] = "LIVE"
     amb_temp_c: float
     amb_rh_pct: float = Field(..., ge=0.0, le=100.0)

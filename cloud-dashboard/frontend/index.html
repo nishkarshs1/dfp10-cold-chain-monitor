@@ -116,7 +116,7 @@
           <button class="sim-btn danger" data-scenario="THERMOS_FRAUD">Thermos Fraud (IR vs Air)</button>
           <button class="sim-btn warn" data-scenario="VOC_SPOILAGE">SGP40 VOC Spoilage Spike</button>
           <button class="sim-btn warn" data-scenario="SHOCK_IMPACT">ADXL345 Shock / Drop</button>
-          <button class="sim-btn warn" data-scenario="POD_UNDOCK_BUFFER">Undock &rarr; BLE + W25Q128 Buffer</button>
+          <button class="sim-btn warn" data-scenario="POD_UNDOCK_BUFFER">Undock &rarr; ER14505 + W25Q128 Buffer</button>
           <button class="sim-btn ok" data-scenario="REDOCK_FLASH_REPLAY">Re-Dock &rarr; Flash Replay Sync</button>
           <button class="sim-btn danger" data-scenario="CRADLE_WALL_PRY">Cradle D2F-01L Wall Pry</button>
           <button class="sim-btn danger" data-scenario="FORGED_PACKET_ATTACK">Forged Packet Attack</button>
@@ -240,7 +240,7 @@
 
                 <div class="cradle-visual">
                   <div class="cradle-row">
-                    <span>4-Pin Gold Pogo (+5V, GND, TX, RX)</span>
+                    <span>Passive Pogo (+5V, GND, DOCK, D2F)</span>
                     <span id="twin-pogo-state" class="badge badge-ok">MATED</span>
                   </div>
                   <div class="cradle-row">
@@ -254,7 +254,7 @@
                 </div>
 
                 <div class="twin-note" id="twin-custody-note">
-                  Wired UART telemetry active over pogo contacts. Zero battery draw on primary ER14505 cells.
+                  Pod transmitting 433 MHz LoRa telemetry to Gateway while passive Cradle supplies +5 V dock power &amp; D2F-01L sense.
                 </div>
               </div>
 
@@ -359,7 +359,7 @@
             <div class="card-head">
               <div>
                 <h2>Live GPS Route &amp; Transport Link Telemetry</h2>
-                <p class="card-sub">Active GPS patch antenna coordinates overlaid with UART / BLE / ESP-NOW link state and tamper markers</p>
+                <p class="card-sub">Active GPS patch antenna coordinates overlaid with 433 MHz LoRa link state and tamper markers</p>
               </div>
               <div class="map-controls">
                 <button id="btn-map-zoom-in" class="btn btn-xs btn-outline">+</button>
@@ -499,7 +499,7 @@
                 <div class="spec-group">
                   <h4>B. Stationary Universal Docking Cradle</h4>
                   <ul>
-                    <li><strong>4-Pin Gold Pogo (2.54 mm):</strong> +5 V, GND, UART_TX, UART_RX + dock detect</li>
+                    <li><strong>Passive Pogo Contacts (2.54 mm):</strong> +5 V dock rail, GND, DOCK_DET, D2F_SENSE into Pod (no Gateway TX)</li>
                     <li><strong>Omron D2F-01L:</strong> Rear 1.5 mm wall-contact anti-tamper plunger switch</li>
                     <li><strong>Hinged Top Retaining Flap:</strong> Purely mechanical 0° / 105° retention + zip-tie eyelet</li>
                   </ul>
@@ -507,8 +507,8 @@
                 <div class="spec-group">
                   <h4>C. In-Cab Telematics Gateway (ESP32-WROOM-32D)</h4>
                   <ul>
-                    <li><strong>Cradle Harness:</strong> Pogo UART bridge, +5 V supply, and D2F-01L tamper loop</li>
-                    <li><strong>Wireless &amp; Uplinks:</strong> BLE/ESP-NOW + SX1262/78 433 MHz LoRa + A7672S/SIM7080G + GPS</li>
+                    <li><strong>Cradle Design:</strong> 100% passive dock (+5 V power + D2F-01L sense into Pod only; zero Gateway TX)</li>
+                    <li><strong>Wireless &amp; Uplinks:</strong> Pod→Gateway 433 MHz LoRa (SX1262/78) + Gateway→Cloud A7672S/SIM7080G + GPS</li>
                     <li><strong>Cab UI &amp; Power:</strong> MP1584 (9–36 V in), 85 dB piezo buzzer, RGB LED, 10-pin FPC</li>
                   </ul>
                 </div>

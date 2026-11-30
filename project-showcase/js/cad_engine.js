@@ -7,7 +7,7 @@
  *   - Smooth orbit, pan, zoom, and camera fly-to presets
  *   - Real-time mechanical & electrical animations (explode, 0-105 deg flap,
  *     Pod dock/undock, D2F-01L wall-pry, D1-D4 light pipes, Cab RGB + 85 dB buzzer)
- *   - 3D-to-2D projected callout pins & wireless/UART link arcs
+ *   - 3D-to-2D projected callout pins & 433 MHz LoRa Pod-to-Gateway link arcs
  */
 
 (() => {
@@ -882,7 +882,7 @@
       if (this.state.subsystemFilter === 0 || this.state.subsystemFilter === 1 || this.state.subsystemFilter === 2) {
         const sub1Pt = this._project(viewProj, [-73, 78 + 148 * this.state.undockCurr, 14]);
         if (sub1Pt) {
-          this._drawPill(ctx, sub1Pt[0], sub1Pt[1], this.state.podUndocked ? "1. SENSOR POD (UNDOCKED · BLE/ESP-NOW)" : "1. SENSOR POD + 2. DOCKING CRADLE", "#38bdf8", dpr);
+          this._drawPill(ctx, sub1Pt[0], sub1Pt[1], this.state.podUndocked ? "1. SENSOR POD (UNDOCKED · 433 MHz LoRa)" : "1. SENSOR POD + 2. PASSIVE CRADLE", "#38bdf8", dpr);
         }
       }
       if (this.state.subsystemFilter === 0 || this.state.subsystemFilter === 3) {
@@ -892,8 +892,8 @@
         }
       }
 
-      // 2. Wireless BLE/ESP-NOW Waves when Pod is Undocked
-      if (this.state.podUndocked && this.state.subsystemFilter === 0) {
+      // 2. Continuous 433 MHz LoRa RF Link (Pod -> Gateway ONLY; docked, undocked & wall-pry)
+      if (this.state.subsystemFilter === 0) {
         const pPod = this._project(viewProj, [31, -12 + 148 * this.state.undockCurr, 16]);
         const pGw = this._project(viewProj, [85, -20, 8]);
         if (pPod && pGw) {
@@ -908,7 +908,13 @@
           ctx.setLineDash([]);
           const midX = (pPod[0] + pGw[0]) * 0.5;
           const midY = Math.min(pPod[1], pGw[1]) - 24 * dpr;
-          this._drawPill(ctx, midX, midY, "BLE / ESP-NOW FALLBACK LINK", "#f59e0b", dpr);
+          const loraCol = this.state.wallPried ? "#ef4444" : this.state.podUndocked ? "#f59e0b" : "#38bdf8";
+          const loraTxt = this.state.wallPried
+            ? "433 MHz LoRa SOS (POD → GATEWAY)"
+            : this.state.podUndocked
+              ? "433 MHz LoRa (POD → GATEWAY · BAT)"
+              : "433 MHz LoRa UPLINK (POD → GATEWAY)";
+          this._drawPill(ctx, midX, midY, loraTxt, loraCol, dpr);
         }
       }
 

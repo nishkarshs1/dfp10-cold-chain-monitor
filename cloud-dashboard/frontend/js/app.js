@@ -142,17 +142,17 @@
 
     const pogoEl = $("twin-pogo-state");
     pogoEl.className = `badge ${latest.docked ? "badge-ok" : "badge-warn"}`;
-    pogoEl.textContent = latest.docked ? "MATED (+5V/UART)" : "UNDOCKED";
+    pogoEl.textContent = latest.docked ? "MATED (+5V/D2F)" : "UNDOCKED";
 
     const d2fEl = $("twin-d2f-state");
     d2fEl.className = `badge ${latest.cradle_wall_open ? "badge-danger" : "badge-ok"}`;
     d2fEl.textContent = latest.cradle_wall_open ? "PRIED OPEN!" : "WALL ARMED";
 
     $("twin-custody-note").textContent = latest.cradle_wall_open
-      ? "CRITICAL: Omron D2F-01L plunger released (>1.5 mm peel from trailer wall). Gateway 85 dB buzzer sounding!"
+      ? "CRITICAL: Omron D2F-01L plunger released (>1.5 mm peel) → Pod sent CRADLE_WALL_PRY over 433 MHz LoRa! Gateway 85 dB buzzer sounding!"
       : latest.docked
-      ? "Wired UART telemetry active over 4-pin pogo contacts; primary ER14505 battery preserved."
-      : `Pod detached from cradle. Operating via ${latest.transport} (${latest.rx_rssi_dbm} dBm) & W25Q128 ring buffer.`;
+      ? "Passive Cradle supplying +5 V rail & D2F sense; Pod transmitting 433 MHz LoRa to Gateway (ER14505 preserved)."
+      : `Pod detached from Cradle. Operating on ER14505 via ${latest.transport} (${latest.rx_rssi_dbm} dBm) & W25Q128 ring buffer.`;
 
     const rgbDot = $("gw-rgb-dot");
     if (latest.cradle_wall_open || !latest.sig_verified || !latest.chain_ok || !tempOk || thermosBad) {
@@ -160,7 +160,7 @@
       $("gw-rgb-label").textContent = "ALARM / TAMPER";
     } else if (!latest.docked || vocBad) {
       rgbDot.className = "rgb-dot rgb-amber";
-      $("gw-rgb-label").textContent = "WARNING / BLE";
+      $("gw-rgb-label").textContent = "WARNING / LORA BAT";
     } else {
       rgbDot.className = "rgb-dot rgb-green";
       $("gw-rgb-label").textContent = "COMPLIANT";
@@ -171,9 +171,8 @@
     buz.textContent = latest.buzzer_active ? "85 dB ON" : "SILENT";
     $("gw-buzzer-label").textContent = latest.buzzer_active ? "Cab Alert Sounding" : "Standby";
 
-    $("twin-link").textContent = latest.docked
-      ? "UART_POGO (115200)"
-      : `${latest.transport} (${latest.rx_rssi_dbm} dBm)`;
+    const rssiTxt = latest.rx_rssi_dbm ? ` (${latest.rx_rssi_dbm} dBm)` : "";
+    $("twin-link").textContent = `${latest.transport || "LORA_433"}${rssiTxt}`;
     $("twin-cell").textContent = `A7672S CSQ ${latest.cell_csq}/31`;
     $("twin-gps").textContent = `${latest.gps_lat.toFixed(4)}, ${latest.gps_lon.toFixed(4)} (${latest.gps_sats} sat)`;
 

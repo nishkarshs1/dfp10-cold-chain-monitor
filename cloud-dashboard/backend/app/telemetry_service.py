@@ -365,7 +365,7 @@ def _evaluate_and_store_telemetry(
                 severity="WARNING",
                 event_type="POD_UNDOCKED",
                 title="Pod Undocked from Pogo Cradle",
-                details=f"Pogo +5V/UART lost; Pod operating on ER14505 battery ({vbat_mv} mV) via {transport} & W25Q128 buffer.",
+                details=f"Passive +5 V dock rail lost; Pod operating on ER14505 battery ({vbat_mv} mV) via {transport} & W25Q128 buffer.",
                 gps_lat=gps_lat,
                 gps_lon=gps_lon,
             )
@@ -478,7 +478,7 @@ def ingest_binary_frame(req: BinaryIngestRequest, db_path=DB_PATH) -> dict[str, 
     else:
         pod = decode_pod_frame(raw)
         gw_id = req.gw_id or "0x20DF0001"
-        transport = req.rx_transport or ("UART_POGO" if (pod.power_bits & 0x02) else "BLE_GATT")
+        transport = req.rx_transport or ("UART_POGO" if (pod.power_bits & 0x02) else "LORA_433")
         gps_lat, gps_lon, gps_alt, gps_sats = 23.1765, 79.9864, 412, 8
         rssi, csq = 0, 20
         cradle_wall_open = "CRADLE_WALL_PRY" in pod.tamper_names

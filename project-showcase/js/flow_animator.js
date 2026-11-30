@@ -18,28 +18,28 @@
     ["blk-sensors"],
     ["blk-power"],
     ["blk-crypto", "blk-frame"],
-    ["blk-pogo", "blk-d2f", "blk-gw-hub"],
+    ["blk-pogo", "blk-d2f", "blk-frame", "blk-gw-hub"],
     ["blk-gw-gps", "blk-gw-alert"],
   ];
 
   const SCENARIOS = {
     normal: {
-      label: "UART Pogo + 5V",
+      label: "433 MHz LoRa · +5V Dock",
       pillClass: "tag tag-green",
       dotClass: "flow-live-dot",
       sensorTxt: "Air: 3.8°C · IR: 4.1°C",
       powerTxt: "+5V Dock Active (Bat Idle)",
-      pogoTxt: "MATED · Low Impedance",
-      d2fTxt: "CLOSED (Wall Armed)",
+      pogoTxt: "MATED · +5V + D2F Sense",
+      d2fTxt: "CLOSED → Pod (Armed)",
       d2fColor: "#15803d",
-      gwRxTxt: "Active RX: UART_POGO",
+      gwRxTxt: "Active RX: LORA_433 (-52 dBm)",
       alarmTxt: "85 dB Buzzer: SILENT · LED: GREEN",
       alarmColor: "#15803d",
       cloudSig: "P-256 VERIFIED",
       cloudSigColor: "#16a34a",
       cloudChain: "Chain Validated",
       cloudEvent: "GPS Route + Charts",
-      latency: "End-to-End Cycle: Nominal 1 Hz Wired Telemetry",
+      latency: "End-to-End Cycle: 1 Hz Pod LoRa TX (Cradle Passive)",
       speedMult: 1.0,
       pktColor: "#0284c7",
       cloudColor: "#16a34a",
@@ -50,22 +50,22 @@
       ledMode: "PRODUCT",
     },
     thermos: {
-      label: "THERMOS_ANOMALY · FAST",
+      label: "THERMOS_ANOMALY · LoRa FAST",
       pillClass: "tag tag-amber",
       dotClass: "flow-live-dot warn",
       sensorTxt: "Air: 3.2°C · IR: 11.8°C (!)",
       powerTxt: "+5V Dock · FAST Sampling",
-      pogoTxt: "MATED · Fast UART Burst",
-      d2fTxt: "CLOSED (Wall Armed)",
+      pogoTxt: "MATED · +5V Dock Supply",
+      d2fTxt: "CLOSED → Pod (Armed)",
       d2fColor: "#15803d",
-      gwRxTxt: "FAST Alarm (ΔT = 8.6°C)",
+      gwRxTxt: "LoRa FAST RX (ΔT = 8.6°C)",
       alarmTxt: "85 dB Buzzer: BEEPING · LED: RED",
       alarmColor: "#dc2626",
       cloudSig: "P-256 VERIFIED",
       cloudSigColor: "#16a34a",
       cloudChain: "Excursion Logged",
       cloudEvent: "THERMOS_ANOMALY Alert",
-      latency: "Alert Mode: FAST 0.2 Hz Burst + Immediate Cab Buzzer",
+      latency: "Alert Mode: FAST 0.2 Hz LoRa Burst + Immediate Cab Buzzer",
       speedMult: 1.65,
       pktColor: "#d97706",
       cloudColor: "#dc2626",
@@ -76,22 +76,22 @@
       ledMode: "FAST",
     },
     undock: {
-      label: "BLE / ESP-NOW + W25Q128",
+      label: "LORA_433 + W25Q128 (Bat)",
       pillClass: "tag tag-amber",
       dotClass: "flow-live-dot warn",
       sensorTxt: "Air: 4.1°C · IR: 4.3°C",
       powerTxt: "ER14505 Active (No +5V)",
       pogoTxt: "DETACHED (+5V Lost)",
-      d2fTxt: "CLOSED (Cradle on Wall)",
+      d2fTxt: "CLOSED (Passive Cradle)",
       d2fColor: "#15803d",
-      gwRxTxt: "Fallback RX: BLE / ESP-NOW",
+      gwRxTxt: "LoRa RX: -68 dBm (On Bat)",
       alarmTxt: "Cab Notice: POD UNDOCKED",
       alarmColor: "#d97706",
       cloudSig: "P-256 VERIFIED",
       cloudSigColor: "#16a34a",
       cloudChain: "Offline Ring Queued",
       cloudEvent: "POD_UNDOCK Event",
-      latency: "Custody Bridge: BLE Wireless + W25Q128 Replay Buffer",
+      latency: "Custody Bridge: Pod LoRa on ER14505 + W25Q128 Flash",
       speedMult: 0.9,
       pktColor: "#d97706",
       cloudColor: "#d97706",
@@ -102,22 +102,22 @@
       ledMode: "CHECK",
     },
     pry: {
-      label: "CRADLE_WALL_PRY (64 ms)",
+      label: "CRADLE_WALL_PRY → LoRa SOS",
       pillClass: "tag tag-red",
       dotClass: "flow-live-dot crit",
       sensorTxt: "Air: 3.9°C · Shock: 1.8g",
       powerTxt: "+5V Dock · Tamper Hold",
-      pogoTxt: "MATED · Cradle Lifted!",
-      d2fTxt: "OPEN >1.5 mm PRY!",
+      pogoTxt: "D2F→Pod Alert! (Lifted)",
+      d2fTxt: "OPEN >1.5 mm → Alerts Pod!",
       d2fColor: "#dc2626",
-      gwRxTxt: "ISR: D2F-01L Wall Open!",
+      gwRxTxt: "LoRa SOS: CRADLE_WALL_PRY!",
       alarmTxt: "85 dB SIREN ACTIVE · FLASH RED",
       alarmColor: "#dc2626",
       cloudSig: "P-256 VERIFIED",
       cloudSigColor: "#16a34a",
       cloudChain: "Forensic Tamper Sealed",
       cloudEvent: "CRADLE_WALL_PRY SOS",
-      latency: "Tamper Interrupt: < 1 ms RC Debounce → Instant LTE SOS",
+      latency: "Tamper Chain: D2F-01L → Pod Sign → 433 MHz LoRa → Cab Siren",
       speedMult: 1.9,
       pktColor: "#dc2626",
       cloudColor: "#dc2626",
@@ -149,11 +149,9 @@
     const tracks = [
       { id: "path-sens-crypto", key: "sens", phases: [0.0, 0.5], color: "#0ea5e9", r: 4.0, speed: 0.72 },
       { id: "path-crypto-frame", key: "crypto", phases: [0.25, 0.75], color: "#7c3aed", r: 4.0, speed: 0.72 },
-      { id: "path-pod-uart", key: "uartPod", phases: [0.1, 0.6], color: "#0284c7", r: 4.5, speed: 0.55 },
+      { id: "path-d2f-to-pod", key: "d2fPod", phases: [0.0, 0.45], color: "#dc2626", r: 4.2, speed: 0.85 },
       { id: "path-pogo-5v", key: "pwr5v", phases: [0.0, 0.5], color: "#16a34a", r: 3.6, speed: 0.55 },
-      { id: "path-gw-uart", key: "uartGw", phases: [0.2, 0.7], color: "#0284c7", r: 4.5, speed: 0.58 },
-      { id: "path-ble-bypass", key: "ble", phases: [0.0, 0.35, 0.7], color: "#d97706", r: 4.6, speed: 0.42 },
-      { id: "path-gw-tamper", key: "tamper", phases: [0.0, 0.33, 0.66], color: "#dc2626", r: 4.8, speed: 0.95 },
+      { id: "path-lora-link", key: "lora", phases: [0.0, 0.35, 0.7], color: "#0284c7", r: 4.8, speed: 0.56 },
       { id: "path-lte-cloud", key: "cloud", phases: [0.0, 0.5], color: "#16a34a", r: 5.0, speed: 0.62, onWrap: true },
     ];
 
@@ -246,18 +244,20 @@
       $("node-pod-group").style.transform = cfg.undocked ? "translate(-8px, -7px)" : "translate(0px, 0px)";
       $("node-cradle-group").style.transform = cfg.pried ? "translate(10px, 0px)" : "translate(0px, 0px)";
 
-      // Cable/wireless path styling
-      const bleOpacity = cfg.undocked ? "1" : "0.18";
-      $("path-ble-bypass").setAttribute("opacity", bleOpacity);
-      $("lbl-ble-bypass").setAttribute("opacity", cfg.undocked ? "1" : "0.35");
+      // Primary Pod->Gateway 433 MHz LoRa & passive Cradle->Pod lines
+      const loraColor = cfg.pried ? "#dc2626" : cfg.undocked ? "#d97706" : "#0284c7";
+      const loraMarker = cfg.pried ? "url(#arrR)" : cfg.undocked ? "url(#arrA)" : "url(#arrB)";
+      $("path-lora-link").setAttribute("opacity", "0.95");
+      $("path-lora-link").setAttribute("stroke", loraColor);
+      $("path-lora-link").setAttribute("marker-end", loraMarker);
+      $("lbl-lora-link").setAttribute("opacity", "1");
+      $("lbl-lora-link").setAttribute("fill", loraColor);
 
       const wiredOp = cfg.undocked ? "0.22" : "1";
-      $("path-pod-uart").setAttribute("opacity", wiredOp);
-      $("path-pod-uart").setAttribute("stroke-dasharray", cfg.undocked ? "4 4" : "none");
       $("path-pogo-5v").setAttribute("opacity", wiredOp);
-      $("path-gw-uart").setAttribute("opacity", wiredOp);
-      $("path-gw-tamper").setAttribute("opacity", cfg.pried ? "1" : "0.35");
-      $("path-gw-tamper").setAttribute("stroke-width", cfg.pried ? "3.2" : "2.0");
+      $("path-d2f-to-pod").setAttribute("opacity", cfg.pried ? "1" : cfg.undocked ? "0.2" : "0.42");
+      $("path-d2f-to-pod").setAttribute("stroke-width", cfg.pried ? "3.2" : "2.1");
+      $("path-d2f-to-pod").setAttribute("stroke-dasharray", cfg.pried ? "none" : "4 3");
 
       if (!cfg.undocked && flashSlots > 0) {
         flashSlots = 0;
@@ -278,9 +278,9 @@
       const air = (scenarioKey === "thermos" ? 3.2 : 3.8 + jitter).toFixed(1);
       const ir = (scenarioKey === "thermos" ? 11.8 + jitter : 4.1 + jitter).toFixed(1);
       const voc = scenarioKey === "thermos" ? 102 : scenarioKey === "undock" ? 114 : 98 + (seq % 4);
-      const transport = cfg.undocked ? "BLE_ESWN" : "UART_POGO";
+      const transport = cfg.undocked ? "LORA_433 (-68 dBm · BAT)" : cfg.pried ? "LORA_433 (SOS)" : "LORA_433 (-52 dBm)";
       const extra = cfg.pried
-        ? "CRADLE_WALL_PRY (D2F-01L OPEN)"
+        ? "CRADLE_WALL_PRY (D2F→Pod)"
         : cfg.undocked
           ? `W25Q128 buffered=${flashSlots}`
           : cfg.sirenActive
@@ -353,14 +353,15 @@
         for (const p of particles) {
           let active = true;
           let col = cfg.pktColor;
-          if (p.key === "uartPod" || p.key === "uartGw" || p.key === "pwr5v") {
+          if (p.key === "pwr5v") {
             active = !cfg.undocked;
-          } else if (p.key === "ble") {
-            active = cfg.undocked;
-            col = "#d97706";
-          } else if (p.key === "tamper") {
+            col = "#16a34a";
+          } else if (p.key === "d2fPod") {
             active = cfg.pried;
             col = "#dc2626";
+          } else if (p.key === "lora") {
+            active = true;
+            col = cfg.pried ? "#dc2626" : cfg.undocked ? "#d97706" : cfg.pktColor;
           } else if (p.key === "sens") {
             col = cfg.irColor;
           } else if (p.key === "crypto") {
@@ -368,7 +369,6 @@
           } else if (p.key === "cloud") {
             col = cfg.cloudColor;
           }
-          if (p.key === "pwr5v") col = "#16a34a";
 
           if (!active) {
             p.dot.setAttribute("opacity", "0");

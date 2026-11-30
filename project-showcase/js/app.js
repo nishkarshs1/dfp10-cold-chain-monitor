@@ -10,17 +10,17 @@
     {
       num: "01",
       title: "Zero-Drill Mount & Arming",
-      subtitle: "3M VHB / E-Track + D2F-01L + 105° Flap",
+      subtitle: "3M VHB / E-Track + D2F-01L → Pod",
       badge: "Cradle",
-      summary: "The Cradle mounts without drilling and arms both mechanical retention and rear wall-pry detection.",
+      summary: "The passive Cradle mounts without drilling and feeds +5 V dock power and D2F-01L wall-pry sense directly into the Pod.",
       steps: [
-        "Bond Cradle via 3M VHB tape or E-Track clips; rear Omron D2F-01L plunger (1.5 mm) compresses against wall.",
-        "Open Hinged Flap to 105°, slide Pod down keyed rails onto 4-pin gold pogo contacts.",
-        "Close Flap to 0° and thread zip-tie seal through the security eyelet."
+        "Bond passive Cradle via 3M VHB tape or E-Track clips; rear Omron D2F-01L plunger (1.5 mm) compresses against wall.",
+        "Open Hinged Flap to 105°, slide Pod down keyed rails onto rear passive pogo contacts (+5 V, GND, DOCK, D2F_SENSE).",
+        "Close Flap to 0° and thread zip-tie seal; Cradle sends nothing to Gateway or Cloud."
       ],
-      inputs: "Wall contact on D2F-01L",
-      processing: "Passive rail detents + pogo detect",
-      outputs: "+5 V dock active; tamper armed",
+      inputs: "Wall contact on D2F-01L + 5V rail",
+      processing: "Passive rail detents + pogo contacts",
+      outputs: "+5 V to Pod; D2F-01L wired into Pod",
       cadSync: { preset: "cradle", filter: 0, explode: 0, flapOpen: false, podUndocked: false, wallPried: false, mode: "PRODUCT", focusId: "CRD-D2F01L", xray: false }
     },
     {
@@ -44,15 +44,15 @@
       title: "Sub-Zero Power & Modes",
       subtitle: "ER14505 + TPS63020 + 5.5 V Cap + D1–D4",
       badge: "Power & UI",
-      summary: "Auto-switches between docked +5 V cab power and -55 °C rated batteries while showing state on D1–D4 light pipes.",
+      summary: "Auto-switches between passive Cradle +5 V dock power and -55 °C rated batteries while showing state on D1–D4 light pipes.",
       steps: [
-        "Reduces ER14505 battery draw automatically whenever Cradle +5 V pogo rail is present.",
-        "5.5 V supercap buffers peak RF/MOx pulses at sub-zero temperatures.",
+        "Reduces ER14505 battery draw automatically whenever passive Cradle +5 V pogo rail is present.",
+        "5.5 V supercap buffers peak 433 MHz LoRa TX / MOx pulses at sub-zero temperatures.",
         "Firmware/remote commands select FAST, PRODUCT, CHECK, or STANDBY on sealed D1–D4 pipes."
       ],
       inputs: "+5 V pogo rail & remote mode cmd",
       processing: "TPS63020 + mode state machine",
-      outputs: "D1–D4 light pipes & sleep timing",
+      outputs: "D1–D4 light pipes & LoRa TX rate",
       cadSync: { preset: "pod", filter: 1, explode: 0.45, flapOpen: false, podUndocked: false, wallPried: false, mode: "CHECK", focusId: "POD-PWR", xray: true }
     },
     {
@@ -73,18 +73,18 @@
     },
     {
       num: "05",
-      title: "Dual-Path Link & Anti-Tamper",
-      subtitle: "Wired UART ↔ BLE/ESP-NOW + Wall Pry",
+      title: "Pod-Only 433 MHz LoRa & Anti-Tamper",
+      subtitle: "SX1262/78 LoRa TX (Pod) + D2F-01L Sense",
       badge: "Custody Bridge",
-      summary: "Wired pogo UART bypasses steel trailer Faraday losses; removing Pod or prying Cradle triggers instant alerts.",
+      summary: "Only the Sensor Pod transmits via 433 MHz LoRa to the Gateway (docked or undocked); passive Cradle sends nothing externally.",
       steps: [
-        "Docked: 142 B frames travel over wired pogo UART directly to the Gateway.",
-        "Undocked: Pod switches to BLE/ESP-NOW + W25Q128 logging; Gateway triggers undock watchdog.",
-        "Wall Pry: Lifting Cradle > 1.5 mm trips D2F-01L GPIO interrupt, sounding 85 dB cab buzzer."
+        "Docked or Undocked: Only the Sensor Pod transmits signed 142 B frames via 433 MHz LoRa (SX1262/78) to the Gateway.",
+        "Undocked: Pod loses Cradle +5 V pogo rail, runs on ER14505 battery + W25Q128 ring buffer, and continues LoRa TX.",
+        "Wall Pry: Lifting Cradle > 1.5 mm trips D2F-01L into Pod GPIO; Pod signs CRADLE_WALL_PRY SOS over LoRa -> 85 dB cab buzzer."
       ],
-      inputs: "UART, BLE/ESP-NOW, D2F-01L GPIO",
-      processing: "Link handoff & debounced tamper ISR",
-      outputs: "Cab 85 dB siren + flashing RGB",
+      inputs: "D2F-01L & DOCK pogo sense into Pod",
+      processing: "Pod ATECC608C sign -> 433 MHz LoRa TX",
+      outputs: "Gateway SX1262/78 RX -> 85 dB siren + RGB",
       cadSync: { preset: "assembly", filter: 0, explode: 0, flapOpen: true, podUndocked: true, wallPried: false, mode: "CHECK", focusId: "POD-POGO-PADS", xray: false }
     },
     {
@@ -92,13 +92,13 @@
       title: "GPS Stamping & Cloud Audit",
       subtitle: "A7672S/SIM7080G + 25×25 mm GPS + API",
       badge: "Cloud Uplink",
-      summary: "In-cab Gateway adds GPS location and SNTP time before encrypted LTE upload and cloud ECDSA verification.",
+      summary: "In-cab Gateway receives Pod 433 MHz LoRa frames, adds GPS location and SNTP time, and uploads ECDSA-verified envelopes over LTE.",
       steps: [
-        "MP1584 (9–36 V via 5.08 mm terminal) powers Gateway and +5 V Cradle rail.",
-        "Active 25×25 mm GPS ceramic patch + A7672S/SIM7080G wrap frames into 184 B envelopes.",
+        "MP1584 (9–36 V via 5.08 mm terminal) powers the In-Cab Gateway (Cradle receives only local +5 V power for Pod).",
+        "Active 25×25 mm GPS ceramic patch + A7672S/SIM7080G wrap Pod LoRa frames into 184 B envelopes.",
         "Cloud backend verifies ECDSA signatures and SHA-256 chains across live charts & alerts."
       ],
-      inputs: "142 B frame + GPS + 12/24 V truck",
+      inputs: "433 MHz LoRa 142 B frame + GPS",
       processing: "184 B wrap + LTE MQTT/HTTPS + ECDSA check",
       outputs: "Verified GPS trail & alarm feed",
       cadSync: { preset: "gateway", filter: 3, explode: 0.35, flapOpen: false, podUndocked: false, wallPried: false, mode: "PRODUCT", focusId: "GW-CELL", xray: true }
@@ -271,7 +271,7 @@
       CHECK: "CHECK (D3)",
       STANDBY: "STANDBY (D4)",
     }[s.mode];
-    const custody = s.podUndocked ? "UNDOCKED (BLE)" : "DOCKED (UART +5V)";
+    const custody = s.podUndocked ? "UNDOCKED (LORA + BAT)" : "DOCKED (LORA + 5V)";
     const wall = s.wallPried ? "PRIED >1.5mm (SIREN!)" : "ARMED (D2F-01L)";
     $("cad-live-status").innerHTML = `Mode: <strong>${ledLabel}</strong> · Custody: <strong>${custody}</strong> · Wall: <strong>${wall}</strong>`;
   }

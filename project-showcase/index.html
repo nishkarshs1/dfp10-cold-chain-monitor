@@ -101,7 +101,7 @@
             <li><strong>Sealed Face:</strong> 4 light pipes (<code>D1–D4</code> LEDs); no display/NFC.</li>
             <li><strong>Bottom Sensors:</strong> <code>SHT31</code> + <code>SGP40</code> (1.5 mm heat slot), <code>MLX90614</code> 35° IR, <code>ADXL345</code>.</li>
             <li><strong>Trust &amp; Log:</strong> <code>ATECC608C</code> P-256 + <code>W25Q128</code> 16 MB Flash.</li>
-            <li><strong>Power/Link:</strong> 2× <code>ER14505</code> + <code>TPS63020</code> + 5.5 V cap + pogo UART / BLE.</li>
+            <li><strong>Power/Link:</strong> 2× <code>ER14505</code> + <code>TPS63020</code> + 5.5 V cap + <code>SX1262/78</code> 433 MHz LoRa (sole TX).</li>
           </ul>
         </article>
 
@@ -115,8 +115,8 @@
           <ul class="spec-ul">
             <li><strong>Zero-Drill Mount:</strong> <code>3M VHB</code> foam tape + <code>E-Track</code> clips.</li>
             <li><strong>Passive Lock:</strong> Hinged Top Flap (<code>0° / 105°</code>) + side detents + zip-tie eyelet.</li>
-            <li><strong>Wall Tamper:</strong> Rear <code>Omron D2F-01L</code> plunger (1.5 mm) fires on pry.</li>
-            <li><strong>Pogo Bus:</strong> 4-pin gold pins (<code>+5V, GND, TX, RX</code>) + dock detect.</li>
+            <li><strong>Wall Tamper:</strong> Rear <code>Omron D2F-01L</code> plunger (1.5 mm) signals Pod only on pry.</li>
+            <li><strong>Passive Pogo Port:</strong> Supplies <code>+5 V</code> dock power &amp; <code>D2F-01L</code> switch state into Pod (Cradle sends nothing externally).</li>
           </ul>
         </article>
 
@@ -128,7 +128,7 @@
           <h3>In-Cab Telematics Gateway</h3>
           <p class="muted" style="margin:0;"><code>ESP32-WROOM-32D</code> · Matte ABS Cab Box</p>
           <ul class="spec-ul">
-            <li><strong>Pod Links:</strong> Dock UART + <code>BLE/ESP-NOW</code> + <code>SX1262/78</code> 433 MHz LoRa.</li>
+            <li><strong>Pod Receiver:</strong> Dedicated <code>SX1262/78</code> 433 MHz LoRa RX (all Pod frames &amp; tamper SOS; zero Cradle wires).</li>
             <li><strong>Cloud &amp; GPS:</strong> <code>A7672S/SIM7080G</code> LTE + <code>25×25 mm</code> active GPS patch.</li>
             <li><strong>Cab Alerts:</strong> <code>85 dB</code> piezo buzzer + tricolor <code>RGB LED</code>.</li>
             <li><strong>Power &amp; IO:</strong> <code>MP1584</code> 9–36 V buck (<code>5.08 mm</code> term) + 10-pin FPC.</li>
@@ -161,12 +161,12 @@
             <span class="toolbar-label">Live Scenario</span>
             <button class="btn btn-xs active flow-scen-btn" data-scen="normal">Normal Transit (PRODUCT)</button>
             <button class="btn btn-xs flow-scen-btn" data-scen="thermos">Thermos Fraud (FAST)</button>
-            <button class="btn btn-xs flow-scen-btn" data-scen="undock">Pod Undocked (BLE + W25Q128)</button>
-            <button class="btn btn-xs btn-danger flow-scen-btn" data-scen="pry">Cradle Wall Pry (D2F-01L)</button>
+            <button class="btn btn-xs flow-scen-btn" data-scen="undock">Pod Undocked (ER14505 + W25Q128)</button>
+            <button class="btn btn-xs btn-danger flow-scen-btn" data-scen="pry">Cradle Wall Pry (D2F-01L → Pod LoRa)</button>
           </div>
           <div class="toolbar-group">
-            <span class="tag tag-blue" id="flow-stage-pill">Stage 01 · Cradle Arming</span>
-            <span class="tag tag-green" id="flow-link-pill">UART Pogo + 5V</span>
+            <span class="tag tag-blue" id="flow-stage-pill">Stage 01 · Passive Cradle Arming</span>
+            <span class="tag tag-green" id="flow-link-pill">433 MHz LoRa · +5V Dock</span>
           </div>
         </div>
 
@@ -206,9 +206,9 @@
             <rect x="24" y="12" width="602" height="270" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
             <text x="38" y="30" fill="#0369a1" font-size="10.5" font-weight="800">REEFER CARGO BAY (-55 °C RATED)</text>
 
-            <!-- WIRELESS BLE / ESP-NOW ARC (Active when Pod Undocked) -->
-            <path id="path-ble-bypass" d="M 190 36 C 340 2, 540 2, 745 50" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6 5" opacity="0.22" marker-end="url(#arrA)"/>
-            <text id="lbl-ble-bypass" x="455" y="14" text-anchor="middle" fill="#b45309" font-size="9.2" font-weight="800" opacity="0.4">BLE / ESP-NOW FALLBACK LINK</text>
+            <!-- PRIMARY 433 MHz LoRa UPLINK (Sensor Pod -> Gateway ONLY) -->
+            <path id="path-lora-link" d="M 190 36 C 340 20, 540 20, 745 50" fill="none" stroke="#0284c7" stroke-width="2.6" stroke-dasharray="7 4" opacity="0.95" marker-end="url(#arrB)"/>
+            <text id="lbl-lora-link" x="455" y="13" text-anchor="middle" fill="#0369a1" font-size="9.4" font-weight="800" opacity="1">433 MHz LoRa UPLINK (POD → GATEWAY · ONLY TX)</text>
 
             <!-- 1. DETACHABLE SENSOR POD (Animated group shifts left-up on Undock) -->
             <g id="node-pod-group" class="flow-anim-group">
@@ -267,15 +267,15 @@
 
               <!-- Footer summary inside Pod -->
               <rect x="50" y="214" width="298" height="42" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
-              <text x="199" y="232" text-anchor="middle" fill="#0f172a" font-size="9.4" font-weight="800">Rear 4-Pin Gold Pogo Interface (+5V, GND, TX, RX)</text>
-              <text x="199" y="247" text-anchor="middle" fill="#475569" font-size="8.6">Zero external cables inside cargo hold; isolated 1.5 mm SHT31/SGP40</text>
+              <text x="199" y="232" text-anchor="middle" fill="#0f172a" font-size="9.4" font-weight="800">Rear Passive Pogo Contacts (+5V, GND, DOCK / D2F Sense)</text>
+              <text x="199" y="247" text-anchor="middle" fill="#475569" font-size="8.6">Only Sensor Pod TXs telemetry/SOS via LoRa; isolated 1.5 mm SHT31/SGP40</text>
             </g>
 
-            <!-- Pogo Forward UART & Reverse +5V Power Paths -->
-            <path id="path-pod-uart" d="M 360 112 L 410 112" fill="none" stroke="#0284c7" stroke-width="2.4" marker-end="url(#arrB)"/>
-            <text x="385" y="102" text-anchor="middle" fill="#0369a1" font-size="8.3" font-weight="800">UART</text>
+            <!-- Passive Cradle -> Pod Only: D2F-01L Tamper Sense & +5V Dock Power -->
+            <path id="path-d2f-to-pod" d="M 410 112 L 360 112" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4 3" opacity="0.4" marker-end="url(#arrR)"/>
+            <text id="lbl-d2f-to-pod" x="385" y="101" text-anchor="middle" fill="#b91c1c" font-size="8.0" font-weight="800" opacity="0.75">D2F Sense</text>
             <path id="path-pogo-5v" d="M 412 174 L 362 174" fill="none" stroke="#16a34a" stroke-width="2.4" marker-end="url(#arrG)"/>
-            <text x="387" y="187" text-anchor="middle" fill="#15803d" font-size="8.3" font-weight="800">+5V Rail</text>
+            <text id="lbl-pogo-5v" x="387" y="187" text-anchor="middle" fill="#15803d" font-size="8.3" font-weight="800">+5V Rail</text>
 
             <!-- 2. DOCKING CRADLE (Animated group shifts slightly right on Wall Pry) -->
             <g id="node-cradle-group" class="flow-anim-group">
@@ -303,12 +303,12 @@
               </g>
             </g>
 
-            <!-- Wall Harness Links: Cradle -> Cab Gateway -->
-            <path id="path-gw-uart" d="M 612 104 L 680 80" fill="none" stroke="#0284c7" stroke-width="2.4" marker-end="url(#arrB)"/>
-            <text x="646" y="79" text-anchor="middle" fill="#0369a1" font-size="8.5" font-weight="800">UART +5V</text>
-
-            <path id="path-gw-tamper" d="M 612 174 L 680 194" fill="none" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arrR)"/>
-            <text x="646" y="198" text-anchor="middle" fill="#b91c1c" font-size="8.5" font-weight="800">D2F Loop</text>
+            <!-- Passive Cradle Air-Gap: Cradle transmits NOTHING to Gateway or Cloud -->
+            <line x1="646" y1="68" x2="646" y2="212" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <rect x="615" y="122" width="62" height="44" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="646" y="139" text-anchor="middle" fill="#475569" font-size="7.6" font-weight="800">PASSIVE</text>
+            <text x="646" y="150" text-anchor="middle" fill="#475569" font-size="7.6" font-weight="800">CRADLE</text>
+            <text x="646" y="160" text-anchor="middle" fill="#64748b" font-size="6.9" font-weight="700">NO GW TX</text>
 
             <!-- 3. IN-CAB TELEMATICS GATEWAY -->
             <g id="node-gw-group">
@@ -318,8 +318,8 @@
               <g id="blk-gw-hub" class="flow-blk">
                 <rect x="696" y="46" width="220" height="54" rx="7" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.4"/>
                 <text x="706" y="64" fill="#0f172a" font-size="10" font-weight="800">Multi-Link Receiver Hub</text>
-                <text x="706" y="78" fill="#334155" font-size="8.8">UART Bridge · BLE · SX1278 LoRa</text>
-                <text id="txt-gw-rx" x="706" y="92" fill="#0284c7" font-size="8.8" font-weight="700">Active RX: UART_POGO</text>
+                <text x="706" y="78" fill="#334155" font-size="8.8">SX1262/78 433 MHz LoRa RX Only</text>
+                <text id="txt-gw-rx" x="706" y="92" fill="#0284c7" font-size="8.8" font-weight="700">Active RX: LORA_433 (Pod)</text>
               </g>
 
               <g id="blk-gw-gps" class="flow-blk">
@@ -373,7 +373,7 @@
           <div class="toolbar-group">
             <span class="flow-live-dot" id="flow-live-dot"></span>
             <strong style="font-size:12px;">Live Telemetry Wire:</strong>
-            <code id="flow-ticker-msg" class="flow-ticker-code">0xDF10 Seq #101 | UART_POGO | SHT31 3.8°C / IR 4.1°C / VOC 98 | ATECC608C P-256 OK</code>
+            <code id="flow-ticker-msg" class="flow-ticker-code">0xDF10 Seq #101 | LORA_433 (-52 dBm) | SHT31 3.8°C / IR 4.1°C / VOC 98 | ATECC608C P-256 OK</code>
           </div>
           <span class="muted" id="flow-ticker-latency">End-to-End Cycle: Nominal 1 Hz Telemetry</span>
         </div>
@@ -414,8 +414,8 @@
               </tr>
               <tr>
                 <td><strong>Pod Undock / Spoilage</strong></td>
-                <td><code>+5 V</code> pogo lost or <code>SGP40</code> VOC spike</td>
-                <td>Switch to <code>ER14505</code> + <code>BLE/ESP-NOW</code> + <code>W25Q128</code> buffer</td>
+                <td><code>+5 V</code> dock lost or <code>SGP40</code> VOC spike</td>
+                <td>Switch to <code>ER14505</code> + continuous <code>LORA_433</code> TX + <code>W25Q128</code> buffer</td>
                 <td><button class="btn btn-xs btn-warn sim-trigger" data-demo="undock">Demo Undock</button></td>
               </tr>
               <tr>
@@ -734,12 +734,12 @@
             <tr>
               <td><span class="tag tag-blue">Pod</span></td>
               <td><code>ESP32-S3-WROOM-1-N8</code>, <code>SHT31</code>, <code>SGP40</code>, <code>MLX90614ESF</code>, <code>ADXL345</code>, <code>ATECC608C</code>, <code>W25Q128</code>, 2× <code>ER14505</code>, <code>TPS63020</code>, <code>5.5V Cap</code>, <code>D1–D4</code> Pipes</td>
-              <td>1.5 mm thermal slot, bottom ePTFE &amp; 35° IR aperture, ECDSA signing, 16 MB offline log, 4-pin rear pogo + BLE/ESP-NOW</td>
+              <td>1.5 mm thermal slot, bottom ePTFE &amp; 35° IR aperture, ECDSA signing, 16 MB offline log, SX1262/78 433 MHz LoRa TX + passive dock contacts</td>
             </tr>
             <tr>
               <td><span class="tag tag-amber">Cradle</span></td>
               <td>Open-frame PC chassis, <code>Hinged Flap (0°/105°)</code> + zip-tie eyelet, <code>3M VHB</code> + <code>E-Track</code>, <code>Omron D2F-01L</code>, <code>4-Pin Pogo</code></td>
-              <td>Zero-drill wall mount, passive rail detents, 1.5 mm rear wall-pry interrupt, +5 V / UART dock bridge</td>
+              <td>Zero-drill wall mount, passive rail detents, 1.5 mm rear wall-pry interrupt into Pod, +5 V pogo power only (no Gateway/Cloud TX)</td>
             </tr>
             <tr>
               <td><span class="tag tag-green">Gateway</span></td>
